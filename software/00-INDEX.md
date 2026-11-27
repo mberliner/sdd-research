@@ -28,6 +28,7 @@ Como aplicar SDD para convertir especificaciones en software confiable, verifica
 
 ## Análisis temáticos
 - [SDD-EN-LEGACY-Y-BROWNFIELD.md](./SDD-EN-LEGACY-Y-BROWNFIELD.md) — SDD en legacy/brownfield.
+- [COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md](./COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md) — slices verticales funcionales frente a componentes en SDD con IA.
 
 ## Resultado esperado
 Un marco pragmatico de requisitos, contratos y pruebas ligado a resultados de entrega (calidad, flujo, estabilidad).
