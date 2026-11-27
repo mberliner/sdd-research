@@ -890,6 +890,36 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - no contradice `AGENTS.md` ni `SPECS_REGISTRY.md`
   - no duplica SSOT — referencia
 
+### software/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md
+- `path`: `software/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md`
+- `proposito`: análisis comparativo en Línea B entre dos enfoques de descomposición para aplicar SDD en construcción de aplicaciones con IA controlada —por slices verticales funcionales frente a por componentes (distinguiendo capas horizontales de componentes contractuales)— más el encuadre del patrón híbrido hexagonal (core/ports/adapters y frontend core/pantallas) y buenas prácticas generales.
+- `ssot_level`: `operativo`
+- `estado`: `Activo`
+- `owner`: proyecto SDD
+- `incluye`:
+  - advertencia epistémica inicial: ausencia de RCT o estudio empírico controlado cabeza a cabeza entre ambos enfoques en SDD con IA, y clasificación explícita de cada fuente por clase de evidencia
+  - desambiguación conceptual: slices verticales funcionales (1) frente a capas técnicas horizontales (2A) y componentes modulares por contrato (2B), y su cruce con los dos ejes de `software/RELACION-SPEC-VS-EPICA.md`
+  - síntesis de fuentes externas trazables: ciencia de arquitectura (Parnas, CMU SEI, Meyer, Szyperski, Baldwin & Clark, Cockburn, Conway/Team Topologies), evidencia empírica en LLMs y contexto (Liu et al., Chroma, RepoExec, Parsel, CodePlan, Commit0, METR, Tufano et al., Grabowski), especialistas de arquitectura (Bogard, Richards & Ford, Khononov, Evans) e ingeniería de IA aplicada (Anthropic, Thoughtworks/Fowler)
+  - tabla comparativa y ventajas/desventajas detalladas por enfoque (1, 2B y nota sobre 2A)
+  - contextos recomendados y desaconsejados para cada enfoque
+  - encuadre y evaluación crítica del patrón híbrido hexagonal (Ports & Adapters en backend: core con ports y al menos un flujo, adapters de salida independientes, adapters de entrada con seguridad perimetral; frontend core y spec por pantalla frente a spec monolito): mapeo pieza por pieza, fortalezas, cinco modos de riesgo y ajustes recomendados
+  - buenas prácticas generales para SDD híbrido con IA controlada
+- `excluye`:
+  - comparación entre herramientas SDD como tal (vive en `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md` y `software/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md`; acá se referencian sólo como evidencia de unidad de trabajo)
+  - re-análisis del flujo interno de implementaciones SDD (viven en `software/analisis/ANALISIS-SPEC-KIT.md`, `software/analisis/ANALISIS-OPENSPEC.md`, `software/analisis/ANALISIS-KIRO.md` y `software/analisis/ANALISIS-TESSL.md`)
+  - relación general entre spec y épica/historia (vive en `software/RELACION-SPEC-VS-EPICA.md`; se referencia, no se copia)
+  - anti-patrón cascada encubierta y circuitos de aprendizaje (vive en `comun/SDD-ADAPTATIVO-VS-CASCADA.md`; se referencia, no se copia)
+  - medición empírica del presupuesto de contexto por iteración (pregunta abierta en `agenda/BACKLOG-INVESTIGACION.md` #15)
+  - transferencia a Línea A (documentación/investigación)
+- `validacion`:
+  - toda afirmación factual externa cita una entrada de `REFERENCIAS.md` con su clase de evidencia y fecha de consulta declaradas
+  - declara explícitamente al inicio la ausencia de experimento controlado cabeza a cabeza entre los dos enfoques en SDD con IA
+  - distingue explícitamente componentes como capas horizontales (2A) de componentes contractuales/modulares (2B)
+  - los preprints sin revisión por pares y los artículos de práctica de ingeniería no se presentan como evidencia empírica peer-reviewed
+  - el patrón hexagonal evaluado se presenta como análisis conceptual, sin afirmar validación empírica ni atribuirlo a un codebase inspeccionado
+  - no duplica contenido de SSOTs activos — referencia
+  - cumple `CONVENCIONES.md` (ortografía con tildes, fechas YYYY-MM-DD, sin emoticones, sin campos reservados del registro en el encabezado)
+
 ### experimentos/a04-conducta-agente/EXPERIMENTO-A4-protocolo-conducta.md
 - `path`: `experimentos/a04-conducta-agente/EXPERIMENTO-A4-protocolo-conducta.md`
 - `proposito`: SSOT del **que** de A-04 — hipotesis, metricas, diseño y criterio de exito del experimento sobre si el protocolo del asistente cambia la conducta del agente.

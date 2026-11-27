@@ -6,6 +6,22 @@ Archivo vivo: el trimestre en curso. Las entradas de trimestres cerrados están,
 
 ---
 
+## Alta de spec y referencias [R58]-[R75] para `COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md` (2026-11-27) — COMPLETADA
+
+**Acción**: alta de la spec del nuevo análisis comparativo de Línea B (slices verticales funcionales vs. componentes en SDD con IA controlada, incluido el encuadre del patrón hexagonal + frontend core/pantallas), aprobada por el usuario, y alta de las dieciocho referencias externas nuevas necesarias para sostenerlo sin duplicar ninguna entrada preexistente. Es método por tocar `SPECS_REGISTRY.md` y `REFERENCIAS.md` (Principio VI); el análisis comparativo es contenido de investigación y vive en `software/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md`.
+
+### Qué cambió
+- **`SPECS_REGISTRY.md`**: alta de la spec `software/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md` (`ssot_level: operativo`, `estado: Activo`).
+- **`REFERENCIAS.md`**: alta de `[R58]` a `[R75]` (arquitectura fundacional, evidencia empírica en LLMs/contexto, especialistas de arquitectura y práctica de ingeniería agéntica), reutilizando por referencia las entradas ya presentes en el catálogo.
+
+### Validación
+`tools/check_docs.py` en verde (0 ERROR, 0 WARN). Ninguna referencia nueva duplica entradas `[R01]`–`[R57]`; cada entrada nueva declara su clase de evidencia y fecha de consulta (`2026-11-27`).
+
+### Deuda abierta
+- ninguna
+
+---
+
 ## La spec de `ANALISIS-TESSL.md` deja de dar su Framework en beta cerrada (2026-10-09) — COMPLETADA
 
 **Acción**: último resto de la propagación del cambio de producto de Tessl. El control final buscó en todo el repositorio menciones que lo dieran por vigente, y encontró una en la propia spec del análisis.
