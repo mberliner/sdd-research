@@ -6,6 +6,22 @@ Archivo vivo: el trimestre en curso. Las entradas de trimestres cerrados están,
 
 ---
 
+## Alta de spec y referencias [R76]-[R80] de Elephant-Goldfish Model, y enmienda a siete casos en `ORIENTACION-PRACTICA` (2026-11-27) — COMPLETADA
+
+**Acción**: alta aprobada por el usuario de la spec de `software/analisis/ANALISIS-ELEPHANT-GOLDFISH-MODEL.md`, alta de las cinco referencias de su árbol conceptual (`[R76]`–`[R80]`), re-consulta fechada en `[R47]`–`[R49]` para sus métricas y reportes públicos de D15, y séptima enmienda de la spec de `software/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md` para pasar de seis a siete casos declarando el corte propio del nuevo caso. Es método por tocar `SPECS_REGISTRY.md` y `REFERENCIAS.md` (Principio VI); el análisis individual y la incorporación en orientación práctica son contenido de investigación de Línea B, mientras que la actualización de otros comparativos se difirió explícitamente para revisión posterior.
+
+### Qué cambió
+- **`SPECS_REGISTRY.md`**: alta de la spec `software/analisis/ANALISIS-ELEPHANT-GOLDFISH-MODEL.md` (`ssot_level: operativo`); séptima enmienda de `software/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md` (`incluye` de seis a siete casos; precisión de ruta en `excluye`; `validacion` para derivación de §5 sin D16 y corte temporal explícito por columna).
+- **`REFERENCIAS.md`**: re-consultas fechadas el `2026-11-27` en `[R47]`, `[R48]` y `[R49]`; altas `[R76]` (`google/elephant-goldfish-model`), `[R77]` (ensayo de Dave Rensin), `[R78]` (Catecismo de Heilmeier de DARPA), `[R79]` (obras fundacionales de TRIZ de Altshuller) y `[R80]` (prácticas de *design docs* y *Small CLs* de Google).
+
+### Validación
+`tools/check_docs.py` y `tools/check_docs.py --strict` en verde (0 ERROR, 0 WARN). Conteos de commits, releases y autores verificados con `git` sobre el clon en `HEAD` `4693375`; métricas de `[R49]` y citas textuales de `[R47]`/`[R48]` verificadas contra las APIs públicas de GitHub y Algolia el `2026-11-27`.
+
+### Deuda abierta
+- Evaluación detallada e incorporación de EGM en otros comparativos (`software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`, `software/RELACION-SPEC-VS-EPICA.md`): vive en el último `[SDD-Check]` de `software/analisis/ANALISIS-ELEPHANT-GOLDFISH-MODEL.md` y de `software/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md`.
+
+---
+
 ## Alta de spec y referencias [R58]-[R75] para `COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md` (2026-11-27) — COMPLETADA
 
 **Acción**: alta de la spec del nuevo análisis comparativo de Línea B (slices verticales funcionales vs. componentes en SDD con IA controlada, incluido el encuadre del patrón hexagonal + frontend core/pantallas), aprobada por el usuario, y alta de las dieciocho referencias externas nuevas necesarias para sostenerlo sin duplicar ninguna entrada preexistente. Es método por tocar `SPECS_REGISTRY.md` y `REFERENCIAS.md` (Principio VI); el análisis comparativo es contenido de investigación y vive en `software/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md`.

@@ -647,6 +647,33 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - conclusiónes marcadas como lectura, candidatas o cambios aprobados
   - no duplica SSOT — referencia
 
+### software/analisis/ANALISIS-ELEPHANT-GOLDFISH-MODEL.md
+- `path`: `software/analisis/ANALISIS-ELEPHANT-GOLDFISH-MODEL.md`
+- `proposito`: análisis de la metodología de Elephant-Goldfish Model (EGM) [R76] y su relación con nuestra investigación SDD en Línea B, con foco en su rasgo sin equivalente en las otras fuentes: la separación obligatoria de contexto entre el agente diseñador con memoria del proyecto (*Elephant*) y el enjambre de auditores aislados de solo lectura (*Goldfish*), junto con su evidencia empírica sobre fugas de instrucciones del host entre harnesses.
+- `ssot_level`: `operativo`
+- `owner`: proyecto SDD
+- `incluye`:
+  - el resultado del filtro de procedencia exigido por `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, fundado en sus fuentes conceptuales declaradas ([R77], [R78], [R79], [R80]), la búsqueda de marcadores de difusión sobre el clon e historial `git` y sus límites cronológicos explícitos
+  - síntesis de los cuatro subsistemas y del flujo de trabajo (las ocho skills, catálogo de personas *Goldfish*, los cinco estándares de documento, escala ligera en `/egm-lite`, bootstrapping jerárquico, reporte de deriva y entrega de reglas transversales)
+  - el régimen de aislamiento *Goldfish* y la distinción documentada por la propia fuente entre aislamiento de turnos conversacionales del padre y exclusión de archivos de instrucciones del host
+  - mapeo EGM vs. protocolo SDD del proyecto, sobre el instrumento v1 de ocho filas fijado el 2026-05-24
+  - conclusiones accionables para Línea B (y punteros acotados hacia Línea A, A-04 y B-09), marcadas como lectura, candidatas o aprobadas
+- `excluye`:
+  - la lectura cruzada de invariancia y actualización de columnas entre linajes — vive en `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, su SSOT
+  - la orientación práctica comparada, tabla de dimensiones y ubicación de paradigma frente a los demás casos — viven en `software/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md`
+  - desarrollo de la transferencia a Línea A o diseño de experimentos en `experimentos/`
+  - re-análisis del flujo interno de Spec Kit, Superpowers, OpenSpec, sdd-first, Kiro o Tessl (viven en sus análisis respectivos)
+  - estadística de adopción de frameworks (ver `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
+- `validacion`:
+  - versión analizada anclada en `REFERENCIAS.md` [R76], con commit, tag y fecha de consulta, más sus fuentes de origen [R77], [R78], [R79] y [R80]
+  - la procedencia está declarada antes de la lectura y explicita que, dada su fecha pública (2026-10-21), la independencia descansa en origen conceptual y ausencia de marcadores de difusión, no en anterioridad cronológica
+  - todo rasgo o cifra citada declara su archivo de origen en el repositorio de la fuente (`elephant-goldfish-model:<ruta>`) o el comando `git` que lo produce
+  - la fuente no se cita como evidencia de efectividad: sus suites `test_scenarios.yaml` y registros de `TESTING.md` verifican ejecución, instalación y aislamiento, no calidad comparada del código producido, y eso queda dicho
+  - el mapeo corre sobre el instrumento v1 sin agregar ni redefinir filas
+  - mapeo no contradice `AGENTS.md` ni este registro
+  - conclusiones marcadas como lectura, candidatas o cambios aprobados
+  - no duplica SSOT — referencia
+
 ### docs-y-investigacion/ANALISIS-CASO-CAMPO-1.md
 - `path`: `docs-y-investigacion/ANALISIS-CASO-CAMPO-1.md`
 - `proposito`: analisis del caso de campo 1 [R40] — la unica aplicacion conocida del metodo de este repositorio a un cuerpo documental ajeno al propio repositorio — con foco en que mecanismos ya ejecutados alli son portables a Linea A, cuales dieron resultado negativo, y que corpus habilitan.
@@ -777,30 +804,30 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
 - `incluye`:
   - la poblacion y por que difiere de la de convergencia: entra quien alguien pueda evaluar o adoptar, no quien sume linaje. **Ni la apertura del codigo ni la disponibilidad son criterio de admision**: son dimensiones que se documentan
   - las dieciseis dimensiones, con su procedencia y la fecha en que se fijaron
-  - tabla resumen de las dieciseis dimensiones sobre los seis casos
+  - tabla resumen de las dieciseis dimensiones sobre los siete casos
   - **reglas transversales y su comprobacion (D16)**: por que canal llega al agente una regla que vale para todo el trabajo —estilo, UX, arquitectura, convenciones—, si su carga es incondicional o depende del contexto, y que la comprueba despues, separando **entregar** la regla de **comprobarla**
   - **uso y reputacion en redes (D15)**: atencion acumulada medida en los repositorios publicos, y reportes de practica de terceros identificables —objeciones fundadas y verificaciones de buen comportamiento— con sus tres canales y sus sesgos declarados
   - ficha por caso: orientacion declarada, objeto gobernado, unidad de trabajo y comportamiento por tamaño, variantes y sus consecuencias, configuracion y su costo, exigencias del entorno, costo de entrada y salida, modo de falla caracteristico, madurez, actividad, licencia, apertura del codigo, disponibilidad, soporte, uso y reputacion reportada, reglas transversales y su comprobacion, y rasgo sin equivalente
   - la distincion entre perder la **herramienta** y perder los **artefactos**, que es lo que la apertura decide en la practica
-  - **el paradigma de cada caso (seccion 5)**, derivado de las dimensiones ya establecidas y de ninguna fuente nueva: que rol tiene la spec en la cadena spec→codigo, quien gana ante discrepancia entre spec y codigo, que verifica el enforcement y que se paga. Los cuatro predicados MUST ser uniformes: cada columna responde la **misma** pregunta para los seis casos. Es caracterizacion de cada caso por separado, **nunca** veredicto de convergencia, invariancia ni linaje
-  - **la escala de vinculacion (seccion 5)**: tres niveles de que verifica el enforcement —nada mecanico, la forma del proceso, la correspondencia spec↔codigo— con los seis casos ubicados. Es un orden **descriptivo de grado de vinculacion**, MUST NOT presentarse como orden de calidad ni de idoneidad
+  - **el paradigma de cada caso (seccion 5)**, derivado de las dimensiones ya establecidas y de ninguna fuente nueva: que rol tiene la spec en la cadena spec→codigo, quien gana ante discrepancia entre spec y codigo, que verifica el enforcement y que se paga. Los cuatro predicados MUST ser uniformes: cada columna responde la **misma** pregunta para los siete casos. Es caracterizacion de cada caso por separado, **nunca** veredicto de convergencia, invariancia ni linaje
+  - **la escala de vinculacion (seccion 5)**: tres niveles de que verifica el enforcement —nada mecanico, la forma del proceso, la correspondencia spec↔codigo— con los siete casos ubicados. Es un orden **descriptivo de grado de vinculacion**, MUST NOT presentarse como orden de calidad ni de idoneidad
   - **la prueba del nombre (seccion 5)**: si el nombre de un paradigma sigue nombrando algo real al quitarle la palabra «spec», ese paradigma no es privativo de SDD, y el documento MUST declararlo caso por caso
-  - **el encuadre externo de la seccion 5**: la taxonomia de tres niveles de [R20] —*spec-first*, *spec-anchored*, *spec-as-source*— aplicada a los seis casos. Es la **unica** subseccion de la seccion 5 que introduce fuente externa, y MUST declararlo; la restriccion de derivacion sigue rigiendo para los paradigmas, la tabla de cuatro columnas y la escala de vinculacion. El nivel de cada caso se asigna por **lo que la fuente declara de si misma**, con apoyo textual de su propia ficha; la ubicacion que hace un tercero se marca `[reportado]` y MUST NOT desplazar la declaracion propia — donde difieren, quedan escritas las dos. MUST declararse tambien donde este encuadre y el instrumento propio **no coinciden**
+  - **el encuadre externo de la seccion 5**: la taxonomia de tres niveles de [R20] —*spec-first*, *spec-anchored*, *spec-as-source*— aplicada a los siete casos. Es la **unica** subseccion de la seccion 5 que introduce fuente externa, y MUST declararlo; la restriccion de derivacion sigue rigiendo para los paradigmas, la tabla de cuatro columnas y la escala de vinculacion. El nivel de cada caso se asigna por **lo que la fuente declara de si misma**, con apoyo textual de su propia ficha; la ubicacion que hace un tercero se marca `[reportado]` y MUST NOT desplazar la declaracion propia — donde difieren, quedan escritas las dos. MUST declararse tambien donde este encuadre y el instrumento propio **no coinciden**
   - una seccion de orientacion por escenario, marcada como derivada de mecanismos declarados y no de medicion
   - la advertencia, en el encabezado, de que ninguna fuente reporta medicion alguna
 - `excluye`:
   - el veredicto de convergencia e invariancia entre implementaciones — vive en `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, su SSOT; aca se referencia. La seccion de paradigmas **no es** lectura cruzada: caracteriza cada caso por separado con el instrumento de este documento, y MUST NOT afirmar que los casos converjan, deriven uno de otro ni compartan linaje
-  - la caracterizacion individual completa de cada implementacion — vive en cada `software/ANALISIS-*.md`
+  - la caracterizacion individual completa de cada implementacion — vive en cada `software/analisis/ANALISIS-*.md`
   - la decision de adopcion de este repositorio — vive en `agenda/MEJORAS-METODO.md` y en `software/DECISION-ADOPTAR-VS-PORTAR-SPECKIT.md`
   - estadistica de adopcion y popularidad — vive en `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`
   - el proyecto testigo, que no es un producto que un tercero pueda evaluar ni adoptar
 - `validacion`:
   - las dieciseis dimensiones estan fijadas y fechadas, y su procedencia declarada, incluida la advertencia de que NO son anteriores a la lectura de los casos
-  - D16 declara que se sumo el 2026-10-09, despues de que la seccion 5 se derivara de las quince anteriores, y que no la modifica; cada celda distingue entregar la regla de comprobarla y remite al analisis del caso
+  - D16 declara que se sumo el 2026-10-09, despues de que la seccion 5 se derivara de las quince anteriores, y que ningún paradigma ni nivel de la escala se apoya en D16 (incluidos los casos sumados con posterioridad); cada celda distingue entregar la regla de comprobarla y remite al analisis del caso
   - la apertura del codigo y la disponibilidad se documentan como dimensiones y **nunca** se usan para admitir o excluir un caso
   - cada caso cerrado declara que artefactos quedan en el repositorio del usuario, para no confundir perder la herramienta con perder el trabajo
   - ninguna afirmacion de idoneidad se presenta como medida: cada una declara si es orientacion **declarada por la fuente** o **derivada de un mecanismo verificable**
-  - cada dato de madurez, actividad y licencia sale de un clon del repositorio de la fuente, en el commit anclado en `REFERENCIAS.md`, con el comando que lo produce; en los casos sin clon se declara que el dato no es comparable y por que
+  - cada dato de madurez, actividad y licencia sale de un clon del repositorio de la fuente, en el commit anclado en `REFERENCIAS.md`, con el comando que lo produce y declarando su fecha de corte cuando difiere del corte general; en los casos sin clon se declara que el dato no es comparable y por que
   - sdd-first entra por adoptabilidad, y su reserva de procedencia [R39] y su factor de bus quedan escritos
   - cada paradigma se deriva de dimensiones enunciadas en este mismo documento y no introduce fuente ni dato nuevo; ninguno se presenta como juicio de calidad ni de idoneidad
   - las cuatro columnas de la seccion 5 usan un predicado **uniforme**: ninguna contesta en una fila *cuando*, en otra *de que habla* y en otra *de quien es*. «Autoridad» se declara en un solo sentido —quien gana ante discrepancia spec↔codigo— y ninguna columna repite lo que dice otra
