@@ -59,9 +59,12 @@ encuentre sin tener la copia local de quien escribió.
   exista en la máquina de quien escribe: no la tiene nadie más.
 - Registro fechado —`historial/`, `experimentos/` y los bloques `[SDD-Check]` de entregas
   anteriores dentro de cualquier documento— conserva la forma de cita de su momento, prosa
-  incluida («clon vendored»), y no se reescribe. Única excepción: fuera de `historial/` y
-  `experimentos/`, una ruta a copia local se reescribe aunque esté en un bloque viejo, porque
-  el check no distingue bloques.
+  incluida («clon vendored»), y no se reescribe. Dos excepciones, las dos fuera de
+  `historial/` y `experimentos/` y por la misma razón —el check no distingue bloques—: una
+  ruta a copia local se reescribe aunque esté en un bloque viejo; y una ruta `.md` que una
+  reorganización de directorios rompe se actualiza a su destino nuevo (`RUTAS_RETIRADAS` de
+  `tools/check_docs.py`), sólo la ruta, sin tocar la prosa del bloque. Dentro de `historial/`
+  y `experimentos/` una ruta retirada no se reescribe: la resuelve ese mapa.
 - `tools/check_docs.py` verifica esta sección (check `ruta-externa`): ninguna ruta a copia
   local, ni en código ni en prosa, y ningún `<repo>` que no esté en `REFERENCIAS.md` o en la
   lista de hermanos. Exentos `historial/` y `experimentos/`.

@@ -6,6 +6,21 @@ Archivo vivo: el trimestre en curso. Las entradas de trimestres cerrados están,
 
 ---
 
+## `CONVENCIONES.md` admite actualizar en bloques `[SDD-Check]` viejos las rutas que rompe una reorganización (2026-11-28) — COMPLETADA
+
+**Acción**: corrección de norma detectada al verificar M-50, aprobada por el usuario. La migración de M-50 actualizó rutas dentro de bloques `[SDD-Check]` de entregas anteriores, que `CONVENCIONES.md` §Citas a fuentes externas declaraba registro fechado no reescribible con una sola excepción (rutas a copia local). La actualización era necesaria —sin ella esas rutas quedaban rotas y `rutas-md`/`links` daban ERROR, por la misma razón que justifica la excepción existente: el check no distingue bloques—, pero la norma no la cubría. Es método por tocar `CONVENCIONES.md` (Principio VI).
+
+### Qué cambió
+- **`CONVENCIONES.md` §Citas a fuentes externas**: la excepción única pasa a dos. Fuera de `historial/` y `experimentos/`, además de una ruta a copia local, se actualiza a su destino nuevo una ruta `.md` que una reorganización de directorios rompe (`RUTAS_RETIRADAS` de `tools/check_docs.py`): sólo la ruta, sin tocar la prosa del bloque. Dentro de `historial/` y `experimentos/` una ruta retirada no se reescribe: la resuelve el mapa.
+
+### Validación
+`./tools/check_docs.py --strict` en verde (0 ERROR, 0 WARN). Alcance de lo que la regla ampara, medido sobre el diff del commit `abbe93e`: 106 líneas de campos de bloques `[SDD-Check]` viejos actualizadas en 16 documentos movidos, todas sólo en rutas. Corrige además lo que dice la entrada siguiente (M-50) en §Validación: las nueve líneas que quedan sin reescribir son menciones en prosa, sin backticks, que el check no ve; las rutas en backticks de esos mismos bloques sí se actualizaron. Esa entrada no se edita: es registro fechado.
+
+### Deuda abierta
+- ninguna
+
+---
+
 ## M-50: reorganización de los tres pilares de contenido, convención de carpetas y enmienda 0.2.6 de la constitución (2026-11-28) — COMPLETADA
 
 **Acción**: segunda y última entrega de M-50 (Pasos 2 a 5, en una sola oleada), aprobada por el usuario (`implementa las mejoras de M-50`). Reorganiza los tres pilares de contenido del repositorio bajo el prefijo unificado `sdd-`, agrupa los análisis de Línea A y Línea B por objeto en subdirectorios de segundo nivel, reubica `PRESENTACION-SDD-DOCS.md` en Línea A, incorpora la regla de nombres y subdivisión de directorios en `CONVENCIONES.md`, enmienda `CONSTITUTION.md` (`0.2.5` → `0.2.6`) para actualizar las rutas `Detalle:` de los Principios III y V sin alterar invariantes, puebla `RUTAS_RETIRADAS` en `tools/check_docs.py` y cierra M-50 migrando su planteo abajo (M-29). Es método por tocar `CONSTITUTION.md`, `CONVENCIONES.md`, `SPECS_REGISTRY.md`, `AGENTS.md`, `REFERENCIAS.md`, `templates/` y `tools/check_docs.py` (Principio VI).
