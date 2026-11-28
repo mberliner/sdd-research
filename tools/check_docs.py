@@ -161,6 +161,39 @@ REGISTROS_FECHADOS = ("historial/", "experimentos/")
 # de este mapa y se suman a REPO_DIRS para que una ruta vieja escrita desde la
 # raiz no pase en silencio como «de otro repositorio».
 RUTAS_RETIRADAS: dict[str, str] = {
+    "comun/ESCENARIOS-QUE-JUSTIFICAN-SDD.md": "sdd-marco-comun/ESCENARIOS-QUE-JUSTIFICAN-SDD.md",
+    "comun/ESTADISTICAS-TENDENCIAS-EVOLUCION.md": "sdd-marco-comun/ESTADISTICAS-TENDENCIAS-EVOLUCION.md",
+    "comun/IMPLEMENTACION-INICIAL-CONTEXTO-ACTUAL.md": "sdd-marco-comun/IMPLEMENTACION-INICIAL-CONTEXTO-ACTUAL.md",
+    "comun/MARCO-COMPARATIVO-DOS-LINEAS.md": "sdd-marco-comun/MARCO-COMPARATIVO-DOS-LINEAS.md",
+    "comun/PRESENTACION-SDD-DOCS.md": "sdd-para-documentacion-investigacion/PRESENTACION-SDD-DOCS.md",
+    "comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md": "sdd-marco-comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md",
+    "comun/SDD-ADAPTATIVO-VS-CASCADA.md": "sdd-marco-comun/SDD-ADAPTATIVO-VS-CASCADA.md",
+    "docs-y-investigacion/00-INDEX.md": "sdd-para-documentacion-investigacion/00-INDEX.md",
+    "docs-y-investigacion/ANALISIS-CASO-CAMPO-1.md": "sdd-para-documentacion-investigacion/casos-y-estudios/ANALISIS-CASO-CAMPO-1.md",
+    "docs-y-investigacion/ANALISIS-EDICION-COLABORATIVA-IA.md": "sdd-para-documentacion-investigacion/casos-y-estudios/ANALISIS-EDICION-COLABORATIVA-IA.md",
+    "docs-y-investigacion/GUIA-INICIO-PROYECTO-INVESTIGACION.md": "sdd-para-documentacion-investigacion/GUIA-INICIO-PROYECTO-INVESTIGACION.md",
+    "docs-y-investigacion/LINEAS-INVESTIGACION.md": "sdd-para-documentacion-investigacion/LINEAS-INVESTIGACION.md",
+    "docs-y-investigacion/NECESIDADES-Y-METRICAS.md": "sdd-para-documentacion-investigacion/NECESIDADES-Y-METRICAS.md",
+    "docs-y-investigacion/PLAN-PRUEBAS.md": "sdd-para-documentacion-investigacion/PLAN-PRUEBAS.md",
+    "software/00-INDEX.md": "sdd-para-software/00-INDEX.md",
+    "software/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md": "sdd-para-software/conceptos-y-patrones/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md",
+    "software/COMPARATIVA-SPECKIT-VS-TESTIGO.md": "sdd-para-software/evaluacion-implementaciones/COMPARATIVA-SPECKIT-VS-TESTIGO.md",
+    "software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md": "sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md",
+    "software/DECISION-ADOPTAR-VS-PORTAR-SPECKIT.md": "sdd-para-software/evaluacion-implementaciones/DECISION-ADOPTAR-VS-PORTAR-SPECKIT.md",
+    "software/LINEAS-INVESTIGACION.md": "sdd-para-software/LINEAS-INVESTIGACION.md",
+    "software/NECESIDADES-Y-METRICAS.md": "sdd-para-software/NECESIDADES-Y-METRICAS.md",
+    "software/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md": "sdd-para-software/evaluacion-implementaciones/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md",
+    "software/PLAN-PRUEBAS.md": "sdd-para-software/PLAN-PRUEBAS.md",
+    "software/RELACION-FR-VS-SC-Y-COBERTURA.md": "sdd-para-software/conceptos-y-patrones/RELACION-FR-VS-SC-Y-COBERTURA.md",
+    "software/RELACION-SPEC-VS-EPICA.md": "sdd-para-software/conceptos-y-patrones/RELACION-SPEC-VS-EPICA.md",
+    "software/SDD-EN-LEGACY-Y-BROWNFIELD.md": "sdd-para-software/conceptos-y-patrones/SDD-EN-LEGACY-Y-BROWNFIELD.md",
+    "software/analisis/ANALISIS-ELEPHANT-GOLDFISH-MODEL.md": "sdd-para-software/implementaciones-sdd/ANALISIS-ELEPHANT-GOLDFISH-MODEL.md",
+    "software/analisis/ANALISIS-KIRO.md": "sdd-para-software/implementaciones-sdd/ANALISIS-KIRO.md",
+    "software/analisis/ANALISIS-OPENSPEC.md": "sdd-para-software/implementaciones-sdd/ANALISIS-OPENSPEC.md",
+    "software/analisis/ANALISIS-SDD-FIRST.md": "sdd-para-software/implementaciones-sdd/ANALISIS-SDD-FIRST.md",
+    "software/analisis/ANALISIS-SPEC-KIT.md": "sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md",
+    "software/analisis/ANALISIS-SUPERPOWERS.md": "sdd-para-software/implementaciones-sdd/ANALISIS-SUPERPOWERS.md",
+    "software/analisis/ANALISIS-TESSL.md": "sdd-para-software/implementaciones-sdd/ANALISIS-TESSL.md",
 }
 
 # Directorios de primer nivel de ESTE repositorio (vigentes en disco mas los
@@ -726,9 +759,9 @@ def annotation_slots(line: str):
     - item de lista que contiene un link markdown: el texto que sigue al link,
       comparado por palabra completa.
 
-    La segunda existe porque `software/00-INDEX.md` anotaba el rol en lista y el
+    La segunda existe porque `sdd-para-software/00-INDEX.md` anotaba el rol en lista y el
     check solo miraba tablas. Se exige el link a proposito: es lo que distingue una
-    entrada de indice de la prosa. `docs-y-investigacion/00-INDEX.md` dice «Un modelo
+    entrada de indice de la prosa. `sdd-para-documentacion-investigacion/00-INDEX.md` dice «Un modelo
     operativo SDD liviano» en un parrafo suelto, y escanear cualquier linea de
     contenido —la forma en que M-23 estaba enunciada— lo habria marcado.
     """
@@ -919,7 +952,7 @@ def emitted_check_ids() -> set[str]:
 def check_constitucion(rep: Report) -> None:
     """Cada principio declara `Verificador:` con checks existentes o `ninguno` (M-15).
 
-    Portado de sdd-first [R39] (`software/ANALISIS-SDD-FIRST.md`, C1), donde el
+    Portado de sdd-first [R39] (`sdd-para-software/implementaciones-sdd/ANALISIS-SDD-FIRST.md`, C1), donde el
     principio declara el paso de pipeline que lo activa y el pipeline verifica
     que ese paso este cableado. Lo que produce no es enforcement universal —hay
     principios que un repositorio documental no puede mecanizar— sino
@@ -1419,10 +1452,10 @@ AUTOTEST_CASOS: list[tuple[str, list[tuple], bool, list[tuple[str, str]]]] = [
     # (id, operaciones, con --staged, hallazgos esperados como (severidad, check))
     ("base", [], False, []),
     ("base-staged", [], True, []),
-    ("spec-coverage", [("write", "comun/SIN-SPEC.md", "# Sin spec\n")], False, [("ERROR", "spec-coverage")]),
+    ("spec-coverage", [("write", "sdd-marco-comun/SIN-SPEC.md", "# Sin spec\n")], False, [("ERROR", "spec-coverage")]),
     ("links", [("append", "README.md", "\n[x](NO-EXISTE.md)\n")], False, [("ERROR", "links")]),
     ("links-en-codigo", [("append", "README.md", "\n`[x](NO-EXISTE.md)`\n")], False, []),
-    ("rutas-md", [("append", "README.md", "\n`comun/NO-EXISTE.md`\n")], False, [("ERROR", "rutas-md")]),
+    ("rutas-md", [("append", "README.md", "\n`sdd-marco-comun/NO-EXISTE.md`\n")], False, [("ERROR", "rutas-md")]),
     # Mapa de rutas retiradas (M-50): valida en historial/, rota en historial/ y prohibida en doc vivo.
     ("rutas-md-retirada-historial",
      [("replace", "tools/check_docs.py", "RUTAS_RETIRADAS: dict[str, str] = {\n",
@@ -1528,8 +1561,20 @@ def _rmtree(path: Path) -> None:
     shutil.rmtree(path, onerror=forzar)
 
 
+def _clean_git_env() -> dict[str, str]:
+    """Entorno sin variables `GIT_*` heredadas de un hook (p. ej. en un `git worktree`)."""
+    return {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+
+
 def _git_en(cwd: Path, *args: str) -> None:
-    subprocess.run(["git", *args], cwd=str(cwd), check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run(
+        ["git", *args],
+        cwd=str(cwd),
+        env=_clean_git_env(),
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
 
 
 def _correr_caso(base: Path, caso: tuple) -> str | None:
@@ -1557,7 +1602,7 @@ def _correr_caso(base: Path, caso: tuple) -> str | None:
                     return f"caso desactualizado: `{args[0]}` ya no contiene el texto que el caso reemplaza"
                 path.write_bytes(texto.replace(args[1], args[2], 1).encode("utf-8"))
         cmd = [sys.executable, str(d / "tools" / "check_docs.py")] + (["--staged"] if staged else [])
-        out = subprocess.run(cmd, cwd=str(d), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
+        out = subprocess.run(cmd, cwd=str(d), env=_clean_git_env(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
         salida = out.stdout.decode("utf-8", errors="replace").splitlines()
         hallado = sorted(m.groups() for ln in salida for m in [HALLAZGO.match(ln)] if m)
         if hallado != sorted(esperado):

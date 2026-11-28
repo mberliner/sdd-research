@@ -11,8 +11,8 @@
 > (alcance por documento).
 
 Repositorio de investigación sobre Spec-Driven Development en dos líneas paralelas —
-`docs-y-investigacion/` (línea A) y `software/` (línea B); la diferencia entre ambas es
-SSOT de `comun/MARCO-COMPARATIVO-DOS-LINEAS.md`. Hay git desde 2026-07-31 y **no hay CI**: la única
+`sdd-para-documentacion-investigacion/` (línea A) y `sdd-para-software/` (línea B); la diferencia entre ambas es
+SSOT de `sdd-marco-comun/MARCO-COMPARATIVO-DOS-LINEAS.md`. Hay git desde 2026-07-31 y **no hay CI**: la única
 verificación determinista es `tools/check_docs.py`, que corre a pedido y también en cada commit
 —vía el gate `tools/githooks/pre-commit`, desde 2026-08-15— y cubre cinco de los siete
 principios (`CONSTITUTION.md`, campo `Verificador:`). Todo lo demás de este protocolo es humano.
@@ -37,7 +37,7 @@ principios (`CONSTITUTION.md`, campo `Verificador:`). Todo lo demás de este pro
 
 - MUST preguntar al usuario si la spec tiene ambigüedad, en lugar de interpretar.
 - MUST NOT anticipar ambigüedad agregando texto a la spec sin aprobación.
-- MAY marcar incertidumbre puntual dentro de un borrador con `[NEEDS CLARIFICATION: <pregunta>]` cuando no bloquea el resto del trabajo. Si el trabajo siguió sobre una lectura provisional, SHOULD escribirla junto con lo que se rehace si resulta equivocada: `[NEEDS CLARIFICATION: <pregunta> | asumido: <lectura provisional> | costo: <qué se rehace si está mal>]` (forma del `Ruling:` de Superpowers [R37], `software/analisis/ANALISIS-SUPERPOWERS.md` C7). El marcador es grep-able y MUST resolverse antes de considerar el documento `Activo`. Convención adoptada de GitHub Spec Kit [R10] (ver `software/analisis/ANALISIS-SPEC-KIT.md`, C2).
+- MAY marcar incertidumbre puntual dentro de un borrador con `[NEEDS CLARIFICATION: <pregunta>]` cuando no bloquea el resto del trabajo. Si el trabajo siguió sobre una lectura provisional, SHOULD escribirla junto con lo que se rehace si resulta equivocada: `[NEEDS CLARIFICATION: <pregunta> | asumido: <lectura provisional> | costo: <qué se rehace si está mal>]` (forma del `Ruling:` de Superpowers [R37], `sdd-para-software/implementaciones-sdd/ANALISIS-SUPERPOWERS.md` C7). El marcador es grep-able y MUST resolverse antes de considerar el documento `Activo`. Convención adoptada de GitHub Spec Kit [R10] (ver `sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md`, C2).
 
 ## Post-generación (salida obligatoria)
 
@@ -62,7 +62,7 @@ MUST — toda entrega cierra con este bloque:
 - Riesgos/reservas: <texto breve>
 ```
 
-- `Cobertura` espeja el *coverage mapping* de `/speckit.analyze` [R10]: declara si todo requisito o afirmación del cambio queda respaldado por un derivado/tarea, o lista los huecos. Convención adoptada de GitHub Spec Kit (ver `software/analisis/ANALISIS-SPEC-KIT.md`, C1).
+- `Cobertura` espeja el *coverage mapping* de `/speckit.analyze` [R10]: declara si todo requisito o afirmación del cambio queda respaldado por un derivado/tarea, o lista los huecos. Convención adoptada de GitHub Spec Kit (ver `sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md`, C1).
 - `Deuda arrastrada` lista lo diferido; MUST re-explicitarse en entregas siguientes hasta resolverse (anti-cascada). Derivado del experimento B-06 (`experimentos/b06-circuito-testigo/RESULTADO-EXPERIMENTO-B6.md`).
   - Lo diferido MUST vivir en un solo lugar, y el campo —igual que la sección «Deuda abierta» de `historial/sdd.md`— lo cita por ID o ruta en vez de describirlo: método en `agenda/MEJORAS-METODO.md` (`M-NN`, o viñeta fechada dentro de uno); pregunta de investigación en `agenda/BACKLOG-INVESTIGACION.md` (`#N`); edición pendiente de un documento en el `Deuda arrastrada` de su último `[SDD-Check]` (ruta); diseño de un experimento en su `EXPERIMENTO-*.md` (ID). Re-explicitar es que el ID siga abierto donde vive. Un límite declarado sin remedio no es deuda: vive en el artefacto que lo declara.
 

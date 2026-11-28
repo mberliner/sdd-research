@@ -1,6 +1,6 @@
 # Constitución del proyecto
 
-**Versión:** 0.2.5 | **Ratificada:** 2026-07-31 | **Última enmienda:** 2026-10-06
+**Versión:** 0.2.6 | **Ratificada:** 2026-07-31 | **Última enmienda:** 2026-11-28
 
 ## Preámbulo
 
@@ -33,7 +33,7 @@ Un cambio en un SSOT obliga a revisar sus derivados, y un resultado que responde
 
 - **Enforcement:** sección «Propagacion» de `templates/RESULTADO-EXPERIMENTO.md` (tres checks); campo `Derivados a revisar` del bloque `[SDD-Check]`.
 - **Verificador:** `ninguno` — candidato registrado como `M-16` en `agenda/MEJORAS-METODO.md`.
-- **Detalle:** `SPECS_REGISTRY.md` (regla de propagación), `comun/SDD-ADAPTATIVO-VS-CASCADA.md` (por qué el circuito es bidireccional).
+- **Detalle:** `SPECS_REGISTRY.md` (regla de propagación), `sdd-marco-comun/SDD-ADAPTATIVO-VS-CASCADA.md` (por qué el circuito es bidireccional).
 
 ### IV. Documento autorado, spec registrada
 
@@ -49,7 +49,7 @@ Un experimento se pre-registra antes de producir su dato: hipótesis, definició
 
 - **Enforcement:** régimen de sellado y enmiendas de los runbooks; campo `validacion` de las specs de `experimentos/`.
 - **Verificador:** `ninguno` — el sellado es una promesa sobre el orden temporal entre pensar y ver, y nada mecánico de este repositorio lo observa.
-- **Detalle:** `templates/EXPERIMENTO.md`, `templates/RESULTADO-EXPERIMENTO.md`, `docs-y-investigacion/PLAN-PRUEBAS.md` y `software/PLAN-PRUEBAS.md`.
+- **Detalle:** `templates/EXPERIMENTO.md`, `templates/RESULTADO-EXPERIMENTO.md`, `sdd-para-documentacion-investigacion/PLAN-PRUEBAS.md` y `sdd-para-software/PLAN-PRUEBAS.md`.
 
 ### VI. Separación método y contenido
 

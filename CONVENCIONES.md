@@ -69,6 +69,17 @@ encuentre sin tener la copia local de quien escribió.
 ## Nombres
 
 - Documentos: mayúsculas, separados por guión (ej. `PLAN-PRUEBAS.md`).
+- Directorios de contenido (primer y segundo nivel): `kebab-case` en minúsculas, sin tildes,
+  español descriptivo orientado al contenido. Los tres pilares de contenido comparten prefijo
+  `sdd-`: `sdd-marco-comun/` para lo transversal y `sdd-para-<dominio>/` para cada línea
+  (`sdd-para-documentacion-investigacion/`, `sdd-para-software/`). Profundidad máxima de dos
+  niveles para contenido (`<pilar>/<subcarpeta>/DOC.md`). Los documentos se agrupan en
+  subdirectorios por objeto/tema, no por prefijo del nombre de archivo (`ANALISIS-`,
+  `COMPARATIVA-`, `RELACION-`).
+- Criterio de subdivisión: abrir un subdirectorio cuando una carpeta mezcla al menos dos
+  familias distintas de documentos y se cumple al menos una de dos condiciones: (a) la familia
+  a separar ya reúne 3–4 archivos, o (b) separa claramente el núcleo de una línea de una serie
+  extensible de análisis externos. No crear subcarpetas para un único documento.
 - Carpetas de `experimentos/`: `<id en minúscula sin guión><guión><nombre corto>`, donde el
   nombre corto sale del título del documento de diseño y no se inventa. Cuándo corresponde
   abrir una, y qué necesita spec adentro: `SPECS_REGISTRY.md` §Reglas globales.

@@ -34,7 +34,7 @@ Las clausulas `incluye`/`excluye` suelen justificarse con el estado del experime
 
 **2. El SSOT dueño de la hipótesis, y sus derivados** — estructural, sin grep:
 
-Identificar en el diseño del experimento qué SSOT enuncia la hipótesis, y en la tabla SSOT de `SPECS_REGISTRY.md` quién lo referencia. MUST sincronizarse el SSOT **antes** que sus derivados. Este check es el único que ve a los documentos que afirman el estado **sin haberlo declarado como deuda** — que es como `software/LINEAS-INVESTIGACION.md` quedó atrás de su propio derivado al cerrar B-07.
+Identificar en el diseño del experimento qué SSOT enuncia la hipótesis, y en la tabla SSOT de `SPECS_REGISTRY.md` quién lo referencia. MUST sincronizarse el SSOT **antes** que sus derivados. Este check es el único que ve a los documentos que afirman el estado **sin haberlo declarado como deuda** — que es como `sdd-para-software/LINEAS-INVESTIGACION.md` quedó atrás de su propio derivado al cerrar B-07.
 
 **3. Quien declaró estar esperando** — grep, captura lo lejano:
 

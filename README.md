@@ -15,13 +15,13 @@ separadas, con backlog y metrica propios:
 - **Software** — lo que importa es el comportamiento correcto, la seguridad, la confiabilidad
   y la entrega continua.
 
-En que se diferencian, en detalle: [comun/MARCO-COMPARATIVO-DOS-LINEAS.md](comun/MARCO-COMPARATIVO-DOS-LINEAS.md).
+En que se diferencian, en detalle: [sdd-marco-comun/MARCO-COMPARATIVO-DOS-LINEAS.md](sdd-marco-comun/MARCO-COMPARATIVO-DOS-LINEAS.md).
 
 ## Por donde empezar
 
 - [00-INDEX.md](./00-INDEX.md) — el mapa completo: donde esta cada cosa y en que orden leerla.
 - [CONSTITUTION.md](./CONSTITUTION.md) — los principios que el proyecto no negocia.
-- [docs-y-investigacion/](./docs-y-investigacion) y [software/](./software) — el trabajo de cada linea.
+- [sdd-para-documentacion-investigacion/](./sdd-para-documentacion-investigacion) y [sdd-para-software/](./sdd-para-software) — el trabajo de cada línea.
 
 Si venis a escribir o modificar algo, el protocolo esta en [AGENTS.md](./AGENTS.md) y el alcance
 de cada documento en [SPECS_REGISTRY.md](./SPECS_REGISTRY.md).

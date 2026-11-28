@@ -27,8 +27,8 @@ La tabla ordena por estado: **items abiertos primero**, por prioridad; cerrados 
 | M-03 | Playbooks agnósticos de asistente (`analyze`, `clarify`) | media | Propuesta | testigo `docs/playbooks/` | `playbooks/` + wrappers |
 | M-04 | Formato y compactación de documentos | media | Propuesta | testigo `docs/SPEC-FORMAT.md` | doc nuevo + migración |
 | M-06 | Modelo de confianza confirmado/inferido/gap | media | Propuesta | [R25] | convención de Línea A |
-| M-16 | Verificar `Derivados a revisar` contra el disco y la tabla SSOT | media | Propuesta | sdd-first [R39] (`../software/analisis/ANALISIS-SDD-FIRST.md` C2) | `../tools/check_docs.py` |
-| M-17 | Portar el modelo de skills multi-asistente desde una fuente única | media | Propuesta | sdd-first [R39] (`../software/analisis/ANALISIS-SDD-FIRST.md` C5) | contraparte de M-03 |
+| M-16 | Verificar `Derivados a revisar` contra el disco y la tabla SSOT | media | Propuesta | sdd-first [R39] (`../sdd-para-software/implementaciones-sdd/ANALISIS-SDD-FIRST.md` C2) | `../tools/check_docs.py` |
+| M-17 | Portar el modelo de skills multi-asistente desde una fuente única | media | Propuesta | sdd-first [R39] (`../sdd-para-software/implementaciones-sdd/ANALISIS-SDD-FIRST.md` C5) | contraparte de M-03 |
 | M-39 | Qué MUST del protocolo se sostienen sólo por disciplina no está escrito en ningún lado | media | Propuesta (2026-08-30) | [R40] Fase 37; barrido propio del 2026-08-30 | `../CONSTITUTION.md` §Límite honesto o documento nuevo |
 | M-41 | Un diff dirigido que lee sólo el CHANGELOG no ve un documento agregado sin línea de changelog | media | Propuesta (2026-09-05) | Spec Kit [R10] (`spec-persistence.md` invisible al diff del 2026-07-10) | `../AGENTS.md` o procedimiento propio de re-consulta de fuentes |
 | M-45 | Cada experimento con `n` chico vuelve a elegir su regla de comparación desde cero | media | Propuesta (2026-09-07) | B-07 (relajación del 2026-07-29) y revisión pre-sello de B-09 (2026-09-07) | `../templates/EXPERIMENTO.md` §Criterio de exito |
@@ -36,16 +36,16 @@ La tabla ordena por estado: **items abiertos primero**, por prioridad; cerrados 
 | M-47 | Una ruta absoluta escrita en prosa no la ve `ruta-externa` | baja | Propuesta (2026-10-06) | deuda de la entrada «`ruta-externa` mira la prosa» de `../historial/sdd.md` | `../tools/check_docs.py` (`ruta-externa`) |
 | M-48 | El estado «sellado» no existe en el registro, y la excepción de emoticones lo mantiene a mano | baja | Propuesta (2026-10-06) | deuda de la misma entrada (M-08) | `../SPECS_REGISTRY.md` + `../tools/check_docs.py` (`EMOJI_SELLADOS`) |
 | M-01 | Backstop determinista de documentación (`check_docs.py`) | alta | **Hecha** (Fase 10) | testigo `../tools/check_traceability.py` | `../tools/check_docs.py` + `../AGENTS.md` |
-| M-05 | Limpiar encabezados que restatan su alcance | baja | **Hecha** (2026-08-23) | regla de alcance, Fase 8 | `../software/RELACION-SPEC-VS-EPICA.md` |
-| M-07 | Revisar la premisa "sin CI" tras el versionado | baja | **Hecha** (2026-08-15) | Fase 8 | `../AGENTS.md`, `../comun/IMPLEMENTACION-INICIAL-CONTEXTO-ACTUAL.md` |
+| M-05 | Limpiar encabezados que restatan su alcance | baja | **Hecha** (2026-08-23) | regla de alcance, Fase 8 | `../sdd-para-software/conceptos-y-patrones/RELACION-SPEC-VS-EPICA.md` |
+| M-07 | Revisar la premisa "sin CI" tras el versionado | baja | **Hecha** (2026-08-15) | Fase 8 | `../AGENTS.md`, `../sdd-marco-comun/IMPLEMENTACION-INICIAL-CONTEXTO-ACTUAL.md` |
 | M-08 | Decidir qué hacer con los emoticones de `PREREG-B7.md` | baja | **Hecha** (2026-10-06) | Fase 8 | decisión del usuario |
 | M-09 | Señales de duplicación entre SSOTs (`ssot-collision`, `sdd-check-fields`) | alta | **Hecha** (Fase 12) | Fase 11 | `../tools/check_docs.py` |
 | M-10 | Verificar rutas escritas en backticks, no solo links markdown | alta | **Hecha** (Fase 12) | Fase 11 | `../tools/check_docs.py` |
 | M-11 | Validar la tabla SSOT contra el disco y contra las specs | media | **Hecha** (Fase 13) | Fase 11 | `../tools/check_docs.py` |
 | M-12 | Higiene de archivo: CRLF mezclado, BOM, newline final | media | **Hecha** (Fase 13) | Fase 11 | `../tools/check_docs.py` |
 | M-13 | `deriva_de` apunta a documentos que no son SSOT | media | **Hecha** (2026-08-03) | relevamiento 2026-08-02, completado 2026-08-03 | `../SPECS_REGISTRY.md` + `../tools/check_docs.py` |
-| M-14 | Índices de línea duplicaban `proposito`/`estado` fuera del registro | media | **Hecha** (2026-08-03) | auditoría de coherencia 2026-08-03 | `../SPECS_REGISTRY.md` + `../software/00-INDEX.md` |
-| M-15 | Cada principio declara un verificador ejecutable, o declara que no tiene | alta | **Hecha** (2026-08-15) | sdd-first [R39] (`../software/analisis/ANALISIS-SDD-FIRST.md` C1) | `../CONSTITUTION.md` + `../tools/check_docs.py` |
+| M-14 | Índices de línea duplicaban `proposito`/`estado` fuera del registro | media | **Hecha** (2026-08-03) | auditoría de coherencia 2026-08-03 | `../SPECS_REGISTRY.md` + `../sdd-para-software/00-INDEX.md` |
+| M-15 | Cada principio declara un verificador ejecutable, o declara que no tiene | alta | **Hecha** (2026-08-15) | sdd-first [R39] (`../sdd-para-software/implementaciones-sdd/ANALISIS-SDD-FIRST.md` C1) | `../CONSTITUTION.md` + `../tools/check_docs.py` |
 | M-18 | Ningún documento `Activo` conserva un `[NEEDS CLARIFICATION]` abierto | alta | **Hecha** (2026-08-15) | resultado de M-15: Principio VII sin verificador | `../tools/check_docs.py` + `../CONSTITUTION.md` |
 | M-19 | Cablear el backstop al commit, fail-closed y versionado | alta | **Hecha** (2026-08-15) | pendiente de M-01; `BACKLOG-INVESTIGACION.md` alta #4 | `../tools/githooks/pre-commit` + check `gate` |
 | M-20 | Verificador del Principio VI (cambio de método ⇒ entrada de historial) | alta | **Hecha** (2026-08-15) | pendiente de M-01; resultado de M-15 | `../tools/check_docs.py` (`metodo-historial`) |
@@ -63,12 +63,13 @@ La tabla ordena por estado: **items abiertos primero**, por prioridad; cerrados 
 | M-35 | Las 195 casillas de `validacion` del registro nunca se marcaron y nada las mira | alta | **Hecha** (2026-10-06) | auditoría propia del 2026-08-30 | `../SPECS_REGISTRY.md` + `../AGENTS.md` (bloque `[SDD-Check]`) |
 | M-37 | El nivel «Extendida» y el campo `refresh` están declarados y no los usa ninguna spec | baja | **Hecha** (2026-10-07) | auditoría propia del 2026-08-30 | `../SPECS_REGISTRY.md` |
 | M-38 | Seis encabezados del registro escriben un directorio que no existe | baja | **Hecha** (2026-10-07) | auditoría propia del 2026-08-30 | `../SPECS_REGISTRY.md` + `../tools/check_docs.py` |
-| M-40 | La enumeración de «qué es método» del Principio VI deja afuera a `CONVENCIONES.md`, y el verificador la copia fiel | alta | **Hecha** (2026-10-06) | sdd-first [R39] (`../software/analisis/ANALISIS-SDD-FIRST.md` C8, patrón 2); sonda propia del 2026-09-05 | `../CONSTITUTION.md` Principio VI + `../tools/check_docs.py` (`METODO_FILES`) |
-| M-42 | El marcador `[NEEDS CLARIFICATION]` registra la pregunta y no lo que se asumió ni lo que cuesta si está mal | media | **Hecha** (2026-10-07) | Superpowers [R37] v6.3.0 (forma del `Ruling:`; `../software/analisis/ANALISIS-SUPERPOWERS.md` C7) | `../AGENTS.md` §Disambiguación |
+| M-40 | La enumeración de «qué es método» del Principio VI deja afuera a `CONVENCIONES.md`, y el verificador la copia fiel | alta | **Hecha** (2026-10-06) | sdd-first [R39] (`../sdd-para-software/implementaciones-sdd/ANALISIS-SDD-FIRST.md` C8, patrón 2); sonda propia del 2026-09-05 | `../CONSTITUTION.md` Principio VI + `../tools/check_docs.py` (`METODO_FILES`) |
+| M-42 | El marcador `[NEEDS CLARIFICATION]` registra la pregunta y no lo que se asumió ni lo que cuesta si está mal | media | **Hecha** (2026-10-07) | Superpowers [R37] v6.3.0 (forma del `Ruling:`; `../sdd-para-software/implementaciones-sdd/ANALISIS-SUPERPOWERS.md` C7) | `../AGENTS.md` §Disambiguación |
 | M-43 | El protocolo se declara cross-asistente y nadie verificó que lo sea | media | **Hecha** (2026-10-07) | [R56] (portabilidad de specs entre agentes) | `../AGENTS.md` (encabezado y §Excepciones) |
 | M-44 | Los índices de línea no listan experimentos, y eso nunca se escribió | baja | **Hecha** (2026-09-06) | fricción al abrir B-09: hubo que decidirlo de hecho, sin norma donde apoyarse | `../SPECS_REGISTRY.md` (spec de los dos índices de línea) |
-| M-46 | Una tabla comparativa puede tener columnas cuyo encabezado no responde la misma pregunta en todas las filas, y nada lo mira | media | **Hecha** (2026-09-07) | revisión del usuario sobre §5 de `../software/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md` (2026-09-07) | `../SPECS_REGISTRY.md` (spec de ese documento) |
+| M-46 | Una tabla comparativa puede tener columnas cuyo encabezado no responde la misma pregunta en todas las filas, y nada lo mira | media | **Hecha** (2026-09-07) | revisión del usuario sobre §5 de `../sdd-para-software/evaluacion-implementaciones/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md` (2026-09-07) | `../SPECS_REGISTRY.md` (spec de ese documento) |
 | M-49 | La tabla de regresión del backstop sólo corre cuando el commit toca `tools/`, y sus casos dependen del texto de los documentos | media | **Hecha** (2026-10-07) | M-30 pieza 2: la rotación dejó tres casos desactualizados y el gate no lo vio | `../tools/check_docs.py` (`autotest-anclas`) |
+| M-50 | Simplificación de directorios con nombres descriptivos, agrupación por subdirectorios y auditoría de encaje contenido↔carpeta | media | **Hecha** (2026-11-28) | auditoría de diseño de directorios del 2026-11-28 (a pedido del usuario) | estructura de carpetas + `../CONSTITUTION.md` + `../CONVENCIONES.md` + `../SPECS_REGISTRY.md` + índices + `../tools/check_docs.py` |
 
 ---
 
@@ -82,7 +83,7 @@ Declaración de la spec que gobierna la edición (`.sdd/current-doc`) más un ho
 
 Reserva: en un repo documental la fricción puede ser desproporcionada. Conviene medirla, no asumirla.
 
-**Corrección de diseño incorporada el 2026-08-15 (origen: sdd-first [R39], `../software/analisis/ANALISIS-SDD-FIRST.md` C3).** El chequeo de mtime del párrafo anterior MUST NOT implementarse: se implementó en sdd-first y falló en las dos direcciones —bloqueó flujo legítimo (una spec trabajada en varios commits, `git checkout`, `clone`, y el ciclo stash/restore del propio `pre-commit`, que renueva mtimes) y no detuvo a nadie, porque un `touch` lo satisfacía. El criterio que lo reemplazó es de **contenido**: la spec declarada debe existir, figurar en el registro con un estado que habilite trabajo, y tener al menos un requisito con texto propio además del keyword; los placeholders de la plantilla no cuentan. Se conserva el enunciado original arriba, tachado por esta nota y no borrado, porque el error es el dato. Tres modos de falla adicionales ya documentados por esa fuente y transferibles a `.sdd/current-doc`: el gate debe fallar cerrado incluso sobre un harness fail-open; la escritura por `Bash` escapa a todo hook `PreToolUse` y se cubre corriendo la capa al commit, no parseando la línea de comandos; un reset post-commit evita que una declaración quede vigente por descuido.
+**Corrección de diseño incorporada el 2026-08-15 (origen: sdd-first [R39], `../sdd-para-software/implementaciones-sdd/ANALISIS-SDD-FIRST.md` C3).** El chequeo de mtime del párrafo anterior MUST NOT implementarse: se implementó en sdd-first y falló en las dos direcciones —bloqueó flujo legítimo (una spec trabajada en varios commits, `git checkout`, `clone`, y el ciclo stash/restore del propio `pre-commit`, que renueva mtimes) y no detuvo a nadie, porque un `touch` lo satisfacía. El criterio que lo reemplazó es de **contenido**: la spec declarada debe existir, figurar en el registro con un estado que habilite trabajo, y tener al menos un requisito con texto propio además del keyword; los placeholders de la plantilla no cuentan. Se conserva el enunciado original arriba, tachado por esta nota y no borrado, porque el error es el dato. Tres modos de falla adicionales ya documentados por esa fuente y transferibles a `.sdd/current-doc`: el gate debe fallar cerrado incluso sobre un harness fail-open; la escritura por `Bash` escapa a todo hook `PreToolUse` y se cubre corriendo la capa al commit, no parseando la línea de comandos; un reset post-commit evita que una declaración quede vigente por descuido.
 
 **Nota de diseño a investigar (2026-08-24).** El gate no puede exigir spec para todo `.md` editado: tiene que replicar el criterio de `../SPECS_REGISTRY.md` §Docs excluidos antes de bloquear, o corta flujo legítimo sobre material exento —material fuente externo (no autorado; desde 2026-10-05 ni siquiera vive en el repositorio), `EXPERIMENTO-*.md`/`RESULTADO-EXPERIMENTO-*.md` generados desde template, notas de sesión sin estructura formal, archivos fuente originales. El caso fino es `experimentos/`: no alcanza con el prefijo de carpeta, porque un runbook de método (`PRUEBA-*.md`) vive ahí sin derivar de ningún template y sí necesita spec — el criterio real es «¿la estructura la fija un template del proyecto, o su autor?», ya escrito en esa sección y no re-derivable por regla de ruta simple. Sin este filtro, la primera vez que el gate corra sobre una edición a material fuente externo o a un experimento generado, el falso bloqueo lo va a descubrir por fricción — precedente ya vivido con M-21.
 
@@ -114,7 +115,7 @@ Clasificar cada afirmación como *confirmada* (evidencia directa), *inferida* (p
 
 El bloque `[SDD-Check]` declara `Derivados a revisar` y `Cobertura` en prosa que escribe el autor de la entrega sobre sí mismo. Nada verifica que los derivados nombrados existan, ni que un cambio en un SSOT haya nombrado a los suyos.
 
-Origen: sdd-first [R39] SPEC-024, que cerró el hueco equivalente del lado del código —un requisito «verde» sobre un test que prueba otra cosa— exigiendo que el ID del FR aparezca como token completo dentro del archivo de test, con el cuidado explícito de no usar substring (`FR-1` dentro de `FR-10`). Ver `../software/analisis/ANALISIS-SDD-FIRST.md` C2.
+Origen: sdd-first [R39] SPEC-024, que cerró el hueco equivalente del lado del código —un requisito «verde» sobre un test que prueba otra cosa— exigiendo que el ID del FR aparezca como token completo dentro del archivo de test, con el cuidado explícito de no usar substring (`FR-1` dentro de `FR-10`). Ver `../sdd-para-software/implementaciones-sdd/ANALISIS-SDD-FIRST.md` C2.
 
 Reserva antes de aprobarla: en un repo documental el vínculo requisito→verificador no tiene análogo tan limpio como FR→test, así que el alcance realista es el par SSOT→derivado registrado en `../SPECS_REGISTRY.md`, no la adecuación de la revisión.
 
@@ -130,7 +131,7 @@ Consecuencia para este ítem, y cambió el 2026-08-30: **M-16 está bloqueada po
 
 ### M-17 — Portar el modelo de skills multi-asistente desde una fuente única
 
-Contraparte concreta de M-03, que declara la incoherencia (investigamos SDD multi-asistente y el tooling es Claude-only) pero no el mecanismo. sdd-first sirve siete skills a cuatro asistentes desde una fuente única: playbook agnóstico como SSOT del contenido, `SKILL.md` fuente como wrapper, y adaptadores generados y committeados con cabecera «NO EDITAR A MANO». Sin symlinks a propósito: se degradan en Windows sin Developer Mode. Detalle en `sdd-first:docs/SKILLS-MULTITOOL.md`; lectura en `../software/analisis/ANALISIS-SDD-FIRST.md` C5.
+Contraparte concreta de M-03, que declara la incoherencia (investigamos SDD multi-asistente y el tooling es Claude-only) pero no el mecanismo. sdd-first sirve siete skills a cuatro asistentes desde una fuente única: playbook agnóstico como SSOT del contenido, `SKILL.md` fuente como wrapper, y adaptadores generados y committeados con cabecera «NO EDITAR A MANO». Sin symlinks a propósito: se degradan en Windows sin Developer Mode. Detalle en `sdd-first:docs/SKILLS-MULTITOOL.md`; lectura en `../sdd-para-software/implementaciones-sdd/ANALISIS-SDD-FIRST.md` C5.
 
 Reserva: portarlo trae un generador en Python, dependencia que hoy solo tiene `check_docs.py`. Decidir M-03 primero — sin playbooks que servir, no hay nada que generar.
 
@@ -291,7 +292,7 @@ Dos reservas:
 
 Este repositorio re-consulta cuatro repositorios y cada re-consulta produce un diff dirigido contra el análisis correspondiente. El procedimiento no está escrito en ningún lado: se improvisa cada vez, y el `[SDD-Check]` de la entrega declara después qué se leyó.
 
-El del 2026-07-10 declaró el suyo con honestidad —«diff basado en CHANGELOG + spec-driven.md»— y esa declaración es exactamente el registro de su punto ciego. `docs/concepts/spec-persistence.md` estaba en el árbol de Spec Kit desde el 2026-06-09, un mes antes de ese corte, y no aparece en el análisis: **un documento agregado sin línea de changelog es invisible a un diff que lee el changelog**. Lo que se perdió no era menor — es la sección que califica la tesis central de la fuente (`../software/analisis/ANALISIS-SPEC-KIT.md` C6) y la que da vocabulario upstream al eje que nuestra comparativa ya usaba (C7).
+El del 2026-07-10 declaró el suyo con honestidad —«diff basado en CHANGELOG + spec-driven.md»— y esa declaración es exactamente el registro de su punto ciego. `docs/concepts/spec-persistence.md` estaba en el árbol de Spec Kit desde el 2026-06-09, un mes antes de ese corte, y no aparece en el análisis: **un documento agregado sin línea de changelog es invisible a un diff que lee el changelog**. Lo que se perdió no era menor — es la sección que califica la tesis central de la fuente (`../sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md` C6) y la que da vocabulario upstream al eje que nuestra comparativa ya usaba (C7).
 
 Es una instancia de la clase 4 de `sdd-first:docs/PATRONES.md` («la carpeta que existe y ningún paso mira») aplicada a un procedimiento humano en vez de a un pipeline: el directorio estaba, el paso no lo visitaba, y el resultado salió en verde durante dos meses.
 
@@ -340,6 +341,7 @@ Alternativas que se evaluaron y se dejaron afuera, para no volver a discutirlas 
 | Adaptadores por asistente para sostener la declaración cross-asistente de `AGENTS.md` | `../historial/sdd.md`, «M-43: `AGENTS.md` declara cross-asistente sólo lo comprobado» |
 | Chequeo de mtime en el gate de autoría | M-02, «Corrección de diseño incorporada el 2026-08-15» |
 | Las tres salidas de la primera redacción de M-36 | M-36, «Descartado con motivo» |
+| Alternativas de reorganización de directorios (`frameworks-sdd/`, `marco-comun-sdd/`, `sdd-para-documentacion/`, `comparativas-y-decisiones/`, renombrar `templates/`/`tools/`, anidar `experimentos/`, doc aparte) y de tratamiento de rutas viejas (eximir registros, reescribirlos, `RETIRED_DIRS` sin mapa) | `../historial/sdd.md`, «M-50: reorganización de los tres pilares de contenido, convención de carpetas y enmienda 0.2.6 de la constitución» |
 
 ---
 
@@ -383,3 +385,4 @@ Cada uno vive entero en `../historial/sdd.md` —planteo, ejecucion, validacion 
 | M-44 | «M-44 — Los indices de linea no listan experimentos, y eso nunca se escribio» |
 | M-46 | «M-46 — Una columna comparativa que no responde la misma pregunta en todas las filas» |
 | M-49 | «M-49: el backstop verifica en cada pasada que las anclas de su tabla de regresión sigan existiendo» |
+| M-50 | «M-50: reorganización de los tres pilares de contenido, convención de carpetas y enmienda 0.2.6 de la constitución» |

@@ -71,7 +71,7 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - **Los runbooks de método NO están exentos (aclarado 2026-07-30).** Un runbook (`PRUEBA-*.md`) vive en `experimentos/` pero **no deriva de ningún template**: es un documento autorado de protocolo de medición, con definición operacional, roles y fases. Al no ser generado desde template, la exención de arriba no lo alcanza y MUST tener spec registrada. Hueco detectado el 2026-07-30: los dos runbooks de B-07 estaban sin spec y se venian modificando, contra la regla global «todo cambio documental MUST mapearse a una spec registrada». Criterio para clasificar un `.md` de `experimentos/`: ¿su estructura la fija un template del proyecto? Exento. ¿La fija su autor? Necesita spec.
   - **Excepcion dentro de la excepción (aclarado 2026-08-03, M-13; extendida a `RESULTADO-EXPERIMENTO-*.md` el 2026-08-22): un documento exento citado como `deriva_de` por otro documento MUST tener entrada minima** (`path`, `proposito`, `ssot_level: SSOT`, `owner`, `validacion`) en este registro, aunque conserve la exención de `incluye`/`excluye` detallados. Motivo: `deriva_de` MUST apuntar a un origen con `ssot_level` verificable (ver §Campo ssot_level); un documento sin entrada no lo tiene, aunque el resto del repositorio lo trate en prosa como SSOT. La exención de spec **detallada** para plantillas de experimento se mantiene; lo que deja de existir es la exención de **entrada** cuando ese documento funciona como origen de otro.
 - Codigo de verificacion en `tools/`: no es pieza documental autorada (Principio IV habla de documentos). Su contrato de uso se declara en `AGENTS.md` §Al cerrar una iteracion; lo que verifica y lo que MUST NOT pretender verificar vive en su docstring.
-- Material fuente externo (repositorios, papers, documentación de producto) — no autorado por el proyecto, y **no vive en este repositorio ni se versiona** (corregido 2026-10-05: antes se declaraba clonado adentro). La versión analizada se ancla en `REFERENCIAS.md` y se cita según `CONVENCIONES.md` §Citas a fuentes externas; el análisis propio sí tiene spec (ver `software/analisis/ANALISIS-SPEC-KIT.md`).
+- Material fuente externo (repositorios, papers, documentación de producto) — no autorado por el proyecto, y **no vive en este repositorio ni se versiona** (corregido 2026-10-05: antes se declaraba clonado adentro). La versión analizada se ancla en `REFERENCIAS.md` y se cita según `CONVENCIONES.md` §Citas a fuentes externas; el análisis propio sí tiene spec (ver `sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md`).
 
 ## Tabla SSOT
 
@@ -79,25 +79,25 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
 |------|----------|------|------------------|
 | Comun | Principios no-negociables de la investigación | `CONSTITUTION.md` | `AGENTS.md`, `SPECS_REGISTRY.md`, `00-INDEX.md`, `README.md` |
 | Comun | Mejoras al método SDD del repositorio | `agenda/MEJORAS-METODO.md` | `agenda/BACKLOG-INVESTIGACION.md`, `historial/sdd.md` |
-| Comun | Modelo dual SDD | `comun/MARCO-COMPARATIVO-DOS-LINEAS.md` | `README.md`, `00-INDEX.md`, planes de línea |
-| Comun | SDD adaptativo y circuitos de aprendizaje | `comun/SDD-ADAPTATIVO-VS-CASCADA.md` | `docs-y-investigacion/LINEAS-INVESTIGACION.md`, `software/LINEAS-INVESTIGACION.md` |
+| Comun | Modelo dual SDD | `sdd-marco-comun/MARCO-COMPARATIVO-DOS-LINEAS.md` | `README.md`, `00-INDEX.md`, planes de línea |
+| Comun | SDD adaptativo y circuitos de aprendizaje | `sdd-marco-comun/SDD-ADAPTATIVO-VS-CASCADA.md` | `sdd-para-documentacion-investigacion/LINEAS-INVESTIGACION.md`, `sdd-para-software/LINEAS-INVESTIGACION.md` |
 | Comun | Referencias [Rxx] | `REFERENCIAS.md` | todos los docs con citas `[Rxx]` |
 | Comun | Lexico normativo y forma de los documentos | `CONVENCIONES.md` | `CONSTITUTION.md`, `SPECS_REGISTRY.md`, `AGENTS.md` |
-| Comun | Frameworks/proyectos lideres | `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md` | `LINEAS-INVESTIGACION.md` de ambas líneas |
-| Comun | Tendencias y estadística | `comun/ESTADISTICAS-TENDENCIAS-EVOLUCION.md` | `BACKLOG-INVESTIGACION`, `comun/ESCENARIOS-QUE-JUSTIFICAN-SDD.md` |
-| Comun | Escenarios que justifican SDD | `comun/ESCENARIOS-QUE-JUSTIFICAN-SDD.md` | `00-INDEX.md`, `comun/MARCO-COMPARATIVO-DOS-LINEAS.md` |
-| Comun | Implementacion pragmatica sin CI | `comun/IMPLEMENTACION-INICIAL-CONTEXTO-ACTUAL.md` | `PLAN-PRUEBAS.md` de ambas líneas |
-| Docs/Investigacion | Agenda línea A | `docs-y-investigacion/LINEAS-INVESTIGACION.md` | `PLAN-PRUEBAS.md`, `NECESIDADES-Y-METRICAS.md` línea A |
-| Docs/Investigacion | Necesidades, métricas y riesgos línea A | `docs-y-investigacion/NECESIDADES-Y-METRICAS.md` | `PLAN-PRUEBAS.md` línea A, `comun/MARCO-COMPARATIVO-DOS-LINEAS.md` |
-| Docs/Investigacion | Plan experimental línea A | `docs-y-investigacion/PLAN-PRUEBAS.md` | `00-INDEX.md` global y de línea; `experimentos/` de línea A al cerrar |
-| Docs/Investigacion | Hipotesis, métricas y criterio de éxito de A-04 (el «que») | `experimentos/a04-conducta-agente/EXPERIMENTO-A4-protocolo-conducta.md` | `experimentos/a04-conducta-agente/PRUEBA-PISO-RUIDO-A4.md`, `docs-y-investigacion/PLAN-PRUEBAS.md` |
+| Comun | Frameworks/proyectos lideres | `sdd-marco-comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md` | `LINEAS-INVESTIGACION.md` de ambas líneas |
+| Comun | Tendencias y estadística | `sdd-marco-comun/ESTADISTICAS-TENDENCIAS-EVOLUCION.md` | `BACKLOG-INVESTIGACION`, `sdd-marco-comun/ESCENARIOS-QUE-JUSTIFICAN-SDD.md` |
+| Comun | Escenarios que justifican SDD | `sdd-marco-comun/ESCENARIOS-QUE-JUSTIFICAN-SDD.md` | `00-INDEX.md`, `sdd-marco-comun/MARCO-COMPARATIVO-DOS-LINEAS.md` |
+| Comun | Implementacion pragmatica sin CI | `sdd-marco-comun/IMPLEMENTACION-INICIAL-CONTEXTO-ACTUAL.md` | `PLAN-PRUEBAS.md` de ambas líneas |
+| Docs/Investigacion | Agenda línea A | `sdd-para-documentacion-investigacion/LINEAS-INVESTIGACION.md` | `PLAN-PRUEBAS.md`, `NECESIDADES-Y-METRICAS.md` línea A |
+| Docs/Investigacion | Necesidades, métricas y riesgos línea A | `sdd-para-documentacion-investigacion/NECESIDADES-Y-METRICAS.md` | `PLAN-PRUEBAS.md` línea A, `sdd-marco-comun/MARCO-COMPARATIVO-DOS-LINEAS.md` |
+| Docs/Investigacion | Plan experimental línea A | `sdd-para-documentacion-investigacion/PLAN-PRUEBAS.md` | `00-INDEX.md` global y de línea; `experimentos/` de línea A al cerrar |
+| Docs/Investigacion | Hipotesis, métricas y criterio de éxito de A-04 (el «que») | `experimentos/a04-conducta-agente/EXPERIMENTO-A4-protocolo-conducta.md` | `experimentos/a04-conducta-agente/PRUEBA-PISO-RUIDO-A4.md`, `sdd-para-documentacion-investigacion/PLAN-PRUEBAS.md` |
 | Docs/Investigacion | Protocolo de medición del piso de ruido de A-04, pasadas 1 y 1b (el «como») | `experimentos/a04-conducta-agente/PRUEBA-PISO-RUIDO-A4.md` | `experimentos/a04-conducta-agente/RESULTADO-EXPERIMENTO-A4.md`; sello, sondas y bitacora del repo de datos `experimentosdd-a4/` |
-| Software | Invariantes del método SDD entre implementaciones independientes | `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md` | `software/analisis/ANALISIS-SPEC-KIT.md`, `software/COMPARATIVA-SPECKIT-VS-TESTIGO.md` |
-| Software | Orientacion practica de uso de cada implementacion SDD adoptable | `software/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md` | `software/DECISION-ADOPTAR-VS-PORTAR-SPECKIT.md`, `agenda/MEJORAS-METODO.md` |
-| Software | Analisis de la metodologia GitHub Spec Kit | `software/analisis/ANALISIS-SPEC-KIT.md` | `software/COMPARATIVA-SPECKIT-VS-TESTIGO.md`, `software/RELACION-FR-VS-SC-Y-COBERTURA.md` |
-| Software | Agenda línea B | `software/LINEAS-INVESTIGACION.md` | `PLAN-PRUEBAS.md`, `NECESIDADES-Y-METRICAS.md` línea B |
-| Software | Necesidades, métricas y riesgos línea B | `software/NECESIDADES-Y-METRICAS.md` | `PLAN-PRUEBAS.md` línea B, `comun/MARCO-COMPARATIVO-DOS-LINEAS.md` |
-| Software | Plan experimental línea B | `software/PLAN-PRUEBAS.md` | `00-INDEX.md` global y de línea; `software/LINEAS-INVESTIGACION.md`; `experimentos/` (diseños y resultados B-06/B-07) |
+| Software | Invariantes del método SDD entre implementaciones independientes | `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md` | `sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md`, `sdd-para-software/evaluacion-implementaciones/COMPARATIVA-SPECKIT-VS-TESTIGO.md` |
+| Software | Orientacion practica de uso de cada implementacion SDD adoptable | `sdd-para-software/evaluacion-implementaciones/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md` | `sdd-para-software/evaluacion-implementaciones/DECISION-ADOPTAR-VS-PORTAR-SPECKIT.md`, `agenda/MEJORAS-METODO.md` |
+| Software | Analisis de la metodologia GitHub Spec Kit | `sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md` | `sdd-para-software/evaluacion-implementaciones/COMPARATIVA-SPECKIT-VS-TESTIGO.md`, `sdd-para-software/conceptos-y-patrones/RELACION-FR-VS-SC-Y-COBERTURA.md` |
+| Software | Agenda línea B | `sdd-para-software/LINEAS-INVESTIGACION.md` | `PLAN-PRUEBAS.md`, `NECESIDADES-Y-METRICAS.md` línea B |
+| Software | Necesidades, métricas y riesgos línea B | `sdd-para-software/NECESIDADES-Y-METRICAS.md` | `PLAN-PRUEBAS.md` línea B, `sdd-marco-comun/MARCO-COMPARATIVO-DOS-LINEAS.md` |
+| Software | Plan experimental línea B | `sdd-para-software/PLAN-PRUEBAS.md` | `00-INDEX.md` global y de línea; `sdd-para-software/LINEAS-INVESTIGACION.md`; `experimentos/` (diseños y resultados B-06/B-07) |
 | Software | Hipotesis, métricas y criterio de éxito de B-07 (el «que») | `experimentos/b07-formato-hibrido/EXPERIMENTO-B7-formato-hibrido.md` | `experimentos/b07-formato-hibrido/PRUEBA-REGENERABILIDAD-B7.md`, `experimentos/b07-formato-hibrido/PRUEBA-OBSERVACIONAL-B7.md` |
 | Software | Protocolo de medición de B-07 (el «como») | `experimentos/b07-formato-hibrido/PRUEBA-REGENERABILIDAD-B7.md` (métrica primaria) y `experimentos/b07-formato-hibrido/PRUEBA-OBSERVACIONAL-B7.md` (corpus observacional) | `experimentos/b07-formato-hibrido/RESULTADO-EXPERIMENTO-B7.md`; enmiendas y bitacora del repo de datos `experimentosdd-b7/` |
 | Software | Capacidades de aislamiento y autenticacion de los harnesses de B-09 | `experimentos/b09-competencia-implementaciones/ENTORNO-HARNESS-B9.md` | `experimentos/b09-competencia-implementaciones/EXPERIMENTO-B9-competencia-implementaciones.md`; el runbook de B-09 cuando exista |
@@ -161,8 +161,8 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - ningún documento aparece en las dos tablas — la ruta y el resto de la estructura son disjuntas
   - sin duplicacion de SSOT
 
-### comun/MARCO-COMPARATIVO-DOS-LINEAS.md
-- `path`: `comun/MARCO-COMPARATIVO-DOS-LINEAS.md`
+### sdd-marco-comun/MARCO-COMPARATIVO-DOS-LINEAS.md
+- `path`: `sdd-marco-comun/MARCO-COMPARATIVO-DOS-LINEAS.md`
 - `proposito`: SSOT de diferencias entre linea A y linea B.
 - `ssot_level`: `SSOT`
 - `incluye`:
@@ -170,17 +170,17 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - eje diferencial A vs B: objetivo principal, artefactos SDD más utiles, familia de métricas
   - punteros al SSOT donde vive el detalle de cada línea
 - `excluye`:
-  - necesidades operativas, métricas concretas, umbrales y riesgos por línea — viven en `docs-y-investigacion/NECESIDADES-Y-METRICAS.md` y `software/NECESIDADES-Y-METRICAS.md`
-  - modos de fallo y escenarios por línea — viven en `comun/ESCENARIOS-QUE-JUSTIFICAN-SDD.md`
-  - frameworks y herramientas concretas por línea — viven en `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`
+  - necesidades operativas, métricas concretas, umbrales y riesgos por línea — viven en `sdd-para-documentacion-investigacion/NECESIDADES-Y-METRICAS.md` y `sdd-para-software/NECESIDADES-Y-METRICAS.md`
+  - modos de fallo y escenarios por línea — viven en `sdd-marco-comun/ESCENARIOS-QUE-JUSTIFICAN-SDD.md`
+  - frameworks y herramientas concretas por línea — viven en `sdd-marco-comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`
   - resultados de experimentos concretos
 - `validacion`:
   - separacion explicita A/B
   - nombra la familia de métricas de cada línea, no las métricas — esas se referencian
   - cada eje de la tabla contrasta las dos líneas; ninguno describe una sola
 
-### comun/ESCENARIOS-QUE-JUSTIFICAN-SDD.md
-- `path`: `comun/ESCENARIOS-QUE-JUSTIFICAN-SDD.md`
+### sdd-marco-comun/ESCENARIOS-QUE-JUSTIFICAN-SDD.md
+- `path`: `sdd-marco-comun/ESCENARIOS-QUE-JUSTIFICAN-SDD.md`
 - `proposito`: SSOT del catálogo de problemas y escenarios (modos de fallo) que justifican adoptar SDD hoy.
 - `ssot_level`: `SSOT`
 - `owner`: proyecto SDD
@@ -189,16 +189,16 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - escenarios por línea A, línea B y transversales
   - mapa escenario → eje SDD que lo mitiga
 - `excluye`:
-  - cifras cuantitativas (viven en `comun/ESTADISTICAS-TENDENCIAS-EVOLUCION.md` — referencia)
-  - dinámica de cascada/feedback loops (vive en `comun/SDD-ADAPTATIVO-VS-CASCADA.md` — referencia)
+  - cifras cuantitativas (viven en `sdd-marco-comun/ESTADISTICAS-TENDENCIAS-EVOLUCION.md` — referencia)
+  - dinámica de cascada/feedback loops (vive en `sdd-marco-comun/SDD-ADAPTATIVO-VS-CASCADA.md` — referencia)
 - `validacion`:
   - cada afirmación externa tiene `[Rxx]`
   - no duplica cifras de `ESTADISTICAS` ni el tratamiento de cascada de `SDD-ADAPTATIVO` — referencia
   - escenarios separados por línea A / B / transversal
   - no contradice SSOTs activos
 
-### comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md
-- `path`: `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`
+### sdd-marco-comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md
+- `path`: `sdd-marco-comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`
 - `proposito`: SSOT de frameworks y proyectos de referencia.
 - `ssot_level`: `SSOT`
 - `incluye`:
@@ -209,8 +209,8 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
 - `validacion`:
   - cada bloque enlaza [Rxx]
 
-### comun/ESTADISTICAS-TENDENCIAS-EVOLUCION.md
-- `path`: `comun/ESTADISTICAS-TENDENCIAS-EVOLUCION.md`
+### sdd-marco-comun/ESTADISTICAS-TENDENCIAS-EVOLUCION.md
+- `path`: `sdd-marco-comun/ESTADISTICAS-TENDENCIAS-EVOLUCION.md`
 - `proposito`: SSOT de datos cuantitativos y tendencias.
 - `ssot_level`: `SSOT`
 - `incluye`:
@@ -222,8 +222,8 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - cifras con fuente [Rxx]
   - fecha de consulta indicada
 
-### comun/IMPLEMENTACION-INICIAL-CONTEXTO-ACTUAL.md
-- `path`: `comun/IMPLEMENTACION-INICIAL-CONTEXTO-ACTUAL.md`
+### sdd-marco-comun/IMPLEMENTACION-INICIAL-CONTEXTO-ACTUAL.md
+- `path`: `sdd-marco-comun/IMPLEMENTACION-INICIAL-CONTEXTO-ACTUAL.md`
 - `proposito`: SSOT de adopcion pragmatica en contexto sin CI.
 - `ssot_level`: `SSOT`
 - `incluye`:
@@ -269,16 +269,16 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - las reglas de colocacion describen el uso real del repositorio, no un ideal
   - no declara alcance ni procedimiento; ante choque, cede
 
-### docs-y-investigacion/LINEAS-INVESTIGACION.md
-- `path`: `docs-y-investigacion/LINEAS-INVESTIGACION.md`
+### sdd-para-documentacion-investigacion/LINEAS-INVESTIGACION.md
+- `path`: `sdd-para-documentacion-investigacion/LINEAS-INVESTIGACION.md`
 - `proposito`: SSOT de agenda de investigacion linea A.
 - `ssot_level`: `SSOT`
 - `validacion`:
   - hipótesis explicitas
   - preguntas accionables
 
-### docs-y-investigacion/NECESIDADES-Y-METRICAS.md
-- `path`: `docs-y-investigacion/NECESIDADES-Y-METRICAS.md`
+### sdd-para-documentacion-investigacion/NECESIDADES-Y-METRICAS.md
+- `path`: `sdd-para-documentacion-investigacion/NECESIDADES-Y-METRICAS.md`
 - `proposito`: SSOT de necesidades operativas, metricas, umbrales y riesgos de la linea A.
 - `ssot_level`: `SSOT`
 - `incluye`:
@@ -287,30 +287,30 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - umbrales iniciales sugeridos
   - riesgos de la línea y su mitigacion
 - `excluye`:
-  - el contraste con la línea B — vive en `comun/MARCO-COMPARATIVO-DOS-LINEAS.md`
+  - el contraste con la línea B — vive en `sdd-marco-comun/MARCO-COMPARATIVO-DOS-LINEAS.md`
 - `validacion`:
   - métrica con definición
   - umbral inicial definido
   - no describe la línea B — el contraste se referencia
 
-### docs-y-investigacion/PLAN-PRUEBAS.md
-- `path`: `docs-y-investigacion/PLAN-PRUEBAS.md`
+### sdd-para-documentacion-investigacion/PLAN-PRUEBAS.md
+- `path`: `sdd-para-documentacion-investigacion/PLAN-PRUEBAS.md`
 - `proposito`: SSOT experimental linea A.
 - `ssot_level`: `SSOT`
 - `validacion`:
   - experimento con criterio de éxito
   - enlace a templates
 
-### software/LINEAS-INVESTIGACION.md
-- `path`: `software/LINEAS-INVESTIGACION.md`
+### sdd-para-software/LINEAS-INVESTIGACION.md
+- `path`: `sdd-para-software/LINEAS-INVESTIGACION.md`
 - `proposito`: SSOT de agenda de investigacion linea B.
 - `ssot_level`: `SSOT`
 - `validacion`:
   - hipótesis explicitas
   - cubre contrato, pruebas, IA
 
-### software/NECESIDADES-Y-METRICAS.md
-- `path`: `software/NECESIDADES-Y-METRICAS.md`
+### sdd-para-software/NECESIDADES-Y-METRICAS.md
+- `path`: `sdd-para-software/NECESIDADES-Y-METRICAS.md`
 - `proposito`: SSOT de necesidades operativas, metricas, umbrales y riesgos de la linea B.
 - `ssot_level`: `SSOT`
 - `incluye`:
@@ -318,28 +318,28 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - métricas tecnicas con definición y su relación con DORA
   - riesgos de la línea y su mitigacion
 - `excluye`:
-  - el contraste con la línea A — vive en `comun/MARCO-COMPARATIVO-DOS-LINEAS.md`
+  - el contraste con la línea A — vive en `sdd-marco-comun/MARCO-COMPARATIVO-DOS-LINEAS.md`
 - `validacion`:
   - métricas DORA y requisitos
   - riesgos y mitigaciones
   - no describe la línea A — el contraste se referencia
 
-### software/PLAN-PRUEBAS.md
-- `path`: `software/PLAN-PRUEBAS.md`
+### sdd-para-software/PLAN-PRUEBAS.md
+- `path`: `sdd-para-software/PLAN-PRUEBAS.md`
 - `proposito`: SSOT experimental linea B.
 - `ssot_level`: `SSOT`
 - `validacion`:
   - métrica primaria por experimento
   - criterio de adopcion definido
 
-### docs-y-investigacion/00-INDEX.md y software/00-INDEX.md
-- `path`: `docs-y-investigacion/00-INDEX.md`
-- `path`: `software/00-INDEX.md`
+### sdd-para-documentacion-investigacion/00-INDEX.md y sdd-para-software/00-INDEX.md
+- `path`: `sdd-para-documentacion-investigacion/00-INDEX.md`
+- `path`: `sdd-para-software/00-INDEX.md`
 - `proposito`: indice de navegacion de su linea — pregunta central, gobernanza aplicable y lectura sugerida.
 - `ssot_level`: `operativo`
 - `excluye`:
   - el `proposito` de cada documento listado — vive en este registro; junto a cada link va a lo sumo un puntero breve de que tipo de contenido es, no una síntesis de que dice
-  - `estado` y `ssot_level`/rol de cada documento listado — caso particular de la regla global §Reglas globales, que reserva los ocho campos de spec a este registro. Motivo concreto acá: `software/00-INDEX.md` quedo con "Estado: Borrador" para `DECISION-ADOPTAR-VS-PORTAR-SPECKIT.md` cuando el registro ya declaraba `Activo` (detectado 2026-08-03, M-14)
+  - `estado` y `ssot_level`/rol de cada documento listado — caso particular de la regla global §Reglas globales, que reserva los ocho campos de spec a este registro. Motivo concreto acá: `sdd-para-software/00-INDEX.md` quedo con "Estado: Borrador" para `DECISION-ADOPTAR-VS-PORTAR-SPECKIT.md` cuando el registro ya declaraba `Activo` (detectado 2026-08-03, M-14)
   - **los experimentos, abiertos o cerrados (asentado 2026-09-06, M-44)** — la navegacion ya esta cubierta en dos saltos que no duplican nada: `00-INDEX.md` global lista el directorio `experimentos/<id>-<nombre>/`, y el `PLAN-PRUEBAS.md` de cada linea lista cada experimento con su estado. Listarlos aca agregaria un tercer lugar donde el estado de un experimento puede quedar viejo, que es el defecto que M-14 cerro para los documentos. No es regla nueva: es la practica vigente en las dos lineas —ningun indice de linea listo nunca a A-04, B-06 ni B-07— puesta por escrito, para que su ausencia no siga siendo indistinguible de un olvido
 - `validacion`:
   - links vigentes
@@ -458,8 +458,8 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - el aviso de cierre y de temporalidad del contenido en presente sigue visible al inicio
   - no se agregaron items posteriores a 2026-06-01
 
-### comun/SDD-ADAPTATIVO-VS-CASCADA.md
-- `path`: `comun/SDD-ADAPTATIVO-VS-CASCADA.md`
+### sdd-marco-comun/SDD-ADAPTATIVO-VS-CASCADA.md
+- `path`: `sdd-marco-comun/SDD-ADAPTATIVO-VS-CASCADA.md`
 - `proposito`: SSOT del anti-patron "cascada encubierta" en SDD y del diseño de circuitos de aprendizaje para mantener specs vivas y adaptativas.
 - `ssot_level`: `SSOT`
 - `owner`: proyecto SDD
@@ -470,17 +470,17 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - señales de salud del circuito de aprendizaje
   - implicaciones por línea A y B
 - `excluye`:
-  - implementacion de herramientas CI (ver `comun/IMPLEMENTACION-INICIAL-CONTEXTO-ACTUAL.md`)
+  - implementacion de herramientas CI (ver `sdd-marco-comun/IMPLEMENTACION-INICIAL-CONTEXTO-ACTUAL.md`)
   - resultados de experimentos concretos
-  - comparativa de frameworks o proyectos lideres (ver `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
+  - comparativa de frameworks o proyectos lideres (ver `sdd-marco-comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
 - `validacion`:
   - anti-patron "cascada encubierta" definido con criterio observable
   - al menos un mecanismo de feedback loop con cadencia sugerida
   - comparativa SDD/cascada tiene columna "que evitar" y "que es indiferente"
   - implicaciones diferenciadas por línea A y B
 
-### docs-y-investigacion/GUIA-INICIO-PROYECTO-INVESTIGACION.md
-- `path`: `docs-y-investigacion/GUIA-INICIO-PROYECTO-INVESTIGACION.md`
+### sdd-para-documentacion-investigacion/GUIA-INICIO-PROYECTO-INVESTIGACION.md
+- `path`: `sdd-para-documentacion-investigacion/GUIA-INICIO-PROYECTO-INVESTIGACION.md`
 - `proposito`: guia operativa para arrancar un proyecto de investigacion o analisis desde cero usando SDD con asistentes IA.
 - `ssot_level`: `operativo`
 - `owner`: proyecto SDD
@@ -491,16 +491,16 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - principios de arquitectura de conocimiento
   - secuencia de inicio dia a dia
 - `excluye`:
-  - comparativa de frameworks (ver `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
-  - métricas y experimentos (ver `docs-y-investigacion/PLAN-PRUEBAS.md`)
-  - implementacion sin CI (ver `comun/IMPLEMENTACION-INICIAL-CONTEXTO-ACTUAL.md`)
+  - comparativa de frameworks (ver `sdd-marco-comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
+  - métricas y experimentos (ver `sdd-para-documentacion-investigacion/PLAN-PRUEBAS.md`)
+  - implementacion sin CI (ver `sdd-marco-comun/IMPLEMENTACION-INICIAL-CONTEXTO-ACTUAL.md`)
 - `validacion`:
   - cubre los 5 documentos fundacionales con campos minimos
   - secuencia de inicio es accionable sin conocimiento previo del repo
   - no duplica contenido de SSOTs — referencia
 
-### software/analisis/ANALISIS-SPEC-KIT.md
-- `path`: `software/analisis/ANALISIS-SPEC-KIT.md`
+### sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md
+- `path`: `sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md`
 - `proposito`: SSOT del analisis de la metodologia de GitHub Spec Kit y su relacion con nuestra investigacion SDD en Linea B (software).
 - `ssot_level`: `SSOT`
 - `owner`: proyecto SDD
@@ -511,8 +511,8 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - conclusiónes accionables para Linea B
 - `excluye`:
   - desarrollo de la transferencia a Linea A (diferido a backlog)
-  - el veredicto de convergencia entre implementaciones — vive en `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, su SSOT desde 2026-08-02; aca se referencia
-  - estadística de adopcion del framework (ver `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
+  - el veredicto de convergencia entre implementaciones — vive en `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, su SSOT desde 2026-08-02; aca se referencia
+  - estadística de adopcion del framework (ver `sdd-marco-comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
   - duplicacion del catalogo de frameworks (referencia, no copia)
 - `validacion`:
   - versión analizada anclada en `REFERENCIAS.md` [R10]
@@ -520,8 +520,8 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - conclusiónes marcadas como candidatas vs. cambios aprobados
   - no duplica SSOT — referencia
 
-### software/analisis/ANALISIS-SUPERPOWERS.md
-- `path`: `software/analisis/ANALISIS-SUPERPOWERS.md`
+### sdd-para-software/implementaciones-sdd/ANALISIS-SUPERPOWERS.md
+- `path`: `sdd-para-software/implementaciones-sdd/ANALISIS-SUPERPOWERS.md`
 - `proposito`: analisis de la metodologia de Superpowers [R37] y su relacion con nuestra investigacion SDD en Linea B, con foco en los dos aportes que Spec Kit no tiene: la evaluacion conductual de documentacion y la posicion spec-anchored.
 - `ssot_level`: `operativo`
 - `owner`: proyecto SDD
@@ -531,10 +531,10 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - el método de evaluación conductual de documentacion y su portabilidad a este repo
   - conclusiónes accionables para Linea B, marcadas como candidatas o aprobadas
 - `excluye`:
-  - la lectura cruzada de las tres implementaciones — vive en `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, su SSOT
+  - la lectura cruzada de las tres implementaciones — vive en `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, su SSOT
   - el diseño del experimento derivado — vive en `experimentos/` cuando exista
-  - estadística de adopcion del framework (ver `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
-  - re-análisis del flujo de Spec Kit (vive en `software/analisis/ANALISIS-SPEC-KIT.md`)
+  - estadística de adopcion del framework (ver `sdd-marco-comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
+  - re-análisis del flujo de Spec Kit (vive en `sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md`)
   - duplicacion del catalogo de frameworks (referencia, no copia)
 - `validacion`:
   - versión analizada anclada en `REFERENCIAS.md` [R37]
@@ -544,22 +544,22 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - conclusiónes marcadas como candidatas vs. cambios aprobados
   - no duplica SSOT — referencia
 
-### software/analisis/ANALISIS-TESSL.md
-- `path`: `software/analisis/ANALISIS-TESSL.md`
+### sdd-para-software/implementaciones-sdd/ANALISIS-TESSL.md
+- `path`: `sdd-para-software/implementaciones-sdd/ANALISIS-TESSL.md`
 - `proposito`: analisis de Tessl [R46] **como metodo**: el unico caso del corpus que regeneraba codigo desde la spec —hasta el 2025-11-14, cuando la fuente pauso su *Framework* y reoriento el producto—, y por lo tanto el unico que ejercio la posicion que este repositorio venia leyendo solo como retorica en otras fuentes; mas el seguimiento fechado de ese cambio de producto.
 - `ssot_level`: `operativo`
 - `owner`: proyecto SDD
 - `incluye`:
   - la clase de evidencia y su limite: producto cerrado, sin código que clonar; su *Framework* anunciado en beta cerrada y pausado desde el 2025-11-14
-  - el resultado del filtro de procedencia exigido por `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`
+  - el resultado del filtro de procedencia exigido por `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`
   - sintesis del metodo declarado: anatomia de la spec, directivas, registro de specs de uso
   - el estado de la documentacion publica en cada re-consulta fechada: que dejo de documentarse, y los mecanismos que la fuente documenta en su lugar (reglas, verificadores, politicas), declarando que la ausencia en la documentacion no prueba la discontinuidad de un producto
   - su ubicacion en la taxonomia de [R20] y que la distingue de los otros casos
   - la observacion de terceros sobre no-determinismo en la regeneracion, con su estatuto declarado
   - conclusiónes accionables para Linea B, marcadas como lectura, candidatas o aprobadas
 - `excluye`:
-  - la lectura cruzada de los casos y el veredicto de convergencia — viven en `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`
-  - la orientacion practica de uso — vive en `software/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md`
+  - la lectura cruzada de los casos y el veredicto de convergencia — viven en `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`
+  - la orientacion practica de uso — vive en `sdd-para-software/evaluacion-implementaciones/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md`
   - **toda reformulacion de B-07**, que esta cerrado: lo que este documento aporta es un puntero para el backlog, nunca una relectura de su resultado (Principio V)
   - re-analisis de las otras implementaciónes
 - `validacion`:
@@ -570,24 +570,24 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - no reformula ni reinterpreta el resultado de B-07
   - no duplica SSOT — referencia
 
-### software/analisis/ANALISIS-KIRO.md
-- `path`: `software/analisis/ANALISIS-KIRO.md`
+### sdd-para-software/implementaciones-sdd/ANALISIS-KIRO.md
+- `path`: `sdd-para-software/implementaciones-sdd/ANALISIS-KIRO.md`
 - `proposito`: analisis de Kiro [R44] **como metodo**, no como herramienta, y de su lugar en el corpus: es el caso mas antiguo por fecha de anuncio y el unico de producto cerrado, sin código que clonar.
 - `ssot_level`: `operativo`
 - `owner`: proyecto SDD
 - `incluye`:
   - la clase de evidencia y su limite: producto cerrado, todo se cita de documentacion y nada de codigo leido
-  - el resultado del filtro de procedencia exigido por `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, con las fechas que lo sostienen y —explicitamente— lo que las fechas **no** deciden
+  - el resultado del filtro de procedencia exigido por `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, con las fechas que lo sostienen y —explicitamente— lo que las fechas **no** deciden
   - sintesis del metodo declarado: artefactos, fases, compuertas, notacion de requisitos, contexto de proyecto y automatizaciones
   - las variantes declaradas y la escala de ceremonia
   - la posicion declarada sobre persistencia de la spec, situada en las taxonomias que el repositorio ya usa ([R30] y los modelos de [R10])
   - conclusiónes accionables para Linea B, marcadas como lectura, candidatas o aprobadas
   - las fuentes secundarias evaluadas y **no** usadas para sostener afirmaciones, con el motivo
 - `excluye`:
-  - la lectura cruzada de los casos y el veredicto de convergencia — viven en `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, su SSOT
-  - la orientacion practica de uso — vive en `software/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md`
+  - la lectura cruzada de los casos y el veredicto de convergencia — viven en `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, su SSOT
+  - la orientacion practica de uso — vive en `sdd-para-software/evaluacion-implementaciones/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md`
   - re-analisis de las otras implementaciónes (viven en sus analisis respectivos)
-  - estadistica de adopcion (ver `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
+  - estadistica de adopcion (ver `sdd-marco-comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
 - `validacion`:
   - la clase de evidencia esta declarada antes de cualquier rasgo, y ninguna afirmacion se presenta como verificada en fuente de codigo
   - cada rasgo declara la pagina oficial de la que sale; lo que no este en fuente oficial se atribuye a [R45] y se marca como tal
@@ -595,20 +595,20 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - la fuente no se cita como evidencia de efectividad: no reporta ninguna medicion, y eso queda dicho
   - no duplica SSOT — referencia
 
-### software/analisis/ANALISIS-OPENSPEC.md
-- `path`: `software/analisis/ANALISIS-OPENSPEC.md`
+### sdd-para-software/implementaciones-sdd/ANALISIS-OPENSPEC.md
+- `path`: `sdd-para-software/implementaciones-sdd/ANALISIS-OPENSPEC.md`
 - `proposito`: analisis de la metodologia de OpenSpec [R38] y su relacion con nuestra investigacion SDD en Linea B, con foco en su rasgo sin equivalente en las otras fuentes: la instruccion de metodo servida por herramienta bajo demanda en vez de leida de un documento.
 - `ssot_level`: `operativo`
 - `owner`: proyecto SDD
 - `incluye`:
-  - el resultado del filtro de procedencia exigido por `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, con la evidencia de fechas que lo sostiene y sus limites
+  - el resultado del filtro de procedencia exigido por `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, con la evidencia de fechas que lo sostiene y sus limites
   - síntesis del flujo de trabajo (comandos, artefactos, separacion spec vigente / delta)
   - mapeo OpenSpec vs. protocolo SDD del proyecto, sobre el instrumento v1 de ocho filas fijado el 2026-05-24
   - conclusiónes accionables para Linea B, marcadas como lectura, candidatas o aprobadas
 - `excluye`:
-  - la lectura cruzada de los cuatro casos — vive en `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, su SSOT
-  - estadística de adopcion del framework (ver `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
-  - re-análisis del flujo de Spec Kit (vive en `software/analisis/ANALISIS-SPEC-KIT.md`) ni de Superpowers (vive en `software/analisis/ANALISIS-SUPERPOWERS.md`)
+  - la lectura cruzada de los cuatro casos — vive en `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, su SSOT
+  - estadística de adopcion del framework (ver `sdd-marco-comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
+  - re-análisis del flujo de Spec Kit (vive en `sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md`) ni de Superpowers (vive en `sdd-para-software/implementaciones-sdd/ANALISIS-SUPERPOWERS.md`)
   - duplicacion del catalogo de frameworks (referencia, no copia)
 - `validacion`:
   - versión analizada anclada en `REFERENCIAS.md` [R38]
@@ -621,21 +621,21 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - conclusiónes marcadas como lectura, candidatas o cambios aprobados
   - no duplica SSOT — referencia
 
-### software/analisis/ANALISIS-SDD-FIRST.md
-- `path`: `software/analisis/ANALISIS-SDD-FIRST.md`
+### sdd-para-software/implementaciones-sdd/ANALISIS-SDD-FIRST.md
+- `path`: `sdd-para-software/implementaciones-sdd/ANALISIS-SDD-FIRST.md`
 - `proposito`: analisis de sdd-first [R39] como caso **del propio linaje** — el metodo de este repositorio llevado a codigo ejecutable en un kit instalable — con foco en que mecanismos de ese kit son portables a un repositorio documental y cuales no.
 - `ssot_level`: `operativo`
 - `owner`: proyecto SDD
 - `incluye`:
-  - el resultado del filtro de procedencia exigido por `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, con la evidencia que lo sostiene y su consecuencia: no suma linaje
+  - el resultado del filtro de procedencia exigido por `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, con la evidencia que lo sostiene y su consecuencia: no suma linaje
   - sintesis del andamiaje (capas de enforcement, artefactos generados desde config, skills multi-asistente, actualizacion de derivados)
   - mapeo sdd-first vs. protocolo SDD del proyecto, sobre el instrumento v1 de ocho filas fijado el 2026-05-24
   - conclusiónes accionables para Linea B y para el metodo del repositorio, marcadas como lectura, candidatas o aprobadas
 - `excluye`:
-  - la lectura cruzada de los casos de convergencia — vive en `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, su SSOT
+  - la lectura cruzada de los casos de convergencia — vive en `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, su SSOT
   - las decisiónes de adopcion — viven en `agenda/MEJORAS-METODO.md`
   - re-análisis del flujo de Spec Kit, Superpowers u OpenSpec (viven en sus analisis respectivos)
-  - estadística de adopcion de frameworks (ver `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
+  - estadística de adopcion de frameworks (ver `sdd-marco-comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
 - `validacion`:
   - versión analizada anclada en `REFERENCIAS.md` [R39], con commit y estado del arbol
   - la procedencia esta declarada antes de la lectura y concluye explicitamente que la fuente NO suma linaje
@@ -647,23 +647,23 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - conclusiónes marcadas como lectura, candidatas o cambios aprobados
   - no duplica SSOT — referencia
 
-### software/analisis/ANALISIS-ELEPHANT-GOLDFISH-MODEL.md
-- `path`: `software/analisis/ANALISIS-ELEPHANT-GOLDFISH-MODEL.md`
+### sdd-para-software/implementaciones-sdd/ANALISIS-ELEPHANT-GOLDFISH-MODEL.md
+- `path`: `sdd-para-software/implementaciones-sdd/ANALISIS-ELEPHANT-GOLDFISH-MODEL.md`
 - `proposito`: análisis de la metodología de Elephant-Goldfish Model (EGM) [R76] y su relación con nuestra investigación SDD en Línea B, con foco en su rasgo sin equivalente en las otras fuentes: la separación obligatoria de contexto entre el agente diseñador con memoria del proyecto (*Elephant*) y el enjambre de auditores aislados de solo lectura (*Goldfish*), junto con su evidencia empírica sobre fugas de instrucciones del host entre harnesses.
 - `ssot_level`: `operativo`
 - `owner`: proyecto SDD
 - `incluye`:
-  - el resultado del filtro de procedencia exigido por `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, fundado en sus fuentes conceptuales declaradas ([R77], [R78], [R79], [R80]), la búsqueda de marcadores de difusión sobre el clon e historial `git` y sus límites cronológicos explícitos
+  - el resultado del filtro de procedencia exigido por `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, fundado en sus fuentes conceptuales declaradas ([R77], [R78], [R79], [R80]), la búsqueda de marcadores de difusión sobre el clon e historial `git` y sus límites cronológicos explícitos
   - síntesis de los cuatro subsistemas y del flujo de trabajo (las ocho skills, catálogo de personas *Goldfish*, los cinco estándares de documento, escala ligera en `/egm-lite`, bootstrapping jerárquico, reporte de deriva y entrega de reglas transversales)
   - el régimen de aislamiento *Goldfish* y la distinción documentada por la propia fuente entre aislamiento de turnos conversacionales del padre y exclusión de archivos de instrucciones del host
   - mapeo EGM vs. protocolo SDD del proyecto, sobre el instrumento v1 de ocho filas fijado el 2026-05-24
   - conclusiones accionables para Línea B (y punteros acotados hacia Línea A, A-04 y B-09), marcadas como lectura, candidatas o aprobadas
 - `excluye`:
-  - la lectura cruzada de invariancia y actualización de columnas entre linajes — vive en `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, su SSOT
-  - la orientación práctica comparada, tabla de dimensiones y ubicación de paradigma frente a los demás casos — viven en `software/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md`
+  - la lectura cruzada de invariancia y actualización de columnas entre linajes — vive en `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, su SSOT
+  - la orientación práctica comparada, tabla de dimensiones y ubicación de paradigma frente a los demás casos — viven en `sdd-para-software/evaluacion-implementaciones/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md`
   - desarrollo de la transferencia a Línea A o diseño de experimentos en `experimentos/`
   - re-análisis del flujo interno de Spec Kit, Superpowers, OpenSpec, sdd-first, Kiro o Tessl (viven en sus análisis respectivos)
-  - estadística de adopción de frameworks (ver `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
+  - estadística de adopción de frameworks (ver `sdd-marco-comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
 - `validacion`:
   - versión analizada anclada en `REFERENCIAS.md` [R76], con commit, tag y fecha de consulta, más sus fuentes de origen [R77], [R78], [R79] y [R80]
   - la procedencia está declarada antes de la lectura y explicita que, dada su fecha pública (2026-10-21), la independencia descansa en origen conceptual y ausencia de marcadores de difusión, no en anterioridad cronológica
@@ -674,13 +674,13 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - conclusiones marcadas como lectura, candidatas o cambios aprobados
   - no duplica SSOT — referencia
 
-### docs-y-investigacion/ANALISIS-CASO-CAMPO-1.md
-- `path`: `docs-y-investigacion/ANALISIS-CASO-CAMPO-1.md`
+### sdd-para-documentacion-investigacion/casos-y-estudios/ANALISIS-CASO-CAMPO-1.md
+- `path`: `sdd-para-documentacion-investigacion/casos-y-estudios/ANALISIS-CASO-CAMPO-1.md`
 - `proposito`: analisis del caso de campo 1 [R40] — la unica aplicacion conocida del metodo de este repositorio a un cuerpo documental ajeno al propio repositorio — con foco en que mecanismos ya ejecutados alli son portables a Linea A, cuales dieron resultado negativo, y que corpus habilitan.
 - `ssot_level`: `operativo`
 - `owner`: proyecto SDD
 - `incluye`:
-  - el resultado del filtro de procedencia exigido por `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, con su evidencia y su consecuencia: no suma linaje
+  - el resultado del filtro de procedencia exigido por `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, con su evidencia y su consecuencia: no suma linaje
   - las reglas de anonimizacion bajo las que el caso se puede citar, y por que existen
   - caracterizacion del caso: superficie de metodo, checks propios y checks portados desde este repositorio
   - los mecanismos con implementacion de referencia y los resultados negativos, cada uno con el item de `agenda/MEJORAS-METODO.md` que lo recibe
@@ -690,7 +690,7 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - la identidad de la organizacion y de sus areas internas
   - las decisiónes de adopcion — viven en `agenda/MEJORAS-METODO.md`
   - los diseños de experimento que el caso habilita — viven en `agenda/BACKLOG-INVESTIGACION.md`
-  - la lectura cruzada de convergencia — vive en `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`
+  - la lectura cruzada de convergencia — vive en `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`
 - `validacion`:
   - version analizada anclada en `REFERENCIAS.md` [R40], con commit y fecha
   - la procedencia esta declarada antes de la lectura y concluye explicitamente que la fuente NO suma linaje
@@ -704,8 +704,8 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - conclusiónes marcadas como lectura, candidatas o cambios aprobados, con ID de destino
   - no duplica SSOT — referencia
 
-### docs-y-investigacion/ANALISIS-EDICION-COLABORATIVA-IA.md
-- `path`: `docs-y-investigacion/ANALISIS-EDICION-COLABORATIVA-IA.md`
+### sdd-para-documentacion-investigacion/casos-y-estudios/ANALISIS-EDICION-COLABORATIVA-IA.md
+- `path`: `sdd-para-documentacion-investigacion/casos-y-estudios/ANALISIS-EDICION-COLABORATIVA-IA.md`
 - `proposito`: resumen y analisis de Lehmann, Shauchenka & Buschek, "Collaborative Document Editing with Multiple Users and AI Agents" (ACM CHI 2026; [R53]) — el antecedente academico mas directo sobre compartir la edicion de documentos entre humanos y agentes de IA — con foco en que hallazgos son relevantes como hipotesis para Linea A.
 - `ssot_level`: `operativo`
 - `owner`: proyecto SDD
@@ -726,8 +726,8 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - ninguna comparacion con este repositorio se presenta como evidencia
   - no duplica SSOT — referencia
 
-### software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md
-- `path`: `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`
+### sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md
+- `path`: `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`
 - `proposito`: SSOT de que elementos del metodo SDD son invariantes entre implementaciones independientes y cuales no, leido sobre cuatro casos (Spec Kit, Superpowers, OpenSpec y el proyecto testigo) con un instrumento comun.
 - `ssot_level`: `SSOT`
 - `owner`: proyecto SDD
@@ -740,10 +740,10 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - que se puede y que no se puede inferir de la convergencia observada
   - el procedimiento de incorporación de un caso nuevo: filtro de linaje, tratamiento de las dimensiones que el instrumento no cubre, y regla de versionado del instrumento
 - `excluye`:
-  - la caracterización individual de cada implementacion (vive en `software/analisis/ANALISIS-SPEC-KIT.md`, `software/analisis/ANALISIS-SUPERPOWERS.md` y `software/analisis/ANALISIS-OPENSPEC.md`; se referencia, no se copia)
-  - la comparación pareada Spec Kit vs. testigo en cinco dimensiones (vive en `software/COMPARATIVA-SPECKIT-VS-TESTIGO.md`)
+  - la caracterización individual de cada implementacion (vive en `sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md`, `sdd-para-software/implementaciones-sdd/ANALISIS-SUPERPOWERS.md` y `sdd-para-software/implementaciones-sdd/ANALISIS-OPENSPEC.md`; se referencia, no se copia)
+  - la comparación pareada Spec Kit vs. testigo en cinco dimensiones (vive en `sdd-para-software/evaluacion-implementaciones/COMPARATIVA-SPECKIT-VS-TESTIGO.md`)
   - decisiónes de adopcion (viven en `agenda/MEJORAS-METODO.md`)
-  - estadística de adopcion de frameworks (ver `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
+  - estadística de adopcion de frameworks (ver `sdd-marco-comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
 - `validacion`:
   - el instrumento declara su versión y su fecha, y es anterior a los casos que lee
   - ninguna fila se agrega ni se redefine después de leer los casos: ampliar el instrumento MUST abrir versión nueva y re-correr todos los casos
@@ -754,11 +754,11 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - declara que no hereda el encuadre «Spec Kit es el estandar de referencia» de la comparación pareada
   - no duplica SSOT — referencia
 
-### software/COMPARATIVA-SPECKIT-VS-TESTIGO.md
-- `path`: `software/COMPARATIVA-SPECKIT-VS-TESTIGO.md`
+### sdd-para-software/evaluacion-implementaciones/COMPARATIVA-SPECKIT-VS-TESTIGO.md
+- `path`: `sdd-para-software/evaluacion-implementaciones/COMPARATIVA-SPECKIT-VS-TESTIGO.md`
 - `proposito`: comparacion entre GitHub Spec Kit (toolkit generico) y el proyecto testigo `evaluador-flujo-intent` (ex `agent-test-suite`; instancia que practica SDD) en cinco dimensiones: implementacion de SDD, artefactos, funcionalidad, beneficios y debilidades.
 - `ssot_level`: `derivado`
-- `deriva_de`: `software/analisis/ANALISIS-SPEC-KIT.md`
+- `deriva_de`: `sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md`
 - `owner`: proyecto SDD
 - `incluye`:
   - tabla comparativa por cada una de las cinco dimensiones
@@ -766,18 +766,18 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
 - `excluye`:
   - re-análisis del flujo interno de Spec Kit (vive en `ANALISIS-SPEC-KIT.md`, SSOT del que deriva)
   - resultados del experimento B-07 — cerrado 2026-07-28, viven en `experimentos/b07-formato-hibrido/RESULTADO-EXPERIMENTO-B7.md`; aqui se referencia, no se copia
-  - duplicacion del catalogo de frameworks (referencia `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`, no copia)
+  - duplicacion del catalogo de frameworks (referencia `sdd-marco-comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`, no copia)
 - `validacion`:
-  - no contradice `software/analisis/ANALISIS-SPEC-KIT.md` ni `AGENTS.md`
+  - no contradice `sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md` ni `AGENTS.md`
   - caracteriza al testigo desde sus artefactos reales, no por inferencia
   - versión de Spec Kit anclada en [R10]
   - no duplica SSOT — referencia
 
-### software/DECISION-ADOPTAR-VS-PORTAR-SPECKIT.md
-- `path`: `software/DECISION-ADOPTAR-VS-PORTAR-SPECKIT.md`
+### sdd-para-software/evaluacion-implementaciones/DECISION-ADOPTAR-VS-PORTAR-SPECKIT.md
+- `path`: `sdd-para-software/evaluacion-implementaciones/DECISION-ADOPTAR-VS-PORTAR-SPECKIT.md`
 - `proposito`: documento de decision sobre dos vias de integracion de Spec Kit en el proyecto testigo — A (adoptar Spec Kit) vs B (portar /clarify+/analyze y sumar un hook de enforcement determinista) — con esfuerzo, ventajas y desventajas para habilitar la eleccion.
 - `ssot_level`: `derivado`
-- `deriva_de`: `software/COMPARATIVA-SPECKIT-VS-TESTIGO.md`
+- `deriva_de`: `sdd-para-software/evaluacion-implementaciones/COMPARATIVA-SPECKIT-VS-TESTIGO.md`
 - `estado`: `Activo`
 - `owner`: proyecto SDD
 - `incluye`:
@@ -796,8 +796,8 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - la recomendación es condicionada (cuando A, cuando B)
   - no contradice `AGENTS.md` ni `SPECS_REGISTRY.md`
 
-### software/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md
-- `path`: `software/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md`
+### sdd-para-software/evaluacion-implementaciones/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md
+- `path`: `sdd-para-software/evaluacion-implementaciones/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md`
 - `proposito`: SSOT de para que uso esta orientada cada implementacion SDD que alguien podria **evaluar o adoptar**, que pasa con su unidad de trabajo cuando el proyecto crece o se achica, que consecuencias tienen sus variantes de configuracion, en que estado de madurez, actividad, licencia, apertura, disponibilidad, soporte y reputacion reportada por terceros esta cada una, y como hace llegar al agente las reglas transversales del proyecto y si algo comprueba que se cumplan; y **que paradigma encarna cada una**, derivado de esas mismas dimensiones, mas **su nivel en la taxonomia de tres niveles de [R20]**, asignado por declaracion propia de cada fuente. Orientado a decidir cual usar; MUST NOT usarse para afirmar cual funciona mejor.
 - `ssot_level`: `SSOT`
 - `owner`: proyecto SDD
@@ -816,10 +816,10 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - una seccion de orientacion por escenario, marcada como derivada de mecanismos declarados y no de medicion
   - la advertencia, en el encabezado, de que ninguna fuente reporta medicion alguna
 - `excluye`:
-  - el veredicto de convergencia e invariancia entre implementaciones — vive en `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, su SSOT; aca se referencia. La seccion de paradigmas **no es** lectura cruzada: caracteriza cada caso por separado con el instrumento de este documento, y MUST NOT afirmar que los casos converjan, deriven uno de otro ni compartan linaje
-  - la caracterizacion individual completa de cada implementacion — vive en cada `software/analisis/ANALISIS-*.md`
-  - la decision de adopcion de este repositorio — vive en `agenda/MEJORAS-METODO.md` y en `software/DECISION-ADOPTAR-VS-PORTAR-SPECKIT.md`
-  - estadistica de adopcion y popularidad — vive en `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`
+  - el veredicto de convergencia e invariancia entre implementaciones — vive en `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md`, su SSOT; aca se referencia. La seccion de paradigmas **no es** lectura cruzada: caracteriza cada caso por separado con el instrumento de este documento, y MUST NOT afirmar que los casos converjan, deriven uno de otro ni compartan linaje
+  - la caracterizacion individual completa de cada implementacion — vive en cada `sdd-para-software/implementaciones-sdd/ANALISIS-*.md`
+  - la decision de adopcion de este repositorio — vive en `agenda/MEJORAS-METODO.md` y en `sdd-para-software/evaluacion-implementaciones/DECISION-ADOPTAR-VS-PORTAR-SPECKIT.md`
+  - estadistica de adopcion y popularidad — vive en `sdd-marco-comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`
   - el proyecto testigo, que no es un producto que un tercero pueda evaluar ni adoptar
 - `validacion`:
   - las dieciseis dimensiones estan fijadas y fechadas, y su procedencia declarada, incluida la advertencia de que NO son anteriores a la lectura de los casos
@@ -844,8 +844,8 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - no hereda ningun encuadre de «estandar de referencia»
   - no duplica SSOT — referencia
 
-### software/RELACION-SPEC-VS-EPICA.md
-- `path`: `software/RELACION-SPEC-VS-EPICA.md`
+### sdd-para-software/conceptos-y-patrones/RELACION-SPEC-VS-EPICA.md
+- `path`: `sdd-para-software/conceptos-y-patrones/RELACION-SPEC-VS-EPICA.md`
 - `proposito`: responder si una "spec" es análoga a una "épica" **como cuestión general**, fundada primero en el estatuto de cada artefacto según fuentes normativas y autoritativas, y recién después en cómo resuelve el eje de alcance cada implementación SDD del corpus; incluye la distinción de los dos sentidos de "spec" que el proyecto usa.
 - `ssot_level`: `operativo`
 - `owner`: proyecto SDD
@@ -859,9 +859,9 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - síntesis de la discusión externa autoritativa con [Rxx]
   - la sección datada que registra qué afirmaba una versión anterior del documento y qué se retiró, cuando una revisión invalide una afirmación previa
 - `excluye`:
-  - **la comparación entre frameworks SDD como tal**: acá las implementaciónes entran como evidencia de una cuestión general, nunca como lectura cruzada de casos. El veredicto de convergencia vive en `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md` y el análisis comparativo de frameworks queda diferido a un análisis posterior (decisión del 2026-09-05)
+  - **la comparación entre frameworks SDD como tal**: acá las implementaciónes entran como evidencia de una cuestión general, nunca como lectura cruzada de casos. El veredicto de convergencia vive en `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md` y el análisis comparativo de frameworks queda diferido a un análisis posterior (decisión del 2026-09-05)
   - re-análisis del flujo interno de cualquier implementación (viven en sus `ANALISIS-*.md`; se referencian, no se copian)
-  - estadística de adopción de frameworks (ver `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
+  - estadística de adopción de frameworks (ver `sdd-marco-comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
   - duplicación del mapeo implementación vs. protocolo (referencia el `ANALISIS-*` que corresponda, no copia)
   - transferencia del razonamiento a Línea A: el vocabulario ágil y las implementaciónes SDD son nativos de software (pregunta abierta en `agenda/BACKLOG-INVESTIGACION.md`). Estaba declarada sólo en el encabezado del documento hasta el 2026-08-23, cuando se trajo acá (M-05)
 - `validacion`:
@@ -871,15 +871,15 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - ninguna implementación del mismo autor se cuenta como evidencia independiente (reserva de [R39])
   - las implementaciónes se presentan como evidencia, y en ningún lugar como comparación entre frameworks
   - toda afirmación retirada de una versión anterior queda registrada, no borrada
-  - no contradice `software/analisis/ANALISIS-SPEC-KIT.md` ni `AGENTS.md`
+  - no contradice `sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md` ni `AGENTS.md`
   - distingue explícitamente los dos sentidos de "spec"
   - no duplica SSOT — referencia
 
-### software/RELACION-FR-VS-SC-Y-COBERTURA.md
-- `path`: `software/RELACION-FR-VS-SC-Y-COBERTURA.md`
+### sdd-para-software/conceptos-y-patrones/RELACION-FR-VS-SC-Y-COBERTURA.md
+- `path`: `sdd-para-software/conceptos-y-patrones/RELACION-FR-VS-SC-Y-COBERTURA.md`
 - `proposito`: aclarar que la relación FR ↔ SC no es 1 a 1 (ejes distintos, cardinalidad N:M) y que la cobertura es muchos-a-muchos entre requisitos y verificadores, no "un test por requisito".
 - `ssot_level`: `derivado`
-- `deriva_de`: `software/analisis/ANALISIS-SPEC-KIT.md`
+- `deriva_de`: `sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md`
 - `owner`: proyecto SDD
 - `incluye`:
   - diferencia de ejes entre FR (contrato construido) y SC (valor observable)
@@ -892,12 +892,12 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - transferencia del razonamiento a Línea A: el FR/SC y el coverage mapping son nativos de la anatomía de spec de software (pregunta abierta en `agenda/BACKLOG-INVESTIGACION.md`)
 - `validacion`:
   - cada afirmación externa tiene referencia [Rxx]
-  - no contradice `software/analisis/ANALISIS-SPEC-KIT.md` ni `AGENTS.md`
+  - no contradice `sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md` ni `AGENTS.md`
   - distingue explícitamente eje FR vs. eje SC y la naturaleza no-1:1 de la cobertura
   - no duplica SSOT — referencia
 
-### software/SDD-EN-LEGACY-Y-BROWNFIELD.md
-- `path`: `software/SDD-EN-LEGACY-Y-BROWNFIELD.md`
+### sdd-para-software/conceptos-y-patrones/SDD-EN-LEGACY-Y-BROWNFIELD.md
+- `path`: `sdd-para-software/conceptos-y-patrones/SDD-EN-LEGACY-Y-BROWNFIELD.md`
 - `proposito`: analisis de cuando y como aplicar SDD / specs retrospectivas a codigo legacy (brownfield) en Linea B, con evidencia externa.
 - `ssot_level`: `operativo`
 - `estado`: `Borrador`
@@ -909,33 +909,33 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - conexion con experimento Linea B
 - `excluye`:
   - transferencia a Linea A (diferido a `agenda/BACKLOG-INVESTIGACION.md`)
-  - re-análisis del flujo de Spec Kit (ver `software/analisis/ANALISIS-SPEC-KIT.md`)
-  - duplicacion del catalogo de frameworks (referencia `comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
+  - re-análisis del flujo de Spec Kit (ver `sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md`)
+  - duplicacion del catalogo de frameworks (referencia `sdd-marco-comun/PROYECTOS-LIDERES-Y-FRAMEWORKS.md`)
 - `validacion`:
   - cada afirmacion externa tiene `[Rxx]`
   - distingue comportamiento observado de deseado
   - no contradice `AGENTS.md` ni `SPECS_REGISTRY.md`
   - no duplica SSOT — referencia
 
-### software/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md
-- `path`: `software/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md`
+### sdd-para-software/conceptos-y-patrones/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md
+- `path`: `sdd-para-software/conceptos-y-patrones/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md`
 - `proposito`: análisis comparativo en Línea B entre dos enfoques de descomposición para aplicar SDD en construcción de aplicaciones con IA controlada —por slices verticales funcionales frente a por componentes (distinguiendo capas horizontales de componentes contractuales)— más el encuadre del patrón híbrido hexagonal (core/ports/adapters y frontend core/pantallas) y buenas prácticas generales.
 - `ssot_level`: `operativo`
 - `estado`: `Activo`
 - `owner`: proyecto SDD
 - `incluye`:
   - advertencia epistémica inicial: ausencia de RCT o estudio empírico controlado cabeza a cabeza entre ambos enfoques en SDD con IA, y clasificación explícita de cada fuente por clase de evidencia
-  - desambiguación conceptual: slices verticales funcionales (1) frente a capas técnicas horizontales (2A) y componentes modulares por contrato (2B), y su cruce con los dos ejes de `software/RELACION-SPEC-VS-EPICA.md`
+  - desambiguación conceptual: slices verticales funcionales (1) frente a capas técnicas horizontales (2A) y componentes modulares por contrato (2B), y su cruce con los dos ejes de `sdd-para-software/conceptos-y-patrones/RELACION-SPEC-VS-EPICA.md`
   - síntesis de fuentes externas trazables: ciencia de arquitectura (Parnas, CMU SEI, Meyer, Szyperski, Baldwin & Clark, Cockburn, Conway/Team Topologies), evidencia empírica en LLMs y contexto (Liu et al., Chroma, RepoExec, Parsel, CodePlan, Commit0, METR, Tufano et al., Grabowski), especialistas de arquitectura (Bogard, Richards & Ford, Khononov, Evans) e ingeniería de IA aplicada (Anthropic, Thoughtworks/Fowler)
   - tabla comparativa y ventajas/desventajas detalladas por enfoque (1, 2B y nota sobre 2A)
   - contextos recomendados y desaconsejados para cada enfoque
   - encuadre y evaluación crítica del patrón híbrido hexagonal (Ports & Adapters en backend: core con ports y al menos un flujo, adapters de salida independientes, adapters de entrada con seguridad perimetral; frontend core y spec por pantalla frente a spec monolito): mapeo pieza por pieza, fortalezas, cinco modos de riesgo y ajustes recomendados
   - buenas prácticas generales para SDD híbrido con IA controlada
 - `excluye`:
-  - comparación entre herramientas SDD como tal (vive en `software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md` y `software/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md`; acá se referencian sólo como evidencia de unidad de trabajo)
-  - re-análisis del flujo interno de implementaciones SDD (viven en `software/analisis/ANALISIS-SPEC-KIT.md`, `software/analisis/ANALISIS-OPENSPEC.md`, `software/analisis/ANALISIS-KIRO.md` y `software/analisis/ANALISIS-TESSL.md`)
-  - relación general entre spec y épica/historia (vive en `software/RELACION-SPEC-VS-EPICA.md`; se referencia, no se copia)
-  - anti-patrón cascada encubierta y circuitos de aprendizaje (vive en `comun/SDD-ADAPTATIVO-VS-CASCADA.md`; se referencia, no se copia)
+  - comparación entre herramientas SDD como tal (vive en `sdd-para-software/evaluacion-implementaciones/CONVERGENCIA-IMPLEMENTACIONES-SDD.md` y `sdd-para-software/evaluacion-implementaciones/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md`; acá se referencian sólo como evidencia de unidad de trabajo)
+  - re-análisis del flujo interno de implementaciones SDD (viven en `sdd-para-software/implementaciones-sdd/ANALISIS-SPEC-KIT.md`, `sdd-para-software/implementaciones-sdd/ANALISIS-OPENSPEC.md`, `sdd-para-software/implementaciones-sdd/ANALISIS-KIRO.md` y `sdd-para-software/implementaciones-sdd/ANALISIS-TESSL.md`)
+  - relación general entre spec y épica/historia (vive en `sdd-para-software/conceptos-y-patrones/RELACION-SPEC-VS-EPICA.md`; se referencia, no se copia)
+  - anti-patrón cascada encubierta y circuitos de aprendizaje (vive en `sdd-marco-comun/SDD-ADAPTATIVO-VS-CASCADA.md`; se referencia, no se copia)
   - medición empírica del presupuesto de contexto por iteración (pregunta abierta en `agenda/BACKLOG-INVESTIGACION.md` #15)
   - transferencia a Línea A (documentación/investigación)
 - `validacion`:
@@ -1141,14 +1141,14 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - el texto de cada entrada es idéntico al que tenía en `historial/sdd.md` al trasladarse
   - no contiene entradas posteriores a 2026-09-30
 
-### comun/PRESENTACION-SDD-DOCS.md
-- `path`: `comun/PRESENTACION-SDD-DOCS.md`
+### sdd-para-documentacion-investigacion/PRESENTACION-SDD-DOCS.md
+- `path`: `sdd-para-documentacion-investigacion/PRESENTACION-SDD-DOCS.md`
 - `proposito`: Presentación corta en formato Marp para mostrar la idea de SDD aplicada a documentación asistida por IA, con énfasis en versionado, edición compartida, hallazgos empíricos propios y adopción conocida en la industria.
 - `ssot_level`: `derivado`
-- `deriva_de`: `comun/SDD-ADAPTATIVO-VS-CASCADA.md`
+- `deriva_de`: `sdd-marco-comun/SDD-ADAPTATIVO-VS-CASCADA.md`
 - `owner`: proyecto SDD
 - `incluye`: uso documental, versionado, colaboración humano-IA; hallazgos empíricos citables de experimentos ya cerrados de este repositorio; menciones de adopción o herramientas conocidas de la industria, cada una con referencia `[Rxx]`.
-- `excluye`: detalle metodológico de los experimentos citados (vive en su documento propio dentro de `experimentos/`); comparación línea A vs línea B (vive en `comun/MARCO-COMPARATIVO-DOS-LINEAS.md`); catálogo extendido de frameworks (vive en los `ANALISIS-*` de `software/analisis/`).
+- `excluye`: detalle metodológico de los experimentos citados (vive en su documento propio dentro de `experimentos/`); comparación línea A vs línea B (vive en `sdd-marco-comun/MARCO-COMPARATIVO-DOS-LINEAS.md`); catálogo extendido de frameworks (vive en los `ANALISIS-*` de `sdd-para-software/implementaciones-sdd/`).
 - `validacion`:
   - Usa formato y directivas Marp válidas (`marp: true`, delimitadores `---`).
   - El contenido se enfoca en uso documental, versionado y colaboración de equipo.

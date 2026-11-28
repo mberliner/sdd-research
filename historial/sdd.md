@@ -6,6 +6,200 @@ Archivo vivo: el trimestre en curso. Las entradas de trimestres cerrados están,
 
 ---
 
+## M-50: reorganización de los tres pilares de contenido, convención de carpetas y enmienda 0.2.6 de la constitución (2026-11-28) — COMPLETADA
+
+**Acción**: segunda y última entrega de M-50 (Pasos 2 a 5, en una sola oleada), aprobada por el usuario (`implementa las mejoras de M-50`). Reorganiza los tres pilares de contenido del repositorio bajo el prefijo unificado `sdd-`, agrupa los análisis de Línea A y Línea B por objeto en subdirectorios de segundo nivel, reubica `PRESENTACION-SDD-DOCS.md` en Línea A, incorpora la regla de nombres y subdivisión de directorios en `CONVENCIONES.md`, enmienda `CONSTITUTION.md` (`0.2.5` → `0.2.6`) para actualizar las rutas `Detalle:` de los Principios III y V sin alterar invariantes, puebla `RUTAS_RETIRADAS` en `tools/check_docs.py` y cierra M-50 migrando su planteo abajo (M-29). Es método por tocar `CONSTITUTION.md`, `CONVENCIONES.md`, `SPECS_REGISTRY.md`, `AGENTS.md`, `REFERENCIAS.md`, `templates/` y `tools/check_docs.py` (Principio VI).
+
+### Qué cambió
+- **Estructura de directorios (33 `git mv`):**
+  - `comun/` → `sdd-marco-comun/` (6 documentos transversales; `PRESENTACION-SDD-DOCS.md` pasa a `sdd-para-documentacion-investigacion/`).
+  - `docs-y-investigacion/` → `sdd-para-documentacion-investigacion/` (6 documentos en raíz + 2 en `casos-y-estudios/`).
+  - `software/` y `software/analisis/` → `sdd-para-software/` (4 fundacionales en raíz + 7 en `implementaciones-sdd/` + 4 en `evaluacion-implementaciones/` + 4 en `conceptos-y-patrones/`).
+  - Sin cambios en la raíz ni en `agenda/`, `experimentos/`, `historial/`, `templates/` y `tools/`.
+- **`CONSTITUTION.md` (enmienda PATCH `0.2.5` → `0.2.6`, `Última enmienda: 2026-11-28`):** actualiza rutas `Detalle:` del Principio III (`sdd-marco-comun/SDD-ADAPTATIVO-VS-CASCADA.md`) y del Principio V (`sdd-para-documentacion-investigacion/PLAN-PRUEBAS.md` y `sdd-para-software/PLAN-PRUEBAS.md`), sin modificar ningún invariante. Se revisaron y sincronizaron los SSOTs referenciados por ambos principios (`SPECS_REGISTRY.md`, `sdd-marco-comun/SDD-ADAPTATIVO-VS-CASCADA.md`, `templates/EXPERIMENTO.md`, `templates/RESULTADO-EXPERIMENTO.md` y ambos `PLAN-PRUEBAS.md`), y se verificó que ningún documento activo contradice los principios vigentes.
+- **`CONVENCIONES.md` §Nombres:** incorpora la regla de nomenclatura para directorios de contenido (`kebab-case`, prefijo `sdd-`, profundidad máxima de 2 niveles, clasificación por objeto/tema) y el criterio de subdivisión en subdirectorios.
+- **`SPECS_REGISTRY.md`:** actualiza los 33 encabezados `###`, 33 campos `path`, 4 `deriva_de`, todas las filas afectadas de `## Tabla SSOT` y todas las menciones a rutas de los tres pilares en `Reglas globales`, `Docs excluidos`, `proposito`, `incluye`, `excluye` y `validacion`.
+- **Índices, entrada y protocolo:** actualiza `00-INDEX.md`, `README.md`, `AGENTS.md`, `sdd-para-documentacion-investigacion/00-INDEX.md` (incorpora `PRESENTACION-SDD-DOCS.md` y enlaza `casos-y-estudios/`) y `sdd-para-software/00-INDEX.md` (reorganizado en «Implementaciones SDD», «Evaluación de implementaciones» y «Conceptos y patrones», sacando `RELACION-SPEC-VS-EPICA.md` y `RELACION-FR-VS-SC-Y-COBERTURA.md` de «Análisis de frameworks»).
+- **Reescritura de rutas en documentos vivos:** ejecutada con un script de un solo uso no versionado (`migrate_m50.py`) que lee el mapa único de 33 pares y resuelve cada ruta como `resolve_ref`, reescribiendo rutas `.md` en backticks y links markdown, rutas relativas `analisis/ANALISIS-*.md` sin `./` desde ex-`software/`, y rutas relativas a archivos existentes no-`.md` en documentos que cambiaron de profundidad (como `../../tools/check_docs.py`), preservando la forma raíz/relativa y sin tocar bloques de código ni `historial/` ni `experimentos/`. Total reescrito: 206 rutas backtick desde la raíz, 215 relativas, 47 relativas `analisis/` sin `./`, 6 relativas no-`.md` por cambio de profundidad y 33 links markdown, en 36 documentos vivos; más ajuste manual de la referencia de directorio en `sdd-para-software/implementaciones-sdd/ANALISIS-ELEPHANT-GOLDFISH-MODEL.md`.
+- **`tools/check_docs.py`:** población de `RUTAS_RETIRADAS` con los 33 pares ruta vieja → ruta nueva; barrido manual de las 5 ocurrencias restantes (docstrings de `annotation_slots` y `check_constitucion` —corrigiendo la ruta vieja sin `analisis/` de `ANALISIS-SDD-FIRST.md`—, y casos `spec-coverage` y `rutas-md` de `AUTOTEST_CASOS`); y limpieza de variables `GIT_*` heredadas del entorno en `_git_en`/`_correr_caso` de `autotest()`, defecto descubierto durante el ensayo en `git worktree` (donde `pre-commit` exporta `GIT_DIR`/`GIT_INDEX_FILE` absolutos que filtraban las mutaciones de `autotest` hacia el repositorio padre).
+- **`agenda/MEJORAS-METODO.md`:** M-50 pasa a `Hecha`, su puntero entra en «Items cerrados», «Índice de descartes» apunta a esta entrada y el planteo migra abajo (M-29).
+
+### Validación
+Ensayo en seco en `git worktree` antes de aplicar al árbol real:
+- `./tools/check_docs.py --strict` en verde (0 ERROR, 0 WARN) y `./tools/check_docs.py --autotest` en verde (41 casos, 0 fallas).
+- `git diff -M --name-status`: 31 de los 33 archivos detectados como renombre (`R075`–`R100`); los 2 restantes (`docs-y-investigacion/00-INDEX.md` → `sdd-para-documentacion-investigacion/00-INDEX.md` y `software/00-INDEX.md` → `sdd-para-software/00-INDEX.md`) aparecen como `D`/`A` por la reorganización de secciones, alta de `PRESENTACION-SDD-DOCS.md`, actualización de rutas y migración de tildes que redujeron la similitud bajo el umbral de detección de git (escenario previsto en M-50).
+- Barrido de menciones restantes a los directorios retirados fuera de `historial/` y `experimentos/`: sólo quedan la URL externa de `[R66]` en `REFERENCIAS.md`, cuatro ocurrencias de la expresión «analisis/conocimiento» (no es ruta) y nueve líneas en bloques `[SDD-Check]` fechados de entregas anteriores (`CONVENCIONES.md` §Citas a fuentes externas: registro fechado no reescrito).
+- Gate `pre-commit` ejecutado y aprobado sobre el commit real armado en el `git worktree` y al aplicar en la rama principal.
+
+### Límite
+- `RUTAS_RETIRADAS` queda como mapa permanente en `tools/check_docs.py`; el propio check `rutas-md` vigila que cada destino exista y cada origen haya salido del disco.
+- Eventuales enlaces externos desde otros repositorios o fuentes hacia rutas anteriores quedan fuera del alcance del backstop.
+
+### Deuda abierta
+- ninguna
+
+### Planteo migrado del backlog (2026-11-28)
+
+#### M-50 — Simplificación de directorios con nombres descriptivos, agrupación por subdirectorios y auditoría de encaje contenido↔carpeta
+
+Propuesta de reorganización estructural **diferida para implementación futura** (ninguna carpeta ni ruta vigente se modifica todavía). Busca que el árbol del repositorio sea autoexplicativo al primer vistazo, corrija desajustes reales entre ubicación y contenido, y norme en `../CONVENCIONES.md` §Nombres el criterio de carpetas y subdirectorios, hoy ausente.
+
+##### Qué resuelve (auditoría de encaje del 2026-11-28 sobre 63 `.md` y 57 specs)
+
+1. **Asimetría y opacidad en los tres pilares de contenido:** `comun/`, `docs-y-investigacion/` y `software/` no comparten una línea de nombres homogénea ni explicitan que son los pilares de la investigación SDD (y el slug `docs-y-investigacion/` además se aparta de «docs e investigación» que usa `../comun/MARCO-COMPARATIVO-DOS-LINEAS.md`). A su vez, `software/analisis/` no dice *análisis de qué*, mientras otros análisis conceptuales y comparativos viven fuera de ella.
+2. **Documento mal ubicado y huérfano de navegación:** `../comun/PRESENTACION-SDD-DOCS.md` vive en `comun/`, pero su spec en `../SPECS_REGISTRY.md` la define para documentación asistida por IA y excluye la comparación entre líneas; además no es fuente transversal ni figura en `../00-INDEX.md` ni en `../docs-y-investigacion/00-INDEX.md`.
+3. **Congestión y clasificación cruzada en `software/`:** su plano actual mezcla 12 documentos de tres naturalezas distintas (4 fundacionales de línea, 4 síntesis/decisiones sobre implementaciones y 4 estudios conceptuales/arquitectónicos). En `../software/00-INDEX.md`, `../software/RELACION-SPEC-VS-EPICA.md` (cuya spec excluye comparar frameworks) y `../software/RELACION-FR-VS-SC-Y-COBERTURA.md` aparecen bajo «Análisis de frameworks» en lugar de análisis temáticos/conceptuales.
+4. **Falta de regla escrita de nomenclatura y subdivisión:** `../CONVENCIONES.md` §Nombres regula archivos y carpetas de `experimentos/`, pero no directorios de primer ni segundo nivel ni cuándo corresponde subdividir una carpeta.
+
+##### Diseño propuesto de carpetas y disposición
+
+Regla de nombres propuesta para incorporar a `../CONVENCIONES.md` §Nombres: `kebab-case` en minúsculas, sin tildes, español descriptivo orientado al contenido; prefijo **`sdd-`** unificado en los tres pilares de contenido (`sdd-marco-comun/` para lo transversal y `sdd-para-<dominio>/` para cada línea); profundidad máxima de **2 niveles** para contenido (`<pilar>/<subcarpeta>/DOC.md`); y clasificación de documentos dentro de subdirectorios **por objeto/tema y no por prefijo de nombre de archivo** (`ANALISIS-`, `COMPARATIVA-`, `RELACION-`).
+
+Se renombran sólo los **tres pilares de contenido** (`comun/` → `sdd-marco-comun/`, `docs-y-investigacion/` → `sdd-para-documentacion-investigacion/`, `software/` → `sdd-para-software/`). Conservar «investigación» en `sdd-para-documentacion-investigacion/` mantiene intacta la definición conceptual de Línea A en `../comun/MARCO-COMPARATIVO-DOS-LINEAS.md` (sólo se actualizan rutas, sin redefinir la línea). Se mantienen sin cambio la raíz (gobernanza, entrada y referencias) y los directorios operativos/de infraestructura (`agenda/`, `experimentos/`, `historial/`, `templates/`, `tools/`).
+
+| Actual | Propuesto | Ajuste de contenido y encaje |
+|---|---|---|
+| `comun/` (7) | `sdd-marco-comun/` (6) | Quedan sólo los 6 documentos transversales a ambas líneas (filas 5–10 de `../00-INDEX.md`). Sale `../comun/PRESENTACION-SDD-DOCS.md` hacia `sdd-para-documentacion-investigacion/`. Sin subdirectorios |
+| `docs-y-investigacion/` (7) | `sdd-para-documentacion-investigacion/` (6 + 2) | Raíz de línea (6): `00-INDEX.md`, `GUIA-INICIO-PROYECTO-INVESTIGACION.md`, `LINEAS-INVESTIGACION.md`, `NECESIDADES-Y-METRICAS.md`, `PLAN-PRUEBAS.md` + `PRESENTACION-SDD-DOCS.md` (enlazada en su índice). Subcarpeta `casos-y-estudios/` (2): `ANALISIS-CASO-CAMPO-1.md` y `ANALISIS-EDICION-COLABORATIVA-IA.md` |
+| `software/` (12) + `software/analisis/` (7) | `sdd-para-software/` (4 + 7 + 4 + 4) | Raíz de línea limpia con los 4 fundacionales (`00-INDEX.md`, `LINEAS-INVESTIGACION.md`, `NECESIDADES-Y-METRICAS.md`, `PLAN-PRUEBAS.md`), espejo de Línea A; resto agrupado por objeto en 3 subcarpetas hermanas (ver árbol abajo) |
+| `experimentos/`, `agenda/`, `historial/`, `templates/`, `tools/` | Sin cambios | Contenido ya apto a su descripción; evita fricción innecesaria con `tools/githooks`, M-30 y experimentos sellados |
+
+Disposición objetivo completa de los tres pilares renombrados (33 documentos de contenido):
+
+```text
+sdd-marco-comun/                                  # 6 transversales (ex comun/, sin la presentación)
+├── ESCENARIOS-QUE-JUSTIFICAN-SDD.md
+├── ESTADISTICAS-TENDENCIAS-EVOLUCION.md
+├── IMPLEMENTACION-INICIAL-CONTEXTO-ACTUAL.md
+├── MARCO-COMPARATIVO-DOS-LINEAS.md
+├── PROYECTOS-LIDERES-Y-FRAMEWORKS.md
+└── SDD-ADAPTATIVO-VS-CASCADA.md
+
+sdd-para-documentacion-investigacion/             # 8 docs (ex docs-y-investigacion/ + presentación)
+├── 00-INDEX.md
+├── GUIA-INICIO-PROYECTO-INVESTIGACION.md
+├── LINEAS-INVESTIGACION.md
+├── NECESIDADES-Y-METRICAS.md
+├── PLAN-PRUEBAS.md
+├── PRESENTACION-SDD-DOCS.md                      # movido desde comun/
+└── casos-y-estudios/                             # 2 análisis no-framework (campo [R40] y CHI [R53])
+    ├── ANALISIS-CASO-CAMPO-1.md
+    └── ANALISIS-EDICION-COLABORATIVA-IA.md
+
+sdd-para-software/                                # 19 docs (ex software/ + software/analisis/)
+├── 00-INDEX.md
+├── LINEAS-INVESTIGACION.md
+├── NECESIDADES-Y-METRICAS.md
+├── PLAN-PRUEBAS.md
+├── implementaciones-sdd/                         # 7 fichas individuales (ex software/analisis/)
+│   ├── ANALISIS-ELEPHANT-GOLDFISH-MODEL.md
+│   ├── ANALISIS-KIRO.md
+│   ├── ANALISIS-OPENSPEC.md
+│   ├── ANALISIS-SDD-FIRST.md
+│   ├── ANALISIS-SPEC-KIT.md
+│   ├── ANALISIS-SUPERPOWERS.md
+│   └── ANALISIS-TESSL.md
+├── evaluacion-implementaciones/                  # 4 síntesis y decisiones sobre implementaciones
+│   ├── COMPARATIVA-SPECKIT-VS-TESTIGO.md
+│   ├── CONVERGENCIA-IMPLEMENTACIONES-SDD.md
+│   ├── DECISION-ADOPTAR-VS-PORTAR-SPECKIT.md
+│   └── ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md
+└── conceptos-y-patrones/                         # 4 análisis temáticos, conceptuales y de arquitectura
+    ├── COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md
+    ├── RELACION-FR-VS-SC-Y-COBERTURA.md
+    ├── RELACION-SPEC-VS-EPICA.md
+    └── SDD-EN-LEGACY-Y-BROWNFIELD.md
+```
+
+**Verificación de encaje de los nombres elegidos:**
+
+- `implementaciones-sdd/` (en lugar de `frameworks-sdd/`) cubre sin fricción los 7 casos heterogéneos del corpus: frameworks/CLIs ([R10], [R38]), plugin de revisión/skills ([R76]), metodología de skills del agente ([R37]), IDE cerrado ([R44]), plataforma de skills cuyo Framework fue pausado ([R46]) y kit instalable del propio linaje ([R39]); además coincide con la terminología de `../software/CONVERGENCIA-IMPLEMENTACIONES-SDD.md` y `../software/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md`.
+- `casos-y-estudios/` refleja con precisión que Línea A analiza aplicaciones de campo ([R40]) y estudios académicos ([R53]), no herramientas SDD.
+- `evaluacion-implementaciones/` y `conceptos-y-patrones/` corrigen la mezcla actual del plano de `software/`, alinean las secciones de `../software/00-INDEX.md` con las specs de `../SPECS_REGISTRY.md` y evitan ambigüedad con el prefijo de `COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md`, cuya ubicación se decide por objeto (patrones y arquitectura SDD, no evaluación de implementaciones).
+
+**Criterio propuesto para futuras subdivisiones (para fijar en `../CONVENCIONES.md` §Nombres):** abrir un subdirectorio cuando una carpeta mezcla al menos dos familias distintas de documentos y se cumple al menos una de dos condiciones: (a) la familia a separar ya reúne 3–4 archivos, o (b) separa claramente el núcleo de una línea de una serie extensible de análisis externos (`casos-y-estudios/` cumple la condición b). No crear subcarpetas para un único documento (p. ej., no crear `presentaciones/` por `PRESENTACION-SDD-DOCS.md` sola).
+
+##### Requisitos de diseño y bloqueantes previos a ejecutar
+
+**Bloqueante 1 (previo a todo): hueco silencioso de `REPO_DIRS` en `../tools/check_docs.py`.** `REPO_DIRS` se calcula dinámicamente leyendo el disco (`ROOT.iterdir()`), y `resolve_ref` sólo marca como verificable una ruta `.md` en backticks sin prefijo `../` si su primer segmento existe hoy en `REPO_DIRS`. Cuando `comun/`, `docs-y-investigacion/` y `software/` desaparecen del disco, cualquier ruta vieja escrita desde la raíz pasa a tratarse como «de otro repositorio» y **no dispara `ERROR [rutas-md]`**. Medición del 2026-11-28 sobre rutas `.md` en backticks hacia los tres pilares, contada como la reporta `check_docs.py` en una simulación del renombre (agrupa repeticiones en la misma línea; el recuento crudo de ocurrencias da algo más):
+
+- **406 rutas sin prefijo `../` pasarían en silencio:** 206 en documentos vivos (incluidas 4 en `../AGENTS.md`), 178 en `../historial/` y 22 en `experimentos/`.
+- **Sólo 129 rutas con prefijo relativo `../` darían `ERROR [rutas-md]` (fuera de este ítem M-50):** 66 en documentos vivos, 15 en `../historial/` (12 en `../historial/sdd-2026-T1-T3.md` y 3 en `../historial/sdd.md`) y 48 en `experimentos/` (repartidas en 10 documentos, incluidos resultados cerrados y `../experimentos/b07-formato-hibrido/PRUEBA-OBSERVACIONAL-B7.md`; `../experimentos/b07-formato-hibrido/PREREG-B7.md` tiene **0** rutas a los tres pilares).
+
+Consecuencia: sin cerrar este hueco, un `0 ERROR` al cerrar la migración sería una **falsa garantía** (patrón M-31: una ruta vieja olvidada en `../AGENTS.md` pasaría en verde), y **no hay forma de verificar las citas viejas de los registros fechados**.
+
+**Bloqueante 2: las citas viejas en registros fechados, incluido el archivo vivo del historial.** Además del tomo cerrado `../historial/sdd-2026-T1-T3.md`, de `../historial/ROADMAP-MEJORAS-SDD.md` y de los 10 documentos afectados en `experimentos/`, las rutas viejas aparecen en `../historial/sdd.md`, que es **archivo vivo**. Ahí ya hay planteos migrados por M-29 que citan `../software/analisis/...` con la forma relativa de `agenda/`, y ahí van a caer el cuerpo de este ítem al cerrarse (M-29) y la entrada de cierre de la mudanza, que necesita nombrar las rutas viejas para describirla. Por eso no alcanza eximir sólo los registros cerrados, eximir `historial/` completo deja sin verificar las entradas nuevas, y reescribir los registros contradice la `validacion` del tomo cerrado en `../SPECS_REGISTRY.md` («el texto de cada entrada es idéntico al que tenía en `historial/sdd.md` al trasladarse») y la regla de `../CONVENCIONES.md` §Citas a fuentes externas de que el registro fechado no se reescribe (el precedente del 2026-09-06 al crear `software/analisis/` no aplica: es anterior a M-30, `2026-10-07`).
+
+**Salida adoptada: mapa de rutas retiradas por archivo en `../tools/check_docs.py`**, que cierra los dos bloqueantes a la vez:
+
+1. **Mapa único, del que sale todo lo demás:** los pares ruta vieja → ruta nueva se transcriben una sola vez desde la disposición objetivo de este ítem y se fijan en `../tools/check_docs.py` (p. ej. `RUTAS_RETIRADAS`). De esa misma lista salen los `git mv` y la reescritura de rutas (§Procedimiento de ejecución). `git diff -M --name-status` sirve para verificar el mapa, no para generarlo: la detección de renombres de git depende de la similitud del contenido, y los archivos más editados en la migración (los índices) pueden no detectarse como renombre. MUST ser por archivo y no por directorio: `software/` se reparte en tres subcarpetas y `PRESENTACION-SDD-DOCS.md` cambia de pilar, así que un alias por directorio resolvería mal.
+2. **Dentro de `historial/` y `experimentos/`:** una ruta que, una vez resuelta, figura en el mapa se verifica contra su destino nuevo. Una cita vieja bien escrita pasa; una cita vieja mal escrita sigue dando `ERROR [rutas-md]` porque no figura en el mapa. Cubre también las rutas `../` de los planteos migrados por M-29, que resuelven a la ruta vieja desde la raíz.
+3. **Fuera de esas dos carpetas:** una ruta que figura en el mapa da `ERROR [rutas-md]` (en un documento vivo, una ruta vieja es un olvido de la migración). Los directorios retirados salen del propio mapa y se suman a `REPO_DIRS`, de modo que una ruta vieja escrita desde la raíz vuelve a resolverse contra el disco en lugar de pasar como «de otro repositorio».
+4. **Casos en `AUTOTEST_CASOS` (M-34):** ruta vieja en `historial/` → sin error; ruta vieja mal escrita en `historial/` → `ERROR`; ruta vieja en un documento vivo → `ERROR`.
+
+Con el mapa vacío el check no cambia de conducta, así que el Paso 1 se commitea solo y en verde antes de mover nada. No se edita ningún registro fechado ni se enmienda la spec del tomo cerrado. El costo es mantener el mapa de forma permanente en `../tools/check_docs.py`.
+
+##### Radio de impacto y plan de implementación futura
+
+Superficie medida el 2026-11-28 en documentos vivos (fuera de `historial/`, `experimentos/` y de este ítem M-50, cuyo cuerpo migra al historial al cerrarse por M-29): **211** menciones a `software/` (90 a `software/analisis/`), **104** a `comun/` y **32** a `docs-y-investigacion/` (**347** en total; de ellas, **206** rutas backtick `.md` sin prefijo `../` y **66** con `../`).
+
+Secuencia recomendada al aprobarse:
+
+1. **Cerrar el hueco de `REPO_DIRS` con el mapa de rutas retiradas en `../tools/check_docs.py`:** implementar la resolución por mapa descrita en §Requisitos de diseño (vacío en este commit, sin cambio de conducta) y sus tres casos en `AUTOTEST_CASOS` (M-34). El mapa se llena en el Paso 2, en el mismo commit que los `git mv`.
+2. **Mover archivos y enmendar `../CONSTITUTION.md`:** ejecutar los movimientos con `git mv` (en una entrega o en dos oleadas limpias: `sdd-marco-comun/` + `sdd-para-documentacion-investigacion/`, luego `sdd-para-software/`). Actualizar las referencias de `../CONSTITUTION.md` en **Principio III** (`Detalle:`, línea 36, hacia `sdd-marco-comun/`) y **Principio V** (`Detalle:`, línea 52, hacia ambos `PLAN-PRUEBAS.md`), siguiendo su procedimiento completo de enmienda (versión PATCH `0.2.5` → `0.2.6`, fecha de `Última enmienda`, entrada en `../historial/sdd.md` y revisión de los SSOTs referenciados por ambos principios).
+3. **Actualizar `../SPECS_REGISTRY.md`, índices, convenciones y documentos vivos:** actualizar **todos los campos y secciones** de `../SPECS_REGISTRY.md` — no sólo `path` y `deriva_de` (corte del 2026-11-28: 33 títulos `###`, 33 `path`, 4 `deriva_de`, 28 filas en Tabla SSOT y **69 ocurrencias en prosa y otros campos**: `proposito`, `incluye`, `excluye`, `validacion`, `Reglas globales` y `Docs excluidos`). Sincronizar `../00-INDEX.md`, los dos `00-INDEX.md` de línea (incorporando `PRESENTACION-SDD-DOCS.md` y reordenando las secciones de Línea B), `../README.md`, `../AGENTS.md`, `../CONVENCIONES.md` (§Nombres), `../REFERENCIAS.md` y todas las rutas relativas internas que ganen o pierdan un nivel de profundidad.
+4. **Barrido manual sobre `tools/`:** `tools/` está en `SKIP_DIRS` y el backstop no audita sus propios docstrings ni comentarios. Buscar con `grep` todas las referencias a los tres pilares en `tools/` y actualizar las 5 ocurrencias actuales de `../tools/check_docs.py` (docstrings de líneas 678 y 680, docstring de línea 871 que aún cita la ruta previa al 2026-09-06 de `ANALISIS-SDD-FIRST.md` sin el subdirectorio `analisis/`, y casos `spec-coverage` y `rutas-md` de `AUTOTEST_CASOS` en líneas 1371 y 1374).
+5. **Validar y cerrar:** correr `./tools/check_docs.py --strict` y `./tools/check_docs.py --autotest` en verde (0 ERROR, 0 WARN). Las entradas de historial van una por commit, no una al final: ver §Procedimiento de ejecución.
+
+##### Procedimiento de ejecución
+
+Los pasos de arriba dicen **qué** cambia; esta sección dice cómo se agrupa en commits que el gate acepte, y con qué herramienta se reescriben las rutas.
+
+**Commits.** El gate exige que todo commit que toque un archivo de método (`tools/`, `../SPECS_REGISTRY.md`, `../CONSTITUTION.md`, `../CONVENCIONES.md`, `../AGENTS.md`, `../REFERENCIAS.md`) traiga su propia entrada en `../historial/sdd.md` (check `metodo-historial`), y un `git mv` sin el registro actualizado deja el árbol en `ERROR` (`spec-coverage`, `ssot-table`, `links`: unos 100 en la simulación del 2026-11-28). Por eso:
+
+1. **Commit A — backstop:** el Paso 1 (mapa vacío, sin cambio de conducta, con sus tres casos en `AUTOTEST_CASOS`) más su entrada de historial. Al tocar `tools/`, el gate corre además `--autotest`.
+2. **Commit B — migración:** los Pasos 2, 3 y 4 juntos, en un único commit: `git mv`, mapa lleno, reescritura de rutas, registro, índices, convenciones, enmienda de `../CONSTITUTION.md` y barrido de `tools/`, más la entrada de historial (que cubre también la enmienda constitucional) y el cierre de este ítem: fila a `Hecha` y migración de su planteo al historial (M-29). Las dos oleadas del Paso 2 siguen siendo posibles, pero cada una MUST ser un commit completo en este sentido; y como los Principios III y V citan pilares de las dos oleadas, partir en dos obliga a dos enmiendas constitucionales (`0.2.6` y `0.2.7`). Recomendación: una sola oleada.
+
+**Script de reescritura.** Las rutas se reescriben con un script de un solo uso que lee el mismo mapa del Paso 1. No se versiona: se versiona su resultado, y el script queda descrito en la entrada de historial. MUST NOT hacerse por sustitución de texto (`sed`): `comun/` es subcadena de `sdd-marco-comun/` (una segunda pasada reescribiría lo ya reescrito), `software/` puede aparecer en rutas de otros repositorios que `resolve_ref` no verifica, y un mismo directorio viejo tiene tres destinos. El script:
+
+- recorre sólo las rutas `.md` que el backstop ya reconoce (backticks y links markdown) y resuelve cada una como `resolve_ref`, para saber a qué archivo apunta;
+- fuera de `historial/` y `experimentos/`, reescribe la ruta si su destino figura en el mapa, conservando la forma (desde la raíz sigue desde la raíz; relativa sigue relativa, recalculada);
+- dentro de los 33 archivos movidos, recalcula además toda ruta relativa desde la ubicación nueva, apunte o no a un archivo movido (diez archivos bajan un nivel y cada ruta relativa suya que sube a la raíz gana un `../`);
+- no toca `historial/` ni `experimentos/`, que resuelve el mapa;
+- lista para revisión manual lo que no puede resolver solo: rutas dentro de bloques de código, menciones a directorios sin archivo `.md` (al menos 10 al corte, invisibles a `rutas-md`) y menciones en prosa sin backticks.
+
+**Medición previa.** Al empezar la ejecución, recontar con el script en modo sólo-lectura: rutas vivas a reescribir (corte del 2026-11-28: 206 desde la raíz y 66 relativas, fuera de este ítem), rutas relativas internas de los 33 archivos movidos (443 al corte) y menciones para revisión manual. Si las cifras se apartan mucho del corte, revisar el mapa antes de seguir.
+
+**Ensayo en seco.** El Commit B se arma primero en una copia (`git worktree`) y sólo se aplica al árbol real si en la copia se cumple todo esto:
+
+- `./tools/check_docs.py --strict` y `--autotest` en 0 ERROR, 0 WARN;
+- fuera de `historial/` y `experimentos/` no queda ninguna ruta `.md` a `comun/`, `docs-y-investigacion/` o `software/`, salvo las listadas para revisión manual y ya resueltas;
+- `git diff -M --name-status` muestra los 33 renombres del mapa, y los que git no detecte como renombre se explican uno por uno;
+- el pre-commit del gate pasa en la copia con el commit real armado.
+
+##### Descartado con motivo
+
+| Alternativa descartada | Motivo |
+|---|---|
+| Nombrar `frameworks-sdd/` a la subcarpeta de Línea B | 4 de los 7 análisis no son frameworks SDD clásicos (Kiro es IDE cerrado, Tessl pausó su Framework y es plataforma de skills, Superpowers es metodología de skills del agente, `sdd-first` es kit del propio linaje); `implementaciones-sdd/` describe el 100 % y coincide con los SSOT comparativos |
+| Nombrar `marco-comun-sdd/` al pilar transversal | Ponía `sdd` al final mientras las dos líneas lo llevan al principio (`sdd-para-*`), rompiendo la regla de prefijo; `sdd-marco-comun/` unifica los tres pilares bajo `sdd-` |
+| Nombrar `sdd-para-documentacion/` (sin «investigación») a Línea A | Recortaba «investigación», parte explícita del alcance de Línea A en su SSOT (`../comun/MARCO-COMPARATIVO-DOS-LINEAS.md`), obligando a redefinir y propagar la línea; `sdd-para-documentacion-investigacion/` conserva ambos términos |
+| Nombrar `comparativas-y-decisiones/` a la subcarpeta de síntesis de Línea B | Generaba colisión con el prefijo de `COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md`, que vive en `conceptos-y-patrones/` por objeto; `evaluacion-implementaciones/` elimina esa ambigüedad |
+| Renombrar `templates/` → `plantillas/`, `agenda/` o `tools/` | `tools/githooks` está acoplado a `core.hooksPath` en cada clon (check `gate`); `agenda/` y `historial/` ya son descriptivos en español; cambiar `templates/` suma ~39 ediciones vivas + cambios en `METODO_DIRS`/`AUTOTEST_CASOS` con ganancia marginal frente a renombrar sólo los 3 pilares de contenido |
+| Agregar un nivel intermedio por línea dentro de `experimentos/` | Con 5 carpetas hoy el prefijo `a`/`b` ya agrupa visualmente; agregar profundidad obligaría a tocar la cita relativa a `REFERENCIAS.md` dentro del documento sellado `../experimentos/b07-formato-hibrido/PREREG-B7.md` y los patrones `EXEMPT_PATTERNS`/`EMOJI_SELLADOS` |
+| Eximir de `rutas-md` y `links` sólo los registros cerrados o sellados | No cubre `../historial/sdd.md`, archivo vivo que recibe el cuerpo de este ítem por M-29 y la entrada de cierre de la mudanza, que citan rutas viejas; el backstop exime por archivo, no por entrada |
+| Eximir `historial/` completo de `rutas-md` y `links` | Deja sin verificar las entradas nuevas del historial: una ruta mal escrita hoy pasaría en silencio |
+| Reescribir las rutas viejas en los registros fechados | Contradice la `validacion` del tomo cerrado en `../SPECS_REGISTRY.md` y la regla de `../CONVENCIONES.md` §Citas a fuentes externas de que el registro fechado no se reescribe; obligaría a enmendar esa spec |
+| Lista suelta de directorios retirados (`RETIRED_DIRS`) sin mapa | Sólo detecta rutas viejas: no permite verificar las citas de los registros fechados contra su destino nuevo |
+| Crear un documento aparte en `agenda/` para esta propuesta | Duplicaría el ciclo de vida del backlog de método y dejaría un archivo borrador a deprecar al ejecutarse; el detalle cabe en este ítem y migra al historial al cerrarse (M-29) |
+
+##### Reservas
+
+- El conteo de referencias vivas (347 fuera de M-50) corresponde al corte del 2026-11-28 y crecerá si se agregan documentos antes de implementar; al ejecutar MUST recalcularse con script antes de mover.
+- Eventuales enlaces hacia rutas antiguas de este repositorio desde fuentes externas o repositorios hermanos quedan fuera del alcance del backstop y no se inventarían ni documentan rutas externas acá (`../CONVENCIONES.md` §Citas a fuentes externas).
+
+---
+
 ## M-50, paso 1: el backstop incorpora `RUTAS_RETIRADAS` y cierra el hueco de `REPO_DIRS` (2026-11-28) — COMPLETADA
 
 **Acción**: primer paso de M-50, aprobado por el usuario (`implementa las mejoras de M-50`). Antes de mover ningún archivo, se instrumenta en `tools/check_docs.py` el mapa único de rutas retiradas por archivo (`RUTAS_RETIRADAS`, todavía vacío, sin cambio de conducta sobre el árbol actual) para que: (a) los directorios retirados sigan integrando `REPO_DIRS` y ninguna ruta vieja escrita desde la raíz pase en silencio como ajena al repositorio, (b) las citas a rutas viejas en registros fechados (`historial/` y `experimentos/`) se verifiquen contra su destino nuevo sin reescribir esos registros, y (c) toda ruta vieja en un documento vivo dé `ERROR [rutas-md]`. Es método por tocar `tools/check_docs.py` (Principio VI).
