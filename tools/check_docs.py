@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Backstop determinista de la documentacion del repositorio SDD (M-01, M-09, M-10, M-15, M-18, M-19, M-20, M-23, M-24, M-27, M-28, M-30, M-31, M-34, M-38, M-40, M-49).
+"""Backstop determinista de la documentacion del repositorio SDD (M-01, M-09, M-10, M-15, M-18, M-19, M-20, M-23, M-24, M-27, M-28, M-30, M-31, M-34, M-38, M-40, M-49, M-50).
 
 Verifica presencia y forma, NO adecuacion: que cada documento autorado tenga
 spec registrada, que las referencias existan y que las reglas del registro se
@@ -150,12 +150,26 @@ METODO_DIRS = ("templates/", "tools/")
 # Directorios que nunca se auditan: material fuente externo y tooling.
 SKIP_DIRS = ("fuentes-externas", "tools", ".git")
 
-# Directorios de primer nivel de ESTE repositorio. Sirven para distinguir una ruta
+# Registros fechados que conservan la forma de cita y las rutas vigentes de su
+# momento y no se reescriben (Principio V, CONVENCIONES.md §Citas a fuentes externas).
+REGISTROS_FECHADOS = ("historial/", "experimentos/")
+
+# Mapa unico de rutas retiradas por reorganizacion de directorios (M-50):
+# ruta vieja -> ruta nueva (ambas POSIX desde la raiz). Dentro de
+# REGISTROS_FECHADOS una ruta vieja se verifica contra su destino nuevo; fuera
+# de ellas da ERROR [rutas-md]. Los directorios de primer nivel retirados salen
+# de este mapa y se suman a REPO_DIRS para que una ruta vieja escrita desde la
+# raiz no pase en silencio como «de otro repositorio».
+RUTAS_RETIRADAS: dict[str, str] = {
+}
+
+# Directorios de primer nivel de ESTE repositorio (vigentes en disco mas los
+# retirados declarados en RUTAS_RETIRADAS). Sirven para distinguir una ruta
 # propia de una mencion a otro proyecto: el testigo tiene directorios homonimos
 # (`docs/`, `specs/`, `memory/`) que no deben resolverse contra nuestro disco.
 REPO_DIRS = frozenset(
     d.name for d in ROOT.iterdir() if d.is_dir() and not d.name.startswith(".")
-)
+) | frozenset(p.split("/")[0] for p in RUTAS_RETIRADAS if "/" in p)
 
 # Exentos de spec propia por generarse desde un template del proyecto
 # (SPECS_REGISTRY.md, seccion "Docs excluidos del registro").
@@ -433,35 +447,44 @@ def check_links(rep: Report, all_docs: list[str]) -> None:
             target = m.group(1)
             if target.startswith(("http://", "https://")):
                 continue
-            resolved = os.path.normpath(os.path.join(base, target))
+            resolved = os.path.normpath(os.path.join(base, target)).replace("\\", "/")
+            if rel.startswith(REGISTROS_FECHADOS) and resolved in RUTAS_RETIRADAS:
+                resolved = RUTAS_RETIRADAS[resolved]
             if not (ROOT / resolved).exists():
                 rep.error("links", rel, f"link roto: {target}")
 
 
 def resolve_ref(rel: str, ref: str) -> tuple[str, bool]:
-    """Resuelve una ruta citada en `rel`. Devuelve (ruta, verificable). Ver M-10.
+    """Resuelve una ruta citada en `rel`. Devuelve (ruta, verificable). Ver M-10, M-50.
 
     Tres casos: prefijo relativo explicito se resuelve contra el documento; primer
-    segmento que es directorio de este repo, contra la raiz; cualquier otro primer
-    segmento pertenece a otro repositorio y no se verifica.
+    segmento que es directorio de este repo (vigente o retirado en
+    `RUTAS_RETIRADAS`), contra la raiz; cualquier otro primer segmento pertenece
+    a otro repositorio y no se verifica.
     """
     if "fuentes-externas" in ref.split("/"):
         return ref, False
     if ref.startswith(("./", "../")):
-        resolved = os.path.normpath(os.path.join(os.path.dirname(rel), ref))
+        resolved = os.path.normpath(os.path.join(os.path.dirname(rel), ref)).replace("\\", "/")
         # Un `../` que sale de la raiz apunta a un repo hermano: no es nuestro.
         return resolved, not resolved.startswith("..")
     if ref.split("/")[0] in REPO_DIRS:
-        return os.path.normpath(ref), True
+        return os.path.normpath(ref).replace("\\", "/"), True
     return ref, False
 
 
 def check_backtick_md_paths(rep: Report, all_docs: list[str]) -> None:
-    """Las rutas a un `.md` escritas en backticks existen (M-10, M-31).
+    """Las rutas a un `.md` escritas en backticks existen (M-10, M-31, M-50).
 
     En este repositorio la mayoria de las referencias se escriben asi, no como link
     markdown, y hasta la Fase 11 nadie las verificaba. Un backtick sin barra es una
     mencion por nombre, no una ruta, y se ignora.
+
+    Rutas retiradas (`RUTAS_RETIRADAS`, M-50): dentro de `historial/` y
+    `experimentos/` una ruta retirada se verifica contra su destino nuevo (una cita
+    vieja mal escrita sigue dando ERROR); fuera de esas dos carpetas toda ruta
+    retirada da ERROR. Ademas se vigila la integridad del propio mapa (destino
+    existente y origen retirado del disco).
 
     Alcance: SOLO rutas `.md` (`BACKTICK_PATH`). Una ruta a un `.py`, un `.sh` o un
     directorio no la mira nadie. Hasta el 2026-10-07 el check se llamaba `rutas` y
@@ -469,20 +492,48 @@ def check_backtick_md_paths(rep: Report, all_docs: list[str]) -> None:
     de otro repositorio, sin la cual las del proyecto testigo entran como falsos
     positivos (M-31).
     """
+    for vieja, nueva in sorted(RUTAS_RETIRADAS.items()):
+        if not (ROOT / nueva).exists():
+            rep.error(
+                "rutas-md",
+                "tools/check_docs.py",
+                f"RUTAS_RETIRADAS apunta a destino inexistente: `{vieja}` -> `{nueva}`",
+            )
+        if (ROOT / vieja).exists():
+            rep.error(
+                "rutas-md",
+                "tools/check_docs.py",
+                f"RUTAS_RETIRADAS declara `{vieja}`, que todavia existe en disco",
+            )
     for rel in all_docs:
+        en_fechado = rel.startswith(REGISTROS_FECHADOS)
         body = "\n".join(strip_code_fences(read(rel).splitlines()))
         for m in CODE_SPAN.finditer(body):
             ref = m.group(1).strip()
             if "/" not in ref or not BACKTICK_PATH.match(ref):
                 continue
             resolved, verifiable = resolve_ref(rel, ref)
-            if verifiable and not (ROOT / resolved).exists():
+            if not verifiable:
+                continue
+            if resolved in RUTAS_RETIRADAS:
+                if en_fechado:
+                    destino = RUTAS_RETIRADAS[resolved]
+                    if not (ROOT / destino).exists():
+                        rep.error("rutas-md", rel, f"ruta retirada con destino inexistente: {ref} -> {destino}")
+                else:
+                    rep.error(
+                        "rutas-md",
+                        rel,
+                        f"ruta retirada (ahora `{RUTAS_RETIRADAS[resolved]}`): {ref}",
+                    )
+                continue
+            if not (ROOT / resolved).exists():
                 rep.error("rutas-md", rel, f"ruta inexistente: {ref}")
 
 
 # Registro fechado: describe lo que se hizo con la forma de cita de su momento y
 # no se reescribe (Principio V), asi que `ruta-externa` no lo mira.
-RUTA_EXTERNA_EXENTOS = ("historial/", "experimentos/")
+RUTA_EXTERNA_EXENTOS = REGISTROS_FECHADOS
 MD_LINK_TARGET = re.compile(r"\]\(([^)\s]+)\)")
 # Ruta escrita en prosa, sin backticks ni link: lo unico que la delata es la forma.
 PROSA_RUTA = re.compile(r"(?:\.\./)+[\w.-]+/[^\s)`»,;]*|[^\s(`«]*fuentes-externas/[^\s)`»,;]*")
@@ -1372,6 +1423,22 @@ AUTOTEST_CASOS: list[tuple[str, list[tuple], bool, list[tuple[str, str]]]] = [
     ("links", [("append", "README.md", "\n[x](NO-EXISTE.md)\n")], False, [("ERROR", "links")]),
     ("links-en-codigo", [("append", "README.md", "\n`[x](NO-EXISTE.md)`\n")], False, []),
     ("rutas-md", [("append", "README.md", "\n`comun/NO-EXISTE.md`\n")], False, [("ERROR", "rutas-md")]),
+    # Mapa de rutas retiradas (M-50): valida en historial/, rota en historial/ y prohibida en doc vivo.
+    ("rutas-md-retirada-historial",
+     [("replace", "tools/check_docs.py", "RUTAS_RETIRADAS: dict[str, str] = {\n",
+       "RUTAS_RETIRADAS: dict[str, str] = {\n    \"retirada-prueba/DOC.md\": \"README.md\",\n"),
+      ("append", HISTORIAL, "\nver `retirada-prueba/DOC.md` y `../retirada-prueba/DOC.md`\n")],
+     False, []),
+    ("rutas-md-retirada-historial-rota",
+     [("replace", "tools/check_docs.py", "RUTAS_RETIRADAS: dict[str, str] = {\n",
+       "RUTAS_RETIRADAS: dict[str, str] = {\n    \"retirada-prueba/DOC.md\": \"README.md\",\n"),
+      ("append", HISTORIAL, "\nver `retirada-prueba/NO-EXISTE.md`\n")],
+     False, [("ERROR", "rutas-md")]),
+    ("rutas-md-retirada-vivo",
+     [("replace", "tools/check_docs.py", "RUTAS_RETIRADAS: dict[str, str] = {\n",
+       "RUTAS_RETIRADAS: dict[str, str] = {\n    \"retirada-prueba/DOC.md\": \"README.md\",\n"),
+      ("append", "README.md", "\nver `retirada-prueba/DOC.md`\n")],
+     False, [("ERROR", "rutas-md")]),
     ("ruta-externa-copia", [("append", "README.md", "\nver `fuentes-externas/spec-kit/README.md`\n")], False,
      [("ERROR", "ruta-externa")]),
     ("ruta-externa-repo", [("append", "README.md", "\n[R39] `sdd-frist:docs/PATRONES.md`\n")], False,

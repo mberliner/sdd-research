@@ -6,6 +6,26 @@ Archivo vivo: el trimestre en curso. Las entradas de trimestres cerrados están,
 
 ---
 
+## M-50, paso 1: el backstop incorpora `RUTAS_RETIRADAS` y cierra el hueco de `REPO_DIRS` (2026-11-28) — COMPLETADA
+
+**Acción**: primer paso de M-50, aprobado por el usuario (`implementa las mejoras de M-50`). Antes de mover ningún archivo, se instrumenta en `tools/check_docs.py` el mapa único de rutas retiradas por archivo (`RUTAS_RETIRADAS`, todavía vacío, sin cambio de conducta sobre el árbol actual) para que: (a) los directorios retirados sigan integrando `REPO_DIRS` y ninguna ruta vieja escrita desde la raíz pase en silencio como ajena al repositorio, (b) las citas a rutas viejas en registros fechados (`historial/` y `experimentos/`) se verifiquen contra su destino nuevo sin reescribir esos registros, y (c) toda ruta vieja en un documento vivo dé `ERROR [rutas-md]`. Es método por tocar `tools/check_docs.py` (Principio VI).
+
+### Qué cambió
+- **`tools/check_docs.py`**:
+  - Constantes `REGISTROS_FECHADOS` (`("historial/", "experimentos/")`, compartida con `RUTA_EXTERNA_EXENTOS`) y `RUTAS_RETIRADAS` (vacía en este commit).
+  - `REPO_DIRS` suma los directorios de primer nivel derivados de `RUTAS_RETIRADAS`.
+  - `resolve_ref` y `check_links` normalizan separadores a POSIX y `check_links` resuelve rutas retiradas dentro de `REGISTROS_FECHADOS`.
+  - `check_backtick_md_paths` verifica la integridad del propio mapa (destino existente y origen ya ausente en disco), resuelve `RUTAS_RETIRADAS` en `REGISTROS_FECHADOS` y emite `ERROR [rutas-md]` ante cualquier ruta retirada en documentos vivos.
+  - `AUTOTEST_CASOS` suma tres casos de regresión (M-34): `rutas-md-retirada-historial`, `rutas-md-retirada-historial-rota` y `rutas-md-retirada-vivo`.
+
+### Validación
+`./tools/check_docs.py --strict` y `./tools/check_docs.py --autotest` en verde (0 ERROR, 0 WARN; 41 casos, 0 fallas), más paso del gate `pre-commit` en el commit real.
+
+### Deuda abierta
+- Ejecución de la migración de directorios, población de `RUTAS_RETIRADAS`, enmienda de `CONSTITUTION.md` y cierre de M-50 (Commit B): M-50.
+
+---
+
 ## Alta de spec y referencias [R76]-[R80] de Elephant-Goldfish Model, y enmienda a siete casos en `ORIENTACION-PRACTICA` (2026-11-27) — COMPLETADA
 
 **Acción**: alta aprobada por el usuario de la spec de `software/analisis/ANALISIS-ELEPHANT-GOLDFISH-MODEL.md`, alta de las cinco referencias de su árbol conceptual (`[R76]`–`[R80]`), re-consulta fechada en `[R47]`–`[R49]` para sus métricas y reportes públicos de D15, y séptima enmienda de la spec de `software/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md` para pasar de seis a siete casos declarando el corte propio del nuevo caso. Es método por tocar `SPECS_REGISTRY.md` y `REFERENCIAS.md` (Principio VI); el análisis individual y la incorporación en orientación práctica son contenido de investigación de Línea B, mientras que la actualización de otros comparativos se difirió explícitamente para revisión posterior.
