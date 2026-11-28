@@ -6,6 +6,21 @@ Archivo vivo: el trimestre en curso. Las entradas de trimestres cerrados están,
 
 ---
 
+## `[R76]` acota la búsqueda de marcadores a `HEAD` y registra la rama de interoperabilidad con OpenSpec (2026-11-28) — COMPLETADA
+
+**Acción**: corrección aprobada por el usuario tras verificar `sdd-para-software/implementaciones-sdd/ANALISIS-ELEPHANT-GOLDFISH-MODEL.md` contra el clon de EGM en `4693375` y sus ramas remotas. Es método por tocar `REFERENCIAS.md` (Principio VI); las correcciones al análisis y a `sdd-para-software/evaluacion-implementaciones/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md` son contenido de investigación de Línea B.
+
+### Qué cambió
+- **`REFERENCIAS.md` `[R76]`**: la versión cita el objeto de tag `0c00c16` y el commit `dea7761`; la reserva de procedencia acota la ausencia de marcadores a la historia de `HEAD` y registra la rama no fusionada `docs/openspec-interoperability` (`57b89fa`, 2026-11-12), que propone interoperar con OpenSpec `[R38]` tratándolo como sistema externo; la Etapa 6 se describe como paráfrasis sin contexto del repositorio entregado, no sin acceso al código.
+
+### Validación
+`tools/check_docs.py` en verde (0 ERROR, 0 WARN). Búsqueda de marcadores repetida sobre las 302 revisiones de todas las ramas remotas con `git grep` y `git log --all --grep`; adaptador `.claude-plugin/agents/comprehension.md` leído en `4693375`.
+
+### Deuda abierta
+- ninguna nueva; la incorporación de EGM en otros comparativos sigue en el último `[SDD-Check]` de `sdd-para-software/implementaciones-sdd/ANALISIS-ELEPHANT-GOLDFISH-MODEL.md`.
+
+---
+
 ## `CONVENCIONES.md` admite actualizar en bloques `[SDD-Check]` viejos las rutas que rompe una reorganización (2026-11-28) — COMPLETADA
 
 **Acción**: corrección de norma detectada al verificar M-50, aprobada por el usuario. La migración de M-50 actualizó rutas dentro de bloques `[SDD-Check]` de entregas anteriores, que `CONVENCIONES.md` §Citas a fuentes externas declaraba registro fechado no reescribible con una sola excepción (rutas a copia local). La actualización era necesaria —sin ella esas rutas quedaban rotas y `rutas-md`/`links` daban ERROR, por la misma razón que justifica la excepción existente: el check no distingue bloques—, pero la norma no la cubría. Es método por tocar `CONVENCIONES.md` (Principio VI).

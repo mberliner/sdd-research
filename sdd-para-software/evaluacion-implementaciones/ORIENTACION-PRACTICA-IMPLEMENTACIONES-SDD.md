@@ -278,7 +278,7 @@ La fuente subraya que **no impone ninguno**: «None is the default, and none is 
 
 **Reglas transversales (D16)** `[declarado]` y `[derivado]`: las reglas transversales del propio método (anti-adulación, inglés llano sin hipérboles, YAGNI, alternativas obligatorias, cero decisiones abiertas para el implementador) viven en `resources/execution_instructions.md` y `resources/document_standards/*.md`, leídos en cada etapa. Las convenciones propias del proyecto destino no tienen archivo de configuración dedicado: se delegan en `AGENTS.md` / `CLAUDE.md` del *harness* o en una *skill* opcional `<project>_elephant`, con una tensión que sólo este caso documenta —aislar al revisor Goldfish exige ocultar `CLAUDE.md` (`omitClaudeMd: true`), mientras que en otros dos *hosts* `AGENTS.md` se filtra igual—. Comprueba las rúbricas del documento mediante subagentes frescos por juicio, y nada sobre el código al implementar. Detalle en `../implementaciones-sdd/ANALISIS-ELEPHANT-GOLDFISH-MODEL.md` §Tesis central y §El rasgo que más aporta.
 
-**Rasgo sin equivalente**: la separación obligatoria de contexto entre el agente redactor (*Elephant*) y el enjambre de auditores de solo lectura (*Goldfish*) —incluido un test de paráfrasis ingenua sin acceso al código (Etapa 6) y una pasada de poda YAGNI post-crítica (Etapa 8)—, negándose a revisar si el *harness* no garantiza sesión limpia.
+**Rasgo sin equivalente**: la separación obligatoria de contexto entre el agente redactor (*Elephant*) y el enjambre de auditores de solo lectura (*Goldfish*) —incluido un test de paráfrasis ingenua sin contexto del repositorio entregado (Etapa 6) y una pasada de poda YAGNI post-crítica (Etapa 8)—, negándose a revisar si el *harness* no garantiza sesión limpia.
 
 ---
 
