@@ -68,9 +68,9 @@ Ninguna fuente compara un subagente por componente contra uno por slice midiendo
 
 ---
 
-## 5. Coordinar por spec o sobre el artefacto
+## 5. Coordinar por spec y sobre el artefacto
 
-En personas hay dos formas de coordinar sin espejo: comunicación explícita previa y coordinación estigmérgica sobre el artefacto [R84][R86]. SDD con agentes es una apuesta por la primera hecha artefacto: la spec compartida.
+En personas hay dos formas de coordinar sin espejo: comunicación explícita previa y coordinación estigmérgica sobre el artefacto [R84][R86]. No son alternativas sino capas que conviven: un proyecto de software libre tiene issues y requisitos, y también CI, tests y git. SDD con agentes refuerza la primera capa con una spec compartida, que en su forma *spec-anchored* vive en el repositorio y pasa a ser parte del artefacto que los agentes leen.
 
 Lo medido en agentes:
 
@@ -81,7 +81,7 @@ Lo medido en agentes:
 **Hipótesis.**
 - Asignar un rol en el prompt es una forma débil de organizar agentes [R100][R93]. La estructura que gobierna es la del arnés y los artefactos, no la que se declara en lenguaje natural.
 - Hay un punto óptimo de detalle en la spec: poca spec rompe la integración entre agentes [R90] y demasiada restricción degrada a cada agente [R101]. Nadie recorrió esa curva en un mismo protocolo.
-- Falta la comparación que más importa a SDD: spec previa compartida frente a coordinación estigmérgica pura (agentes que leen el estado del repositorio y los tests, sin spec). Queda en el ítem 5 de [BACKLOG-INVESTIGACION.md](../../agenda/BACKLOG-INVESTIGACION.md).
+- Falta medir el reparto entre ambas capas: cuánta coordinación conviene fijar en la spec previa y cuánta dejar a las señales del artefacto (tests, CI, estado del repositorio), y qué fallas atrapa cada una. Queda en el ítem 5 de [BACKLOG-INVESTIGACION.md](../../agenda/BACKLOG-INVESTIGACION.md).
 
 ---
 
