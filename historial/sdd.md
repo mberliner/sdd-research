@@ -6,6 +6,25 @@ Archivo vivo: el trimestre en curso. Las entradas de trimestres cerrados están,
 
 ---
 
+## Alta de `CONWAY-EN-SDD-CON-AGENTES.md` con `[R84]`–`[R101]` (2026-12-01) — COMPLETADA
+
+**Acción**: documento nuevo de Línea B pedido por el usuario a partir de la comparativa slices vs. componentes, con spec propuesta y aprobada antes de escribir y ajuste de `incluye` aprobado tras el relevamiento de fuentes. Es método sólo por tocar `REFERENCIAS.md` y `SPECS_REGISTRY.md` (Principio VI); el cambio de fondo es de contenido.
+
+### Qué cambió
+- **Documento nuevo** `sdd-para-software/conceptos-y-patrones/CONWAY-EN-SDD-CON-AGENTES.md`, en estado `Borrador`, enlazado en `sdd-para-software/00-INDEX.md`.
+- **`SPECS_REGISTRY.md`**: alta de su spec.
+- **`REFERENCIAS.md`**: alta de `[R84]`–`[R101]`.
+- **`agenda/BACKLOG-INVESTIGACION.md`**: el ítem 4 de prioridad exploratoria suma la variante de topología del arnés; ítem 5 nuevo (spec frente a coordinación estigmérgica), los dos de prioridad baja.
+
+### Validación
+`tools/check_docs.py` en verde (0 ERROR, 0 WARN). Cada fuente se verificó de primera mano el 2026-12-01 (abstract y, en los preprints, HTML parcial); se descartaron las que no pudieron verificarse. La cifra de `[R84]` se corrigió contra la versión publicada (142 estudios) después de que Semantic Scholar devolviera el abstract del working paper (102).
+
+### Deuda abierta
+- `agenda/BACKLOG-INVESTIGACION.md`, prioridad exploratoria ítems 4 y 5
+- `sdd-para-software/conceptos-y-patrones/CONWAY-EN-SDD-CON-AGENTES.md` (derivado a revisar en su `[SDD-Check]`)
+
+---
+
 ## Comparativa slices vs. componentes: corrige atribuciones, da de alta `[R81]`–`[R83]` y amplía su `incluye` (2026-12-01) — COMPLETADA
 
 **Acción**: revisión de contenido de `sdd-para-software/conceptos-y-patrones/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md` pedida por el usuario, con la consigna de no sobredocumentar. Es método sólo por tocar `REFERENCIAS.md` y `SPECS_REGISTRY.md` (Principio VI); el cambio de fondo es de contenido.

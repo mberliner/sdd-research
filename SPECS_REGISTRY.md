@@ -917,6 +917,34 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - no contradice `AGENTS.md` ni `SPECS_REGISTRY.md`
   - no duplica SSOT — referencia
 
+### sdd-para-software/conceptos-y-patrones/CONWAY-EN-SDD-CON-AGENTES.md
+- `path`: `sdd-para-software/conceptos-y-patrones/CONWAY-EN-SDD-CON-AGENTES.md`
+- `proposito`: analizar en Línea B cómo la ley de Conway y la hipótesis del espejo se aplican a SDD con IA en tres planos —la organización humana (quién es dueño de la spec), la spec (cómo se descompone) y el arnés de agentes (orquestador y subagentes como estructura de comunicación)— y qué decisiones de diseño se siguen de cada uno.
+- `ssot_level`: `operativo`
+- `estado`: `Borrador`
+- `owner`: proyecto SDD
+- `incluye`:
+  - advertencia epistémica: qué parte tiene evidencia empírica (Conway e hipótesis del espejo en organizaciones humanas) y qué parte es hipótesis sin medir (Conway aplicado a agentes)
+  - Conway, Conway inverso e hipótesis del espejo, con su evidencia y sus excepciones
+  - sesgo de rol frente a Conway, matizado por la evidencia: quién parte realmente el trabajo, y equipos de feature frente a equipos de componente
+  - el dueño de la spec como hueco declarado: hipótesis sin evidencia directa, enviada al backlog
+  - Conway en el arnés: topologías de orquestador y subagentes (un subagente por componente, por slice o por rol) y qué estructura de sistema tiende a producir cada una; aislamiento de contexto como frontera de comunicación; contratos entre agentes como interfaces
+  - modos de falla multiagente vinculados a la topología (desalineación entre agentes, cascadas de error, falso consenso)
+  - coordinación por spec previa frente a coordinación sobre el artefacto (estigmérgica: código y tests), en organizaciones humanas y en agentes
+  - pautas para elegir la topología del arnés según la descomposición buscada (Conway inverso aplicado al orquestador)
+  - hipótesis comprobables, enviadas al backlog
+- `excluye`:
+  - la comparativa slices vs. componentes en sí (vive en `sdd-para-software/conceptos-y-patrones/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md`)
+  - el análisis interno de EGM y Superpowers (viven en `sdd-para-software/implementaciones-sdd/ANALISIS-ELEPHANT-GOLDFISH-MODEL.md` y `sdd-para-software/implementaciones-sdd/ANALISIS-SUPERPOWERS.md`; se citan como casos)
+  - la cascada encubierta en general (vive en `sdd-marco-comun/SDD-ADAPTATIVO-VS-CASCADA.md`)
+  - el diseño y la ejecución de experimentos (van a `agenda/BACKLOG-INVESTIGACION.md` o a un `EXPERIMENTO-*.md`)
+  - la transferencia a Línea A
+- `validacion`:
+  - toda afirmación factual externa cita una `[Rxx]` de `REFERENCIAS.md` con su clase de evidencia declarada
+  - cada afirmación sobre agentes se marca como medida, reportada o hipótesis
+  - no se presenta la extrapolación de Conway a agentes como hallazgo empírico
+  - se priorizan fuentes que tratan el tema directamente; si una sección queda sostenida sólo por fuentes lejanas, se frena y se evalúa con el usuario antes de escribirla
+
 ### sdd-para-software/conceptos-y-patrones/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md
 - `path`: `sdd-para-software/conceptos-y-patrones/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md`
 - `proposito`: análisis comparativo en Línea B entre dos enfoques de descomposición para aplicar SDD en construcción de aplicaciones con IA controlada —por slices verticales funcionales frente a por componentes (distinguiendo capas horizontales de componentes contractuales)— más el encuadre del patrón híbrido hexagonal (core/ports/adapters y frontend core/pantallas) y buenas prácticas generales.

@@ -32,6 +32,7 @@ Cómo aplicar SDD para convertir especificaciones en software confiable, verific
 - [RELACION-FR-VS-SC-Y-COBERTURA.md](./conceptos-y-patrones/RELACION-FR-VS-SC-Y-COBERTURA.md) — relación FR vs. SC y cobertura.
 - [SDD-EN-LEGACY-Y-BROWNFIELD.md](./conceptos-y-patrones/SDD-EN-LEGACY-Y-BROWNFIELD.md) — SDD en legacy/brownfield.
 - [COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md](./conceptos-y-patrones/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md) — slices verticales funcionales frente a componentes en SDD con IA.
+- [CONWAY-EN-SDD-CON-AGENTES.md](./conceptos-y-patrones/CONWAY-EN-SDD-CON-AGENTES.md) — ley de Conway en SDD con agentes: organización, spec y arnés.
 
 ## Resultado esperado
 Un marco pragmático de requisitos, contratos y pruebas ligado a resultados de entrega (calidad, flujo, estabilidad).
