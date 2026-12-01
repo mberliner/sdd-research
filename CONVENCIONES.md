@@ -26,6 +26,9 @@ formas.
 ## Forma de los documentos
 
 - Markdown como formato fuente; secciones cortas y escaneables.
+- Extensión proporcional a lo que el documento necesita decir: SHOULD preferirse la corrección
+  puntual a la sección nueva, y declararse lo que se deja afuera a propósito en vez de cubrirlo
+  todo. La brevedad MUST NOT sacrificar rigor ni trazabilidad.
 - Fechas en formato YYYY-MM-DD.
 - Sin emoticones en documentos de contenido.
 - Ortografía: el contenido en español MUST usar ortografía correcta con tildes y signos

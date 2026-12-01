@@ -6,6 +6,22 @@ Archivo vivo: el trimestre en curso. Las entradas de trimestres cerrados están,
 
 ---
 
+## Cercanía de fuentes en `AGENTS.md` y extensión proporcional en `CONVENCIONES.md` (2026-12-01) — COMPLETADA
+
+**Acción**: incorpora al protocolo dos criterios que el usuario aplicó en las entregas de la comparativa slices vs. componentes y de `CONWAY-EN-SDD-CON-AGENTES.md`, y pidió fijar. El usuario pidió ponerlos en `CONVENCIONES.md`; como la selección de fuentes y la detención son procedimiento del asistente, que la spec de `CONVENCIONES.md` excluye, se le explicitó el conflicto y aprobó repartirlos. Es método por tocar `AGENTS.md` y `CONVENCIONES.md` (Principio VI).
+
+### Qué cambió
+- **`AGENTS.md` §Durante el cambio**: MUST priorizar fuentes que traten el tema directamente y detener la redacción para evaluar con el usuario si una sección queda sostenida sólo por fuentes lejanas.
+- **`CONVENCIONES.md` §Forma de los documentos**: extensión proporcional a lo que el documento necesita decir, sin sacrificar rigor ni trazabilidad.
+
+### Validación
+`tools/check_docs.py` en verde. Ninguna de las dos reglas es verificable por el backstop: son criterio de juicio, igual que el resto del protocolo fuera de los cinco principios cubiertos (`CONSTITUTION.md` §Límite honesto).
+
+### Deuda abierta
+- ninguna
+
+---
+
 ## Alta de `CONWAY-EN-SDD-CON-AGENTES.md` con `[R84]`–`[R101]` (2026-12-01) — COMPLETADA
 
 **Acción**: documento nuevo de Línea B pedido por el usuario a partir de la comparativa slices vs. componentes, con spec propuesta y aprobada antes de escribir y ajuste de `incluye` aprobado tras el relevamiento de fuentes. Es método sólo por tocar `REFERENCIAS.md` y `SPECS_REGISTRY.md` (Principio VI); el cambio de fondo es de contenido.

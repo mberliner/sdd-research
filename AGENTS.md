@@ -30,6 +30,7 @@ principios (`CONSTITUTION.md`, campo `Verificador:`). Todo lo demás de este pro
 
 - Mantené coherencia con los SSOTs activos.
 - Citá fuentes con IDs `[Rxx]` de `REFERENCIAS.md` en toda afirmación factual externa (Principio II).
+- MUST — priorizar fuentes que traten el tema directamente. Si una sección queda sostenida sólo por fuentes lejanas (analogías, extrapolaciones, opinión sin datos), detener la redacción y evaluarlo con el usuario antes de escribirla.
 - Referenciá el SSOT en lugar de reproducirlo, entre documentos y dentro de uno (Principio I).
 - MAY proponer mejoras de spec cuando detectes ambigüedad.
 
