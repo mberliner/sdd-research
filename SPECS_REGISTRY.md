@@ -930,7 +930,7 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
   - el dueño de la spec como hueco declarado: hipótesis sin evidencia directa, enviada al backlog
   - Conway en el arnés: topologías de orquestador y subagentes (un subagente por componente, por slice o por rol) y qué estructura de sistema tiende a producir cada una; aislamiento de contexto como frontera de comunicación; contratos entre agentes como interfaces
   - modos de falla multiagente vinculados a la topología (desalineación entre agentes, cascadas de error, falso consenso)
-  - coordinación por spec previa frente a coordinación sobre el artefacto (estigmérgica: código y tests), en organizaciones humanas y en agentes
+  - coordinación por spec previa y sobre el artefacto (estigmérgica: código, tests y CI) como capas complementarias, y el reparto entre ambas, en organizaciones humanas y en agentes
   - pautas para elegir la topología del arnés según la descomposición buscada (Conway inverso aplicado al orquestador)
   - hipótesis comprobables, enviadas al backlog
 - `excluye`:

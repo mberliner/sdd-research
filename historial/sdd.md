@@ -6,6 +6,21 @@ Archivo vivo: el trimestre en curso. Las entradas de trimestres cerrados están,
 
 ---
 
+## Spec de `CONWAY-EN-SDD-CON-AGENTES.md`: coordinación por spec y sobre el artefacto como capas complementarias (2026-12-01) — COMPLETADA
+
+**Acción**: alinea el `incluye` de la spec con la reformulación de su §5 (commit `7a07eb5`), pedida por el usuario: la spec previa y la coordinación estigmérgica dejan de plantearse como opuestas y pasan a ser capas cuyo reparto se estudia. Es método sólo por tocar `SPECS_REGISTRY.md` (Principio VI).
+
+### Qué cambió
+- **`SPECS_REGISTRY.md`**: el ítem del `incluye` pasa de «por spec previa frente a coordinación sobre el artefacto» a «por spec previa y sobre el artefacto [...] como capas complementarias, y el reparto entre ambas».
+
+### Validación
+`tools/check_docs.py` en verde.
+
+### Deuda abierta
+- ninguna
+
+---
+
 ## Cercanía de fuentes en `AGENTS.md` y extensión proporcional en `CONVENCIONES.md` (2026-12-01) — COMPLETADA
 
 **Acción**: incorpora al protocolo dos criterios que el usuario aplicó en las entregas de la comparativa slices vs. componentes y de `CONWAY-EN-SDD-CON-AGENTES.md`, y pidió fijar. El usuario pidió ponerlos en `CONVENCIONES.md`; como la selección de fuentes y la detención son procedimiento del asistente, que la spec de `CONVENCIONES.md` excluye, se le explicitó el conflicto y aprobó repartirlos. Es método por tocar `AGENTS.md` y `CONVENCIONES.md` (Principio VI).
