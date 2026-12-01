@@ -33,9 +33,13 @@ La señal de congelamiento MUST medirse en **iteraciones del proyecto, no en tie
 
 Hallazgo de respaldo: experimento B-06 (`../experimentos/b06-circuito-testigo/RESULTADO-EXPERIMENTO-B6.md`) mostro que un proyecto testigo que itera en horas vuelve inutil el umbral absoluto de 30 dias.
 
+La ventana aplica a specs vivas, no a registros de cambio que se escriben una vez por diseño. En repositorios reales, el 81,5 % de los archivos de spec tiene un solo commit, pero la cifra depende de qué guarda cada archivo: en OpenSpec, el 95,4 % de los cambios archivados tiene un solo commit frente al 47,4 % de las specs de capacidad, de las que el 30,2 % tiene tres o más [R98]. Medir archivo por archivo sin esa distinción marca como congeladas specs que nunca debían evolucionar.
+
 ### Por que ocurre
 
 La cascada encubierta surge de confundir estabilidad de la spec (deseable) con inmutabilidad (anti-patron). Una spec debe ser la mejor representacion actual del conocimiento del proyecto, no un contrato cerrado.
+
+En la práctica se observan dos causas más [R98] (preprint observacional: asociaciones, no efectos causales): el 77,6 % de las specs incluye detalle de implementación, que según los autores «may help agents while making specs prone to decay», y la comparación entre spec y código se hace sobre todo al cerrar un cambio y no a lo largo del tiempo.
 
 ## Circuitos de Aprendizaje en SDD
 
@@ -130,3 +134,14 @@ El riesgo de cascada es alto en specs de API o contratos que se congelan tras la
 
 - Requisitos como proceso iterativo, no como artefacto estatico: [R03].
 - Ciclos de feedback y aprendizaje en entrega de software: [R09].
+- Deterioro de specs observado en repositorios reales con herramientas SDD: [R98].
+
+[SDD-Check] — revisión 2026-12-01
+- Spec leida: SI (`../SPECS_REGISTRY.md`, entrada de este documento)
+- Incluye/Excluye verificado: SI — evidencia externa sobre definición y señales de alarma; [R98] es un estudio externo, no un experimento propio
+- Validaciones aplicadas: cifras de [R98] verificadas en el texto HTML del paper el 2026-12-01; marcado su estatuto de preprint observacional; `tools/check_docs.py`
+- SSOT afectado: este documento
+- Derivados a revisar: ninguno (la regla de la ventana de inactividad se precisa, no cambia)
+- Cobertura: completa para la spec registrada
+- Deuda arrastrada: ninguna; cierra el derivado declarado en `../sdd-para-software/conceptos-y-patrones/CONWAY-EN-SDD-CON-AGENTES.md`
+- Riesgos/reservas: [R98] es preprint, con muestra dominada por OpenSpec y Spec Kit; el resto del documento sigue sin tildes, a migrar de forma oportunista
