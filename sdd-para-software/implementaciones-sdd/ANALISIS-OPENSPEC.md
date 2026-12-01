@@ -256,3 +256,26 @@ El propio `openspec/config.yaml` de la fuente sirve de ejemplo de uso: en `conte
 - Cobertura: completa para el mecanismo de reglas transversales; el resto del clon no se releyo
 - Deuda arrastrada: ninguna nueva; la del bloque de consolidacion sigue donde vive
 - Riesgos/reservas: lectura de codigo y documentacion sin correr el CLI; C9 descansa en lo que la fuente dice de su propia experiencia, sin dato que la respalde
+
+---
+
+## Lectura externa: [R98] sobre OpenSpec (2026-12-01)
+
+[R98] observa OpenSpec en 165 repositorios públicos con uso sostenido, la herramienta mejor representada de su muestra. Dos datos contrastan con lo que este análisis leyó en la fuente:
+
+- **La spec vigente sí se revisa.** El 47 % de las specs de capacidad tiene un solo commit y el 30 % tiene tres o más, frente al 84 % de los cambios abiertos y el 95 % de los archivados. Los cambios archivados superan a las specs de capacidad unas tres a una (19 067 contra 6 644). Es la primera señal externa de que la separación entre spec vigente y cambio, descrita en §Flujo de trabajo, se usa como está diseñada.
+- **El detalle de implementación entra igual.** La fuente pide dejarlo en el diseño, fuera de la spec, pero el 75 % de las specs de capacidad lo incluye en una sección o más (55 % de los cambios abiertos, 40 % de los archivados).
+
+**Lectura.** Respalda el mecanismo y muestra una distancia entre lo prescrito y lo practicado en el contenido de la spec. Para C4: [R98] ya hizo un estudio observacional sobre repositorios con OpenSpec, pero su corpus no es verificable públicamente a la fecha (ver [R98] en `../../REFERENCIAS.md`); C4 sigue sin alta.
+
+**Reservas comunes a esta lectura.** [R98] es un preprint observacional: describe asociaciones, no efectos. Leyó la documentación de cada herramienta en su propio corte (OpenSpec v1.5.0 y la rama principal de Spec Kit antes del 2026-07-03; Kiro, en octubre de 2026), anterior en algunos casos al corte de este análisis. Y sus propios autores advierten que el conteo de commits subestima las revisiones —no sigue renombres ni archivados y los *squash* juntan ediciones—, así que «un solo commit» no prueba que la spec quedara congelada.
+
+[SDD-Check] — lectura externa 2026-12-01
+- Spec leida: SI (spec de este doc en `../../SPECS_REGISTRY.md`; sin cambio de incluye/excluye: es lectura para las conclusiones accionables)
+- Incluye/Excluye verificado: SI — se omiten las cifras de adopción de [R98], que la spec excluye; viven en `../evaluacion-implementaciones/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md` D15
+- Validaciones aplicadas: cifras verificadas en la fuente LaTeX de la v5 de [R98] (tabla de herramientas del apéndice y §Findings); reservas de versión y de conteo de commits escritas junto a la lectura
+- SSOT afectado: ninguno (doc `operativo`)
+- Derivados a revisar: ninguno
+- Cobertura: completa para lo que [R98] observa de esta herramienta
+- Deuda arrastrada: ninguna nueva; las de los bloques anteriores siguen donde viven
+- Riesgos/reservas: preprint observacional; corte de documentación distinto del de este análisis; conteo de commits como medida indirecta

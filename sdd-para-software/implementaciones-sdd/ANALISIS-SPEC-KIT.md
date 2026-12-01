@@ -392,3 +392,27 @@ El bundler, los workflows, las integraciones y el contenido de los presets de go
 - Cobertura: completa para la mencion de Tessl
 - Deuda arrastrada: la del bloque anterior de este mismo dia
 - Riesgos/reservas: ninguno nuevo
+
+---
+
+## Lectura externa: [R98] sobre Spec Kit (2026-12-01)
+
+[R98] observa Spec Kit en 71 repositorios públicos con uso sostenido y lo describe como lo leen C6 y C8: crea una spec por pedido de cambio y deja al equipo decidir si se conserva como registro o se actualiza como spec viva, una elección que según el estudio la fuente documentó recién en junio de 2026.
+
+- **Un solo commit en la mayoría.** El 74 % de sus specs tiene un solo commit registrado.
+- **El detalle de implementación entra igual.** La fuente pide dejarlo en el plan, fuera de la spec, pero el 88 % de las specs lo incluye en una sección o más.
+- **Son las más largas de las tres herramientas principales**: mediana de 1 286 palabras.
+
+**Lectura.** Respalda C6 y C8 desde la práctica: el uso observado se parece a *spec-first*, no a la Power Inversion del manifiesto (C3). No mide si eso es un problema.
+
+**Reservas comunes a esta lectura.** [R98] es un preprint observacional: describe asociaciones, no efectos. Leyó la documentación de cada herramienta en su propio corte (OpenSpec v1.5.0 y la rama principal de Spec Kit antes del 2026-07-03; Kiro, en octubre de 2026), anterior en algunos casos al corte de este análisis. Y sus propios autores advierten que el conteo de commits subestima las revisiones —no sigue renombres ni archivados y los *squash* juntan ediciones—, así que «un solo commit» no prueba que la spec quedara congelada.
+
+[SDD-Check] — lectura externa 2026-12-01
+- Spec leida: SI (spec de este doc en `../../SPECS_REGISTRY.md`; sin cambio de incluye/excluye: es lectura para las conclusiones accionables)
+- Incluye/Excluye verificado: SI — se omiten las cifras de adopción de [R98], que la spec excluye; viven en `../evaluacion-implementaciones/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md` D15
+- Validaciones aplicadas: cifras verificadas en la fuente LaTeX de la v5 de [R98] (tabla de herramientas del apéndice y §Findings); reservas de versión y de conteo de commits escritas junto a la lectura
+- SSOT afectado: este documento (`ssot_level: SSOT`)
+- Derivados a revisar: `../evaluacion-implementaciones/COMPARATIVA-SPECKIT-VS-TESTIGO.md` y `../conceptos-y-patrones/RELACION-FR-VS-SC-Y-COBERTURA.md` — sin impacto: la lectura agrega evidencia externa a C6 y C8 sin cambiar su signo
+- Cobertura: completa para lo que [R98] observa de esta herramienta
+- Deuda arrastrada: ninguna nueva; las de los bloques anteriores siguen donde viven
+- Riesgos/reservas: preprint observacional; corte de documentación distinto del de este análisis; conteo de commits como medida indirecta

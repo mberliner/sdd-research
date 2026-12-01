@@ -191,3 +191,27 @@ Los cuatro modos de inclusión permiten que una regla del proyecto entre al cont
 - Cobertura: completa para steering y hooks tal como la documentacion los declara
 - Deuda arrastrada: ninguna nueva; las de los bloques anteriores siguen donde viven
 - Riesgos/reservas: todo es declaracion de producto cerrado; la documentacion cambia sin version publicada, asi que las citas valen para la fecha de consulta y no hay commit que las ancle
+
+---
+
+## Lectura externa: [R98] sobre Kiro (2026-12-01)
+
+[R98] es la primera observación de artefactos de Kiro en uso real que entra a este corpus, y por eso importa leerla con su tamaño: sólo 13 repositorios y 654 documentos de requisitos llegan a su muestra de uso sostenido.
+
+- **Spec viva declarada, un solo commit en la mayoría.** El estudio confirma que Kiro prescribe una spec viva por feature (§Persistencia de la spec), pero el 74 % de sus documentos de requisitos tiene un solo commit.
+- **El cómo entra en los requisitos.** Aunque Kiro tiene `design.md` para el diseño, el 75 % de los documentos de requisitos incluye detalle de implementación en una sección o más.
+- **Trazabilidad.** Un participante reportó que Kiro le dio trazabilidad de requisitos; es un caso, no una medida.
+
+**Lectura.** Sugiere distancia entre la sincronización declarada y la práctica, pero **no alcanza para concluirla**: la muestra es chica y el conteo de commits no detecta las revisiones que se pierden. C4 sigue en pie: esto no es evidencia de efectividad.
+
+**Reservas comunes a esta lectura.** [R98] es un preprint observacional: describe asociaciones, no efectos. Leyó la documentación de cada herramienta en su propio corte (OpenSpec v1.5.0 y la rama principal de Spec Kit antes del 2026-07-03; Kiro, en octubre de 2026), anterior en algunos casos al corte de este análisis. Y sus propios autores advierten que el conteo de commits subestima las revisiones —no sigue renombres ni archivados y los *squash* juntan ediciones—, así que «un solo commit» no prueba que la spec quedara congelada.
+
+[SDD-Check] — lectura externa 2026-12-01
+- Spec leida: SI (spec de este doc en `../../SPECS_REGISTRY.md`; sin cambio de incluye/excluye: es lectura para las conclusiones accionables)
+- Incluye/Excluye verificado: SI — se omiten las cifras de adopción de [R98], que la spec excluye; viven en `../evaluacion-implementaciones/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md` D15
+- Validaciones aplicadas: cifras verificadas en la fuente LaTeX de la v5 de [R98] (tabla de herramientas del apéndice y §Findings); reservas de versión y de conteo de commits escritas junto a la lectura
+- SSOT afectado: ninguno (doc `operativo`)
+- Derivados a revisar: ninguno
+- Cobertura: completa para lo que [R98] observa de esta herramienta
+- Deuda arrastrada: ninguna nueva; las de los bloques anteriores siguen donde viven
+- Riesgos/reservas: preprint observacional; corte de documentación distinto del de este análisis; conteo de commits como medida indirecta
