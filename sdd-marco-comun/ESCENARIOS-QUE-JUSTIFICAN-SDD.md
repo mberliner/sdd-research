@@ -6,6 +6,8 @@ SSOT del catálogo de problemas y escenarios que hacen necesario Spec-Driven Dev
 
 La IA hizo barata la *generación* y cara la *verificación, la coherencia y la trazabilidad*. SDD es necesario porque la spec gobierna exactamente esos tres ejes que la generación masiva por IA dejó al descubierto. La brecha principal hoy está en gobernanza y validación, no en acceso a herramientas (ver `ESTADISTICAS-TENDENCIAS-EVOLUCION.md`).
 
+Matiz desde la práctica [R98] (preprint; asociaciones, no efectos causales): quienes usan SDD lo eligen según el tamaño y el riesgo de la tarea, sobre todo para features nuevas, y lo saltean en bugs, hotfixes y scripts. Reportan agentes más confiables, pero no pueden separar ese beneficio de la mejora de los modelos, y SDD traslada costo de la implementación a la planificación en lugar de eliminarlo. Los escenarios de abajo describen cuándo SDD tiene sentido, no que lo tenga siempre.
+
 ## Causas raíz (transversales a línea A y B)
 
 1. **Adopción masiva de IA sin gobernanza.** El uso de IA en desarrollo y trabajo de conocimiento ya es masivo, pero la capacidad de control no creció al mismo ritmo. El cuello de botella dejó de ser generar; pasó a ser validar y mantener coherencia (cifras de adopción: `ESTADISTICAS-TENDENCIAS-EVOLUCION.md` [R11][R15]; la revisión de código como cuello de botella, [R35]).

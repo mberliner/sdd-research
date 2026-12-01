@@ -37,7 +37,14 @@ La evidencia la matiza:
 
 No hay evidencia directa sobre si quien escribe o posee la spec (PO, arquitecto, equipo) cambia la descomposición resultante, ni en personas ni en agentes.
 
-Lo más cercano es descriptivo: en un corpus de 470 795 specs de 18 herramientas SDD, las specs tienden a deteriorarse, y el beneficio individual de clarificar la intención antes de delegar no se traduce solo en beneficio de equipo, que depende de que SDD sea un proceso compartido [R98]. Es una asociación, no un efecto causal.
+Lo más cercano es descriptivo y viene de un mismo estudio de SDD en la práctica [R98] (preprint; asociaciones, no efectos causales):
+
+- **La spec como canal entre roles.** Donde la spec pasa entre desarrolladores y otros roles, los participantes reportan mejor entendimiento compartido («A lot of communication has been offloaded to the spec itself»); en equipos sólo de desarrolladores el beneficio fue modesto.
+- **Quién la revisa depende de la organización.** La revisión completa de specs aparece donde revisar es tarea de equipo (gerentes de producto, ingenieros senior, líderes técnicos); el resto lee parcialmente o delega la revisión en otros agentes.
+- **La autoría está concentrada.** El 98,3 % de los archivos de spec con historia tiene un solo autor, y el dueño del repositorio más sus tres principales contribuyentes concentran el 90 % de los commits de specs.
+- **Costo y beneficio caen en personas distintas.** Quien escribe la spec paga el trabajo y otros —compañeros o agentes— reciben el beneficio; los autores lo proponen como explicación de por qué las personas persisten con SDD mientras sus equipos se resisten.
+
+Nada de eso mide si el rol que escribe la spec cambia la descomposición resultante: ese hueco sigue abierto.
 
 Queda como **hipótesis** enviada a [BACKLOG-INVESTIGACION.md](../../agenda/BACKLOG-INVESTIGACION.md) (prioridad exploratoria, ítem 5).
 

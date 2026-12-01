@@ -6,6 +6,24 @@ Archivo vivo: el trimestre en curso. Las entradas de trimestres cerrados están,
 
 ---
 
+## Lectura completa de `[R98]` y propagación a seis documentos (2026-12-01) — COMPLETADA
+
+**Acción**: el usuario descargó la fuente de `[R98]` (v5) y aprobó el mapa de hallazgos y los tres bloques de cambios. Es método por tocar `REFERENCIAS.md` y `SPECS_REGISTRY.md` (Principio VI); el resto es contenido.
+
+### Qué cambió
+- **Correcciones**: `sdd-marco-comun/SDD-ADAPTATIVO-VS-CASCADA.md` suma la reserva de los autores sobre el conteo de commits (subestima revisiones y no muestra deterioro); `sdd-para-software/conceptos-y-patrones/CONWAY-EN-SDD-CON-AGENTES.md` §3 incorpora la evidencia cualitativa sobre la spec entre roles y la autoría concentrada, sin cerrar el hueco; `REFERENCIAS.md` `[R98]` registra la lectura completa y que el paquete de replicación respondió 404.
+- **Respaldos puntuales**: `sdd-para-software/evaluacion-implementaciones/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md` D15 (cuarto canal: uso sostenido por herramienta), `sdd-marco-comun/ESCENARIOS-QUE-JUSTIFICAN-SDD.md` (matiz de uso selectivo), `sdd-para-software/conceptos-y-patrones/RELACION-SPEC-VS-EPICA.md` (los dos ejes en repositorios reales) y `sdd-para-software/conceptos-y-patrones/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md` (§5.5 y práctica 7).
+- **`SPECS_REGISTRY.md`**: el `incluye` de la comparativa suma `[R98]` a su lista de fuentes y el de la orientación práctica suma el cuarto canal de D15.
+- **`agenda/BACKLOG-INVESTIGACION.md`**: ítem 6 de prioridad exploratoria (experimento de tres brazos propuesto por `[R98]`), prioridad baja.
+
+### Validación
+`tools/check_docs.py` en verde. Cifras tomadas del texto completo de la v5. Los análisis por herramienta de `sdd-para-software/implementaciones-sdd/` no se tocaron: quedan para otra pasada.
+
+### Deuda abierta
+- `agenda/BACKLOG-INVESTIGACION.md`, prioridad exploratoria ítem 6
+
+---
+
 ## `CONWAY-EN-SDD-CON-AGENTES.md` pasa a `Activo` (2026-12-01) — COMPLETADA
 
 **Acción**: el usuario revisó el documento y aprobó activarlo. Es método sólo por tocar `SPECS_REGISTRY.md` (Principio VI).

@@ -33,7 +33,7 @@ La señal de congelamiento MUST medirse en **iteraciones del proyecto, no en tie
 
 Hallazgo de respaldo: experimento B-06 (`../experimentos/b06-circuito-testigo/RESULTADO-EXPERIMENTO-B6.md`) mostro que un proyecto testigo que itera en horas vuelve inutil el umbral absoluto de 30 dias.
 
-La ventana aplica a specs vivas, no a registros de cambio que se escriben una vez por diseño. En repositorios reales, el 81,5 % de los archivos de spec tiene un solo commit, pero la cifra depende de qué guarda cada archivo: en OpenSpec, el 95,4 % de los cambios archivados tiene un solo commit frente al 47,4 % de las specs de capacidad, de las que el 30,2 % tiene tres o más [R98]. Medir archivo por archivo sin esa distinción marca como congeladas specs que nunca debían evolucionar.
+La ventana aplica a specs vivas, no a registros de cambio que se escriben una vez por diseño. En repositorios reales, el 81,5 % de los archivos de spec tiene un solo commit, pero la cifra depende de qué guarda cada archivo: en OpenSpec, el 95,4 % de los cambios archivados tiene un solo commit frente al 47,4 % de las specs de capacidad, de las que el 30,2 % tiene tres o más [R98]. Medir archivo por archivo sin esa distinción marca como congeladas specs que nunca debían evolucionar. Y el conteo de commits subestima las revisiones: no sigue los renombres —el archivado de OpenSpec mueve cada cambio y pierde su historia—, los *squash* juntan varias ediciones en una, y por eso, según los propios autores, no puede mostrar el deterioro de una spec, que exigiría comprobar si cambió el comportamiento que describe mientras la spec no [R98]. La misma reserva vale para medir esta ventana con git archivo por archivo.
 
 ### Por que ocurre
 
