@@ -921,7 +921,7 @@ Un nivel más, con un campo de refresco, se agrega cuando haya quien lo consuma:
 - `path`: `sdd-para-software/conceptos-y-patrones/CONWAY-EN-SDD-CON-AGENTES.md`
 - `proposito`: analizar en Línea B cómo la ley de Conway y la hipótesis del espejo se aplican a SDD con IA en tres planos —la organización humana (quién es dueño de la spec), la spec (cómo se descompone) y el arnés de agentes (orquestador y subagentes como estructura de comunicación)— y qué decisiones de diseño se siguen de cada uno.
 - `ssot_level`: `operativo`
-- `estado`: `Borrador`
+- `estado`: `Activo`
 - `owner`: proyecto SDD
 - `incluye`:
   - advertencia epistémica: qué parte tiene evidencia empírica (Conway e hipótesis del espejo en organizaciones humanas) y qué parte es hipótesis sin medir (Conway aplicado a agentes)

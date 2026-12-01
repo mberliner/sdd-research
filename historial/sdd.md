@@ -6,6 +6,21 @@ Archivo vivo: el trimestre en curso. Las entradas de trimestres cerrados están,
 
 ---
 
+## `CONWAY-EN-SDD-CON-AGENTES.md` pasa a `Activo` (2026-12-01) — COMPLETADA
+
+**Acción**: el usuario revisó el documento y aprobó activarlo. Es método sólo por tocar `SPECS_REGISTRY.md` (Principio VI).
+
+### Qué cambió
+- **`SPECS_REGISTRY.md`**: `estado` de la spec de `sdd-para-software/conceptos-y-patrones/CONWAY-EN-SDD-CON-AGENTES.md` pasa de `Borrador` a `Activo`.
+
+### Validación
+`tools/check_docs.py` en verde; el documento no conserva marcadores `[NEEDS CLARIFICATION]`.
+
+### Deuda abierta
+- ninguna
+
+---
+
 ## Spec de `CONWAY-EN-SDD-CON-AGENTES.md`: coordinación por spec y sobre el artefacto como capas complementarias (2026-12-01) — COMPLETADA
 
 **Acción**: alinea el `incluye` de la spec con la reformulación de su §5 (commit `7a07eb5`), pedida por el usuario: la spec previa y la coordinación estigmérgica dejan de plantearse como opuestas y pasan a ser capas cuyo reparto se estudia. Es método sólo por tocar `SPECS_REGISTRY.md` (Principio VI).
