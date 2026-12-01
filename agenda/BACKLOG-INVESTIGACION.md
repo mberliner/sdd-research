@@ -221,6 +221,7 @@ Los cambios al **metodo** de este repositorio viven en `MEJORAS-METODO.md`, que 
 1. Que gana y que pierde un repo documental al pasar de verificacion humana a evaluacion automatica parcial sin CI (scripts locales): que clase de deriva atrapa y cual se le escapa. *(La construccion del script es mejora de metodo — `MEJORAS-METODO.md` M-01, aprobada el 2026-07-31; aca queda la pregunta que su ejecucion permite responder.)*
 2. Generar indice de madurez SDD de doble eje (docs vs software).
 3. Comparar frameworks emergentes orientados a agentes IA.
+4. Construir la misma aplicación con agentes bajo SDD descompuesta por slices verticales y por componentes contractuales, midiendo reimplementación de utilidades, defectos de integración y tokens por cambio. Es la comparación cabeza a cabeza cuya ausencia declara `sdd-para-software/conceptos-y-patrones/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md`; se relaciona con el #15 (presupuesto de contexto por iteración). Métricas y criterio de éxito MUST fijarse en su `EXPERIMENTO-*.md` antes de correrlo (Principio V). *(Prioridad baja, alta 2026-12-01.)*
 
 ## Circuitos de aprendizaje y cascada encubierta (prioridad alta)
 

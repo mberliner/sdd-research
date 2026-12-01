@@ -6,6 +6,24 @@ Archivo vivo: el trimestre en curso. Las entradas de trimestres cerrados están,
 
 ---
 
+## Comparativa slices vs. componentes: corrige atribuciones, da de alta `[R81]`–`[R83]` y amplía su `incluye` (2026-12-01) — COMPLETADA
+
+**Acción**: revisión de contenido de `sdd-para-software/conceptos-y-patrones/COMPARATIVA-SDD-SLICES-VERTICALES-VS-COMPONENTES.md` pedida por el usuario, con la consigna de no sobredocumentar. Es método sólo por tocar `REFERENCIAS.md` y `SPECS_REGISTRY.md` (Principio VI); el cambio de fondo es de contenido.
+
+### Qué cambió
+- **Documento**: separa lo que mide cada fuente de lo que infiere el documento (`[R34]`, `[R36]`, `[R62]`, `[R63]`, `[R69]`), cita afirmaciones que no tenían fuente (`[R67]`, `[R81]`–`[R83]`) y anota que las valoraciones de la tabla de §3 son juicio, no medición.
+- **`REFERENCIAS.md`**: alta de `[R81]` (Fowler, *Strangler Fig*), `[R82]` (Newman, *Backend-for-Frontend*) y `[R83]` (OWASP API1:2023).
+- **`SPECS_REGISTRY.md`**: el `incluye` de la spec suma esas tres fuentes como práctica de industria complementaria.
+- **`agenda/BACKLOG-INVESTIGACION.md`**: ítem 4 de prioridad exploratoria, la comparación cabeza a cabeza con agentes, marcado de prioridad baja.
+
+### Validación
+`tools/check_docs.py` en verde (0 ERROR, 0 WARN). URLs de `[R81]`–`[R83]` respondieron HTTP 200 el 2026-12-01.
+
+### Deuda abierta
+- ninguna
+
+---
+
 ## `[R76]` acota la búsqueda de marcadores a `HEAD` y registra la rama de interoperabilidad con OpenSpec (2026-11-28) — COMPLETADA
 
 **Acción**: corrección aprobada por el usuario tras verificar `sdd-para-software/implementaciones-sdd/ANALISIS-ELEPHANT-GOLDFISH-MODEL.md` contra el clon de EGM en `4693375` y sus ramas remotas. Es método por tocar `REFERENCIAS.md` (Principio VI); las correcciones al análisis y a `sdd-para-software/evaluacion-implementaciones/ORIENTACION-PRACTICA-IMPLEMENTACIONES-SDD.md` son contenido de investigación de Línea B.
